@@ -26,7 +26,7 @@
       { "title": "Разминка", "icon": "🔁",
         "items": [
           { "type": "single", "q": "Какой тип подойдёт для числа 5 000 000 000?", "options": ["int", "long", "char"], "answer": 1, "why": "int вмещает только до 2,1 миллиарда. И не забудь L в литерале: 5_000_000_000L." },
-          { "type": "bug", "q": "В какой строке ошибка?", "code": "boolean ready = true;\nchar letter = 'Q';\ndouble price = 19,99;\nint count = 3;", "answer": [3], "why": "Дробную часть отделяют точкой: 19.99." },
+          { "type": "bug", "q": "Где ошибка?", "code": "boolean ready = true;\nchar letter = 'Q';\ndouble price = 19,99;\nint count = 3;", "answer": [3], "spots": [{ "line": 3, "tok": "," }], "why": "Дробную часть отделяют точкой: 19.99." },
           { "type": "predict", "q": "Что выведет программа?", "code": "int lives = 3;\nlives = lives - 1;\nSystem.out.println(\"Жизней: \" + lives);", "answer": "Жизней: 2", "why": "Выражение lives - 1 даёт 3 − 1 = 2, результат присваивается lives. Потом склейка со строкой." }
         ] }
       </script>
@@ -274,7 +274,7 @@ System.out.println("Итого: " + total);
         "items": [
           { "type": "predict", "q": "Что выведет программа?", "code": "String word = \"Привет\";\nSystem.out.println(word.length());\nSystem.out.println(word.charAt(1));", "answer": "6\nр", "why": "В «Привет» 6 букв. Нумерация с нуля: 0 — П, 1 — р." },
           { "type": "match", "q": "Соедини имя с тем, что это скорее всего", "left": ["maxSpeed", "MAX_SPEED", "MaxSpeed"], "right": ["Переменная", "Константа (final)", "Класс"], "why": "camelCase — переменные, UPPER_SNAKE_CASE — константы, PascalCase — классы." },
-          { "type": "bug", "q": "В какой строке ошибка компиляции?", "code": "final int DAYS_IN_WEEK = 7;\nvar title = \"Неделя\";\nint weeks = 4;\nDAYS_IN_WEEK = 8;\nSystem.out.println(title + \": \" + DAYS_IN_WEEK * weeks);", "answer": [4], "why": "Константе (final-переменной) значение присваивают только один раз — при инициализации. cannot assign a value to final variable." },
+          { "type": "bug", "q": "Где ошибка компиляции?", "code": "final int DAYS_IN_WEEK = 7;\nvar title = \"Неделя\";\nint weeks = 4;\nDAYS_IN_WEEK = 8;\nSystem.out.println(title + \": \" + DAYS_IN_WEEK * weeks);", "answer": [4], "spots": [{ "line": 4, "tok": "DAYS_IN_WEEK", "or": [ { "line": 4, "tok": "=" } ] }], "why": "Константе (final-переменной) значение присваивают только один раз — при инициализации. cannot assign a value to final variable." },
           { "type": "tf", "q": "Верно или нет?", "statements": [
             { "s": "<code>var x;</code> — законное объявление", "a": false, "why": "без инициализатора справа компилятору не по чему угадать тип." },
             { "s": "<code>var n = 5;</code> — после этого переменной n можно присвоить строку", "a": false, "why": "var выводит тип один раз: n навсегда int." },

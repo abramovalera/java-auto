@@ -252,11 +252,11 @@ System.out.println(result);
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Что здесь не скомпилируется?",
          "code": "String s = \"abc\";\nchar first = s.charAt(0);\nif (first == 'a') {\n    System.out.println(\"на a\");\n}\nif (first == \"a\") {\n    System.out.println(\"тоже на a\");\n}",
          "answer": [
           6
-         ],
+         ], "spots": [{"line": 6, "tok": "\"a\""}],
          "why": "Сравнивать char со String нельзя, компилятор напишет: <em>bad operand types for binary operator '=='</em> (first type: char, second type: String). Символьный литерал пишется в одинарных кавычках: <code>'a'</code>."
         },
         {

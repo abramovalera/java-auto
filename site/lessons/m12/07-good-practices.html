@@ -229,9 +229,9 @@ System.out.println("Принято: " + n);</code></pre>
       <script type="application/json">
       { "title": "Хорошие практики — главное",
         "items": [
-          { "type": "bug", "q": "Найди строку, которая прячет ошибку",
+          { "type": "bug", "q": "Найди место, которое прячет ошибку",
             "code": "try {\n    int n = Integer.parseInt(text);\n    total += n;\n} catch (NumberFormatException e) {\n}\nSystem.out.println(total);",
-            "answer": [4], "why": "Пустой catch: «abc» во вводе молча пропускается, сумма выходит неверной, и никто не знает почему." },
+            "answer": [4], "spots": [{"line": 4, "end": true, "or": [{"line": 5, "before": "}"}]}], "why": "Пустой catch: «abc» во вводе молча пропускается, сумма выходит неверной, и никто не знает почему." },
           { "type": "single", "q": "Программа падает с NumberFormatException где-то внутри цикла на сотом круге. Как быстрее всего увидеть значения переменных в момент аварии?",
             "options": ["Вставить println в каждую строку цикла", "Поставить Exception Breakpoint на NumberFormatException и запустить в режиме Debug", "Обернуть весь цикл в catch (Exception e) с пустым телом"], "answer": 1,
             "why": "Отладчик остановится ровно в момент выброса, и в Frames/Variables будет видно всё. Пустой catch просто спрячет проблему." },

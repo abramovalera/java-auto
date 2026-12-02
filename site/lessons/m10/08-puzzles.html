@@ -153,9 +153,9 @@ new Child();</code></pre>
             "code": "class SafeString extends String {\n}",
             "options": ["Да", "Нет: cannot inherit from final String", "Нет: у класса пустое тело"], "answer": 1,
             "why": "String — final-класс, наследников у него быть не может. Это защищает неизменяемость строк." },
-          { "type": "bug", "q": "14. Найди обе строки с ошибками компиляции",
+          { "type": "bug", "q": "14. Найди обе ошибки компиляции",
             "code": "class Book {\n    private String title;\n    Book(String title) { this.title = title; }\n}\nclass Comic extends Book {\n    Comic() {\n        System.out.println(\"Создаю комикс\");\n        super(\"Супергерой\");\n    }\n    @Override\n    public String toString() { return title; }\n}",
-            "answer": [8, 11],
+            "answer": [8, 11], "spots": [{"line": 8, "tok": "super"}, {"line": 11, "tok": "title"}],
             "why": "Строка 8: super(...) обязан быть первой строкой конструктора (в Java 21). Строка 11: title — private в Book, наследник его не видит; нужен геттер или protected. Заголовок конструктора (строка 6) javac не трогает: вызов super(...) в конструкторе есть, просто стоит не на своём месте." }
         ] }
       </script>

@@ -345,11 +345,12 @@ synchronized (shelf) {
         },
         {
          "type": "bug",
-         "q": "Программа иногда зависает навсегда. В какой строке причина?",
+         "q": "Программа иногда зависает навсегда. Где причина?",
          "code": "void transferA() {\n    synchronized (account1) {\n        synchronized (account2) { move(); }\n    }\n}\nvoid transferB() {\n    synchronized (account2) {\n        synchronized (account1) { move(); }\n    }\n}",
          "answer": [
           7
          ],
+         "spots": [{ "line": 7, "tok": "account2" }],
          "why": "transferB берёт замки в обратном порядке: сначала account2. Отсюда круг ожидания. Брать надо в одном порядке: account1, потом account2."
         },
         {

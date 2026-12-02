@@ -437,9 +437,9 @@ Automatic merge failed; fix conflicts and then commit the result.</span></pre>
           { "type": "single", "q": "Когда возникает конфликт слияния?",
             "options": ["Когда двое поменяли разные файлы", "Когда двое по-разному поменяли одни и те же строки", "Каждый раз при git merge"], "answer": 1,
             "why": "Разные файлы и разные места одного файла Git сливает сам. Конфликт — только когда правки пересекаются." },
-          { "type": "bug", "q": "Конфликт «решили», но файл не компилируется. В какой строке проблема?",
+          { "type": "bug", "q": "Конфликт «решили», но файл не компилируется. Где проблема?",
             "code": "public class ShopConfig {\n    static int deliveryDays = 10;\n=======\n    static String shopName = \"Ромашка\";\n}",
-            "answer": [3], "why": "Осталась метка конфликта <code>=======</code>. При ручном решении нужно удалить ВСЕ метки: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>." },
+            "answer": [3], "spots": [{ "line": 3, "tok": "==", "or": [{ "line": 3, "tok": "==", "nth": 2 }, { "line": 3, "tok": "==", "nth": 3 }, { "line": 3, "tok": "=" }] }], "why": "Осталась метка конфликта <code>=======</code>. При ручном решении нужно удалить ВСЕ метки: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
               { "s": "Сделанный, но не запушенный коммит коллеги не увидят", "a": true },

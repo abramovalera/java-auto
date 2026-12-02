@@ -28,9 +28,9 @@
           { "type": "single", "q": "Что такое функциональный интерфейс?",
             "options": ["Интерфейс, в котором все методы default", "Интерфейс ровно с одним абстрактным методом", "Любой интерфейс из пакета java.util"], "answer": 1,
             "why": "Ровно один абстрактный метод — его и реализует лямбда." },
-          { "type": "bug", "q": "Какая строка не скомпилируется?",
+          { "type": "bug", "q": "Где ошибка компиляции?",
             "code": "Comparator<String> a = (x, y) -> x.compareTo(y);\nComparator<String> b = (x, y) -> { return y.compareTo(x); };\nComparator<String> c = x, y -> x.length() - y.length();",
-            "answer": [3], "why": "Два параметра пишутся только в скобках: <code>(x, y) -&gt; …</code>." },
+            "answer": [3], "spots": [{ "line": 3, "before": "x" }, { "line": 3, "after": "y" }], "why": "Два параметра пишутся только в скобках: <code>(x, y) -&gt; …</code>." },
           { "type": "single", "q": "Модуль 13: какой интерфейс передают в <code>list.sort(…)</code>?",
             "options": ["Comparable", "Comparator", "Iterator"], "answer": 1,
             "why": "<code>sort</code> принимает Comparator — отдельный объект, который сравнивает два элемента. Comparable — это когда объект умеет сравнивать себя сам." }

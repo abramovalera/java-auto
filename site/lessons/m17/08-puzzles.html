@@ -97,9 +97,10 @@
           { "type": "single", "q": "10. Список <code>[\"чай\", \"кофе\", \"сок\"]</code>. Какая проверка упадёт?",
             "options": ["assertThat(list).contains(\"сок\", \"чай\")", "assertThat(list).containsExactly(\"чай\", \"кофе\")", "assertThat(list).doesNotContain(\"какао\")"], "answer": 1,
             "why": "containsExactly требует ровно эти элементы и только их, в этом порядке. «сок» лишний — красный." },
-          { "type": "bug", "q": "11. Найди строку, из-за которой тест бесполезен",
+          { "type": "bug", "q": "11. Найди ошибку, из-за которой тест бесполезен",
             "code": "@Test\nvoid passwordWithoutDigitIsWeak() {\n    boolean result = SignupPasswordRules.isStrong(\"Summertime\");\n    assertTrue(result == false || result == true);\n}",
             "answer": [4],
+            "spots": [{ "line": 4, "tok": "||", "or": [{ "line": 4, "tok": "true" }] }],
             "why": "Условие «ложь или истина» верно всегда — тест зелёный при любом поведении метода. Нужно assertFalse(result)." }
         ] }
       </script>

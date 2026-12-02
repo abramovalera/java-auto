@@ -293,11 +293,11 @@ System.out.println(n + 1);                 // 43  — сложение</code></p
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "double price = 19.5;\nlong total = 100;\nint rounded = price;\ndouble avg = total / 3.0;",
          "answer": [
           3
-         ],
+         ], "spots": [{ "line": 3, "before": "price", "or": [ { "line": 3, "tok": "price" } ] }],
          "why": "Значение double нельзя присвоить переменной int без приведения: possible lossy conversion. Нужно (int) price."
         },
         {

@@ -416,9 +416,10 @@ static int calculateDeliveryPrice(int weightKg) {
       <script type="application/json">
       { "title": "Чистый код — главное",
         "items": [
-          { "type": "bug", "q": "Найди строки, которые нарушают код-стайл Java",
+          { "type": "bug", "q": "Найди нарушения код-стайла Java",
             "code": "public class delivery {\n    static final int FREE_FROM = 2000;\n    static final int PRICE = 199;\n\n    static int Cost(int sum) {\n        return sum >= FREE_FROM ? 0 : PRICE;\n    }\n}",
             "answer": [1, 5],
+            "spots": [{ "line": 1, "tok": "delivery" }, { "line": 5, "tok": "Cost" }],
             "why": "Строка 1: класс пишется в PascalCase — Delivery. Строка 5: метод — camelCase и с глагола, например calculateCost. Константы на строках 2–3 оформлены верно." },
           { "type": "match", "q": "Соедини принцип с примером",
             "left": ["DRY", "KISS", "YAGNI", "Код-стайл"],

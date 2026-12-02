@@ -361,12 +361,13 @@ try (Stream&lt;String&gt; lines = Files.lines(log)) {
         },
         {
          "type": "bug",
-         "q": "Программа не компилируется (импорты опущены — считай, что они на месте). Отметь обе строки, которые связаны с ошибкой: где IDEA подчеркнёт красным и где можно её исправить.",
+         "q": "Программа не компилируется (импорты опущены — считай, что они на месте). Отметь оба места, связанные с ошибкой: где IDEA подчеркнёт красным и где можно её исправить.",
          "code": "public class Count {\n    public static void main(String[] args) {\n        List<String> lines = Files.readAllLines(Path.of(\"a.txt\"));\n        System.out.println(lines.size());\n    }\n}",
          "answer": [
           2,
           3
          ],
+         "spots": [{ "line": 3, "tok": "readAllLines" }, { "line": 2, "after": ")" }],
          "why": "Строка 3: IDEA подчеркнёт красным readAllLines — метод объявлен с throws IOException, а это checked-исключение, и его никто не обработал. Строка 2: исправить можно в заголовке main — дописать throws IOException. Второй способ — обернуть строку 3 в try-catch."
         },
         {

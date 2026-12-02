@@ -300,11 +300,11 @@ try {
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "try {\n    int n = Integer.parseInt(text);\n} catch (RuntimeException e) {\n    System.out.println(\"Ошибка\");\n} catch (NumberFormatException e) {\n    System.out.println(\"Не число\");\n}",
          "answer": [
           5
-         ],
+         ], "spots": [{"line": 5, "tok": "NumberFormatException"}],
          "why": "RuntimeException — общий родитель, catch с ним уже перехватывает и NumberFormatException. catch (NumberFormatException) недостижим: «has already been caught». Частные catch — выше общих."
         },
         {

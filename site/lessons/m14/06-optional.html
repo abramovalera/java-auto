@@ -269,9 +269,9 @@ if (nobody == null) { … }</code></pre>
             "left": ["Есть запасное значение", "Пусто = баг, упасть с сообщением", "Сделать что-то, только если есть", "Значение может быть null"],
             "right": ["orElse(…)", "orElseThrow(() -&gt; new …)", "ifPresent(…)", "Optional.ofNullable(…)"],
             "why": "orElse — по умолчанию, orElseThrow — пустота как ошибка, ifPresent — действие при наличии, ofNullable — переход от значения, которое может быть null." },
-          { "type": "bug", "q": "Какая строка упадёт при запуске?",
+          { "type": "bug", "q": "Где программа упадёт при запуске?",
             "code": "Optional<String> a = Optional.ofNullable(null);\nOptional<String> b = Optional.empty();\nString c = a.orElse(\"гость\");\nOptional<String> d = Optional.of(null);",
-            "answer": [4], "why": "Optional.of(null) выбрасывает NullPointerException. ofNullable(null) спокойно возвращает пустой Optional." },
+            "answer": [4], "spots": [{ "line": 4, "tok": "of" }], "why": "Optional.of(null) выбрасывает NullPointerException. ofNullable(null) спокойно возвращает пустой Optional." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
               { "s": "Аргумент <code>orElse(…)</code> вычисляется, даже если в Optional есть значение", "a": true },

@@ -336,11 +336,11 @@ Arrays.sort(players, (a, b) -&gt; Integer.compare(b.score, a.score));</code></pr
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "Runnable r1 = new Runnable() {\n    public void run() { System.out.println(\"Привет\"); }\n};\nRunnable r2 = new Runnable();\nr1.run();",
          "answer": [
           4
-         ],
+         ], "spots": [{"line": 4, "tok": "Runnable", "nth": 2, "or": [{"line": 4, "tok": "new"}, {"line": 4, "after": ")"}]}],
          "why": "new Runnable() без тела — попытка создать объект интерфейса. С телом { … } — это анонимный класс, так можно."
         },
         {

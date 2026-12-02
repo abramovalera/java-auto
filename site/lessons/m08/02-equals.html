@@ -218,11 +218,11 @@ System.out.println(answer.equals("да"));   // 💥 NullPointerException</code>
         },
         {
          "type": "bug",
-         "q": "Пользователь вводит пароль. В какой строке ошибка?",
+         "q": "Пользователь вводит пароль. Где ошибка?",
          "code": "Scanner sc = new Scanner(System.in);\nString pass = sc.nextLine();\nif (pass == \"qwerty\") {\n    System.out.println(\"Вход выполнен\");\n}",
          "answer": [
           3
-         ],
+         ], "spots": [{"line": 3, "tok": "=="}],
          "why": "Строку, которую вернул Scanner, сравнивают через <code>==</code> — это сравнение по ссылке, ответ всегда false. Нужно <code>pass.equals(\"qwerty\")</code>."
         },
         {

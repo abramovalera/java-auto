@@ -281,11 +281,11 @@ System.out.println(sum);   // 21</code></pre>
         },
         {
          "type": "bug",
-         "q": "Эта программа падает с ArrayIndexOutOfBoundsException. В какой строке причина?",
+         "q": "Эта программа падает с ArrayIndexOutOfBoundsException. Где причина?",
          "code": "int[] a = {1, 2, 3, 4};\nfor (int i = 0; i < a.length; i++) {\n    System.out.println(a[i] + a[i + 1]);\n}",
          "answer": [
           3
-         ],
+         ], "spots": [{"line": 3, "tok": "1", "or": [{"line": 3, "tok": "+", "last": true}]}],
          "why": "Когда i = 3 (последняя итерация), обращение a[i + 1] — это a[4], а такого элемента нет. Для соседей условие должно быть i &lt; a.length - 1."
         },
         {

@@ -295,11 +295,12 @@ C:\Users\Misha\AppData\Local\Temp\import-4417932013577349002</span></pre>
         },
         {
          "type": "bug",
-         "q": "Код должен скопировать отчёт в папку archive. В какой строке ошибка?",
+         "q": "Код должен скопировать отчёт в папку archive. Где ошибка?",
          "code": "Path report = Path.of(\"report.html\");\nPath archive = Path.of(\"archive\");\nFiles.createDirectories(archive);\nFiles.copy(report, archive);",
          "answer": [
           4
          ],
+         "spots": [{ "line": 4, "tok": "archive", "or": [{ "line": 4, "after": "archive" }] }],
          "why": "Вторым аргументом нужен путь нового файла: archive.resolve(report.getFileName()). А сейчас copy попытается создать файл с именем archive — а там уже папка."
         },
         {

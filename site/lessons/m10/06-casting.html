@@ -279,11 +279,11 @@ a.speak();</code></pre>
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "Cat cat = new Cat();\nAnimal a = cat;\nCat c2 = (Cat) a;\nDog dog = (Dog) cat;",
          "answer": [
           4
-         ],
+         ], "spots": [{"line": 4, "tok": "Dog", "nth": 2, "or": [{"line": 4, "tok": "cat"}]}],
          "why": "Переменная типа Cat никогда не ссылается на собаку — компилятор знает это заранее: incompatible types."
         },
         {

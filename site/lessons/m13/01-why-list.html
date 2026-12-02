@@ -196,9 +196,9 @@ public class CartDemo {
           { "type": "single", "q": "Как узнать, сколько элементов в списке <code>list</code>?",
             "options": ["list.length", "list.size()", "list.length()", "list.count()"], "answer": 1,
             "why": "У списка — метод size(). length — у массива, length() — у строки." },
-          { "type": "bug", "q": "В какой строке программа упадёт при запуске?",
+          { "type": "bug", "q": "Где программа упадёт при запуске?",
             "code": "List<String> days = new ArrayList<>();\ndays.add(\"пн\");\ndays.add(\"вт\");\ndays.set(1, \"ср\");\ndays.set(2, \"чт\");",
-            "answer": [5], "why": "set меняет существующий элемент, а элемента номер 2 нет: размер 2. Будет IndexOutOfBoundsException. Добавлять — через add." }
+            "answer": [5], "spots": [{ "line": 5, "tok": "2", "or": [{ "line": 5, "tok": "set" }] }], "why": "set меняет существующий элемент, а элемента номер 2 нет: размер 2. Будет IndexOutOfBoundsException. Добавлять — через add." }
         ] }
       </script>
     </div>

@@ -363,9 +363,10 @@ public class Playlist {
             "code": "StringBuilder sb = new StringBuilder(\"a\");\nStringBuilder same = sb.append(\"b\");\nsame.append(\"c\");\nSystem.out.println(sb + \" \" + (sb == same));",
             "answer": "abc true",
             "why": "append меняет сам StringBuilder и возвращает this — ссылку на тот же объект. Поэтому sb и same — один объект, и в нём уже abc. На этом же и держится цепочка у строителя." },
-          { "type": "bug", "q": "Код не компилируется. В какой строке ошибка?",
+          { "type": "bug", "q": "Код не компилируется. Где ошибка?",
             "code": "Sandwich s = new Sandwich.Builder(\"белый\")\n        .cheese()\n        .cutlets(2);\nSystem.out.println(s);",
             "answer": [3],
+            "spots": [{ "line": 3, "after": ")" }],
             "why": "Цепочка закончилась на cutlets(...), а он возвращает Builder, а не Sandwich. Забыли последний шаг .build() — его нужно дописать в строке 3." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [

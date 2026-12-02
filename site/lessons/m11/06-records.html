@@ -279,12 +279,12 @@ System.out.println("На форуме: " + admin.login() + " (" + admin.role() +
         },
         {
          "type": "bug",
-         "q": "Отметь обе строки, которые не скомпилируются",
+         "q": "Отметь обе ошибки компиляции",
          "code": "record Point(int x, int y) { }\n\nPoint p = new Point(3, 4);\nint a = p.x();\nint b = p.getY();\np.x = 10;\nPoint q = new Point(p.x() + 1, p.y());",
          "answer": [
           5,
           6
-         ],
+         ], "spots": [{"line": 5, "tok": "getY"}, {"line": 6, "tok": "x"}],
          "why": "Методы доступа без get: y(), а не getY(). Поля final — присвоить нельзя. «Изменить» = создать новый объект, как в последней строке."
         },
         {

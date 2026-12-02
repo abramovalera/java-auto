@@ -134,11 +134,11 @@
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "interface Flyable { void fly(); }\nclass Plane implements Flyable {\n    public void fly() { }\n    void land() { }\n}\nFlyable f = new Plane();\nf.fly();\nf.land();",
          "answer": [
           8
-         ],
+         ], "spots": [{"line": 8, "tok": "land"}],
          "why": "Через переменную типа интерфейса можно вызвать только методы, объявленные в интерфейсе."
         },
         {

@@ -211,9 +211,9 @@ new Child();</code></pre>
       <script type="application/json">
       { "title": "Найди ошибки", "icon": "🐞",
         "items": [
-          { "type": "bug", "q": "15. Тут две ошибки компиляции. Отметь обе строки",
+          { "type": "bug", "q": "15. Тут две ошибки компиляции. Отметь обе",
             "code": "interface Device {\n    void turnOn();\n}\nenum Color { RED, GREEN }\nrecord Lamp(Color color) implements Device {\n    public void turnOn() { System.out.println(color + \" горит\"); }\n}\nDevice d = new Device();\nColor c = new Color();\nLamp lamp = new Lamp(Color.RED);\nlamp.turnOn();",
-            "answer": [8, 9], "why": "Строка 8: объект интерфейса создать нельзя. Строка 9: объекты enum создаёт только Java. А record, реализующий интерфейс, — законно: строки 5–7 и 10–11 в порядке." }
+            "answer": [8, 9], "spots": [{"line": 8, "tok": "Device", "nth": 2, "or": [{"line": 8, "tok": "new"}]}, {"line": 9, "tok": "Color", "nth": 2, "or": [{"line": 9, "tok": "new"}]}], "why": "Строка 8: объект интерфейса создать нельзя. Строка 9: объекты enum создаёт только Java. А record, реализующий интерфейс, — законно: строки 5–7 и 10–11 в порядке." }
         ] }
       </script>
     </div>

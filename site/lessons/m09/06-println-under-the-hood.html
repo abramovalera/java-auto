@@ -682,12 +682,12 @@ class Bomb {
         },
         {
          "type": "bug",
-         "q": "Какие строки не скомпилируются? (import java.io.PrintStream есть)",
+         "q": "Найди ошибки компиляции (import java.io.PrintStream есть)",
          "code": "PrintStream p = System.out;\np.println(\"A\");\nSystem s = new System();\nSystem.out = p;",
          "answer": [
           3,
           4
-         ],
+         ], "spots": [{"line": 3, "tok": "System", "nth": 2, "or": [{"line": 3, "tok": "new"}]}, {"line": 4, "tok": "out"}],
          "why": "Конструктор System — private, объект не создать. Поле out — final, присвоить нельзя."
         },
         {

@@ -358,11 +358,11 @@ history.getOperations()[0] = 1_000_000;      // поменяли «чужую» 
         },
         {
          "type": "bug",
-         "q": "Класс хочет, чтобы возраст был от 0 до 150. Какая строка ломает эту защиту?",
+         "q": "Класс хочет, чтобы возраст был от 0 до 150. Что ломает эту защиту?",
          "code": "class Person {\n    private int age;\n    public int counter;\n    void setAge(int age) {\n        if (age >= 0 && age <= 150) this.age = age;\n    }\n    void forceAge(int age) { this.age = age; }\n}",
          "answer": [
           7
-         ],
+         ], "spots": [{"line": 7, "tok": "forceAge", "or": [{"line": 7, "tok": "="}]}],
          "why": "forceAge записывает любое число без проверки — через него инвариант «0..150» нарушается. Поле counter публичное, но к возрасту оно отношения не имеет."
         },
         {

@@ -226,7 +226,7 @@ if (total == 0.3) {
       <script type="application/json">
       { "title": "Найди ловушку",
         "items": [
-          { "type": "bug", "q": "Из-за какой строки сообщение печатается всегда?", "code": "int errors = 0;\nif (errors > 0); {\n    System.out.println(\"Тест упал\");\n}", "answer": [2],
+          { "type": "bug", "q": "Из-за чего сообщение печатается всегда?", "code": "int errors = 0;\nif (errors > 0); {\n    System.out.println(\"Тест упал\");\n}", "answer": [2], "spots": [{ "line": 2, "tok": ";" }],
             "why": "Точка с запятой после <code>if (…)</code> — пустое тело. Блок стоит отдельно и выполняется всегда." },
           { "type": "predict", "q": "Что выведет программа?", "code": "int x = 7;\nif (x > 10)\n    System.out.println(\"большое\");\n    System.out.println(\"число\");\nSystem.out.println(\"конец\");", "answer": "число\nконец",
             "why": "Без скобок тело if — только одна следующая инструкция. «число» — уже вне if, отступ ничего не значит." },

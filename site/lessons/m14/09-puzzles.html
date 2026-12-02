@@ -140,9 +140,10 @@
             "code": "interface Calc {\n    int apply(int a, int b);\n    int reset();\n}\nCalc plus = (a, b) -> a + b;",
             "options": ["Да", "Нет: Calc — не функциональный интерфейс"], "answer": 1,
             "why": "В Calc два абстрактных метода. Лямбда не знает, какой из них реализует: <em>Calc is not a functional interface</em>. Будь reset() default-методом — всё бы скомпилировалось." },
-          { "type": "bug", "q": "13. Какая строка не скомпилируется?",
+          { "type": "bug", "q": "13. Где ошибка компиляции?",
             "code": "List<String> names = List.of(\"Аня\", \"Борис\");\nlong a = names.stream().count();\nint b = names.stream().count();\nint c = names.size();",
             "answer": [3],
+            "spots": [{ "line": 3, "tok": "int" }],
             "why": "count() возвращает long, а long в int без явного приведения не кладётся: <em>possible lossy conversion from long to int</em>. А size() у списка — int." }
         ] }
       </script>
@@ -168,9 +169,10 @@
             "code": "List<Integer> evens = Stream.of(1, 2, 3, 4)\n        .filter(x -> x % 2 == 0)\n        .toList();\nevens.add(6);\nSystem.out.println(evens);",
             "options": ["[2, 4, 6]", "[2, 4]", "UnsupportedOperationException"], "answer": 2,
             "why": "toList() возвращает неизменяемый список. Нужен изменяемый — <code>collect(Collectors.toList())</code> или <code>new ArrayList&lt;&gt;(…)</code>." },
-          { "type": "bug", "q": "17. Найди строку, которая упадёт при запуске.",
+          { "type": "bug", "q": "17. Где программа упадёт при запуске?",
             "code": "List<String> list = new ArrayList<>(List.of(\"a\", \"\"));\nlist.removeIf(String::isEmpty);\nMap<String, Integer> stock = Stream.of(\"чай\", \"кофе\", \"чай\")\n        .collect(Collectors.toMap(s -> s, s -> 1));\nSystem.out.println(list + \" \" + stock);",
             "answer": [4],
+            "spots": [{ "line": 4, "after": "1", "or": [{ "line": 4, "tok": "toMap" }] }],
             "why": "Ключ «чай» встретился дважды, а функции слияния нет — <em>IllegalStateException: Duplicate key чай</em>. Строки 1–2 в порядке: removeIf работает на изменяемом ArrayList. Исправить toMap: третий аргумент <code>Integer::sum</code> — получится {чай=2, кофе=1} (порядок в HashMap может быть другим)." }
         ] }
       </script>

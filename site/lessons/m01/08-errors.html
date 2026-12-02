@@ -223,9 +223,9 @@
             "left": ["';' expected", "cannot find symbol", "unclosed string literal", "reached end of file while parsing"],
             "right": ["Забыта точка с запятой", "Опечатка в имени или неверный регистр букв", "Не закрыта кавычка у текста", "Не хватает закрывающей фигурной скобки"],
             "why": "Четыре самых частых сообщения. Узнаёшь их — и половина ошибок чинится за секунды." },
-          { "type": "bug", "q": "Компилятор пишет <code>unclosed string literal</code>. Какая строка виновата?",
+          { "type": "bug", "q": "Компилятор пишет <code>unclosed string literal</code>. Где ошибка?",
             "code": "public class Note {\n    public static void main(String[] args) {\n        System.out.println(\"Список покупок:\");\n        System.out.println(\"- хлеб);\n        System.out.println(\"- сыр\");\n    }\n}",
-            "answer": [4], "why": "В строке 4 у строкового литерала нет закрывающей кавычки: <code>\"- хлеб);</code>. Java считает, что строка тянется до конца строки кода, и не находит ей конца." },
+            "answer": [4], "spots": [{ "line": 4, "after": "хлеб" }], "why": "В строке 4 у строкового литерала нет закрывающей кавычки: <code>\"- хлеб);</code>. Java считает, что строка тянется до конца строки кода, и не находит ей конца." },
           { "type": "single", "q": "Компилятор пишет <code>cannot find symbol</code> и показывает на <code>system.out.println</code>. В чём дело?",
             "options": ["Не хватает точки с запятой", "system написано с маленькой буквы", "Неправильное имя файла"], "answer": 1,
             "why": "Класс называется <code>System</code> — с большой буквы. <code>system</code> для Java — неизвестное имя. Про <code>;</code> было бы <em>';' expected</em>." }
@@ -345,7 +345,7 @@
             "why": "Формула: <code>файл:строка: error: описание</code>. Число ошибок пишется отдельно внизу: <em>1 error</em>." },
           { "type": "bug", "q": "Найди обе ошибки",
             "code": "public class Weather {\n    public static void main(String[] args) {\n        System.out.printIn(\"Сегодня солнечно\");\n        system.out.println(\"Завтра дождь\");\n    }\n}",
-            "answer": [3, 4], "why": "Строка 3 — <code>printIn</code> с большой «i» вместо <code>println</code> с маленькой «L». Строка 4 — <code>system</code> с маленькой буквы. Обе дадут <em>cannot find symbol</em>." },
+            "answer": [3, 4], "spots": [{ "line": 3, "tok": "printIn" }, { "line": 4, "tok": "system" }], "why": "Строка 3 — <code>printIn</code> с большой «i» вместо <code>println</code> с маленькой «L». Строка 4 — <code>system</code> с маленькой буквы. Обе дадут <em>cannot find symbol</em>." },
           { "type": "order", "q": "Застрял на ошибке. Расставь действия по порядку",
             "lines": ["Прочитать сообщение целиком: файл, строка, описание", "Посмотреть на указанную строку и строку выше", "Сравнить с работающим примером", "Исправить одну вещь и запустить снова", "Написать наставнику /hint"],
             "why": "Наставник — последняя ступенька: сначала попробуй сам, так навык растёт быстрее." }

@@ -365,11 +365,11 @@ class ShelterCat {                           // без public — в том же
         },
         {
          "type": "bug",
-         "q": "Какая строка в main не скомпилируется?",
+         "q": "Где в main ошибка компиляции?",
          "code": "class Wallet {\n    private int money;\n    int getMoney() { return money; }\n}\n\n// в main другого класса:\nWallet w = new Wallet();\nSystem.out.println(w.getMoney());\nw.money = 100;",
          "answer": [
           9
-         ],
+         ], "spots": [{"line": 9, "tok": "money"}],
          "why": "money — private-поле: из другого класса обратиться к нему нельзя. Ошибка: money has private access in Wallet."
         },
         {

@@ -601,9 +601,10 @@ assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }</code
             "left": ["src/main/java", "src/test/java", "build", "~/.gradle/caches", "gradle/wrapper"],
             "right": ["Код программы", "Тесты", "Результаты сборки", "Скачанные библиотеки", "Какая версия Gradle нужна проекту"],
             "why": "Код и тесты — раздельно; build можно удалить в любой момент (clean); кэш — скачанные библиотеки, общие для всех проектов; wrapper гарантирует всем одну версию Gradle." },
-          { "type": "bug", "q": "Load Gradle Changes завершился ошибкой: Gradle не может найти одну из библиотек. В какой строке ошибка?",
+          { "type": "bug", "q": "Load Gradle Changes завершился ошибкой: Gradle не может найти одну из библиотек. Где ошибка?",
             "code": "repositories {\n    mavenCentral()\n}\n\ndependencies {\n    testImplementation(\"org.junit.jupiter:junit-jupiter:5.11.4\")\n    testImplementation(\"org.assertj:assertj-core\")\n}",
             "answer": [7],
+            "spots": [{ "line": 7, "tok": "\"org.assertj:assertj-core\"" }],
             "why": "У assertj-core нет версии: нужно три части группа:имя:версия. Gradle пишет Could not find org.assertj:assertj-core:. — с пустым местом после последнего двоеточия." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [

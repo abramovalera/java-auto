@@ -345,8 +345,8 @@ System.out.println(message);</code></pre>
       <script type="application/json">
       { "title": "Ошибки с переменными",
         "items": [
-          { "type": "bug", "q": "В какой строке ошибка компиляции?", "code": "int apples = 4;\nint pears = 2;\nint apples = apples + pears;\nSystem.out.println(apples);", "answer": [3], "why": "apples уже объявлена в строке 1. Чтобы присвоить ей новое значение, тип не пишут: apples = apples + pears;" },
-          { "type": "bug", "q": "А здесь?", "code": "int total;\nint bonus = 5;\nSystem.out.println(total + bonus);", "answer": [3], "why": "total объявлена, но не инициализирована — читать переменную без значения нельзя: variable total might not have been initialized. Сама строка 1 законна: объявить без значения можно." },
+          { "type": "bug", "q": "Где ошибка компиляции?", "code": "int apples = 4;\nint pears = 2;\nint apples = apples + pears;\nSystem.out.println(apples);", "answer": [3], "spots": [{ "line": 3, "tok": "int" }], "why": "apples уже объявлена в строке 1. Чтобы присвоить ей новое значение, тип не пишут: apples = apples + pears;" },
+          { "type": "bug", "q": "А здесь?", "code": "int total;\nint bonus = 5;\nSystem.out.println(total + bonus);", "answer": [3], "spots": [{ "line": 3, "tok": "total" }], "why": "total объявлена, но не инициализирована — читать переменную без значения нельзя: variable total might not have been initialized. Сама строка 1 законна: объявить без значения можно." },
           { "type": "multi", "q": "Какие имена переменных Java примет?", "options": ["player2", "2player", "my_score", "my score", "Class", "class"], "answer": [0, 2, 4], "why": "Начинать с цифры нельзя, пробелы нельзя, class — служебное слово. А Class с большой буквы — уже другое слово, его Java примет (хотя так называть переменную не стоит)." }
         ] }
       </script>

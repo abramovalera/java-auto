@@ -334,11 +334,11 @@ class PickupDelivery extends Delivery {
        "items": [
         {
          "type": "bug",
-         "q": "В какой строке ошибка компиляции?",
+         "q": "Где ошибка компиляции?",
          "code": "abstract class Shape {\n    abstract double area();\n}\nclass Square extends Shape {\n    double area() { return 4; }\n}\nShape a = new Square();\nShape b = new Shape();",
          "answer": [
           8
-         ],
+         ], "spots": [{"line": 8, "tok": "Shape", "nth": 2, "or": [{"line": 8, "tok": "new"}]}],
          "why": "Объект абстрактного класса создать нельзя. А <code>Shape a = new Square()</code> — нормально: переменная абстрактного типа хранит ссылку на объект конкретного класса."
         },
         {

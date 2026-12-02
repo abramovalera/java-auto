@@ -264,11 +264,11 @@ class Checkout {
         },
         {
          "type": "bug",
-         "q": "В какой строке ошибка компиляции?",
+         "q": "Где ошибка компиляции?",
          "code": "interface Flyable { void fly(); }\nclass Plane implements Flyable {\n    public void fly() { }\n    void refuel() { }\n}\nFlyable f = new Plane();\nf.fly();\nf.refuel();",
          "answer": [
           8
-         ],
+         ], "spots": [{"line": 8, "tok": "refuel"}],
          "why": "Через переменную типа Flyable можно вызвать только методы, объявленные в интерфейсе. refuel() в нём нет."
         },
         {

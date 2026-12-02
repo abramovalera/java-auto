@@ -140,11 +140,11 @@
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "class Dog {\n    String name;\n    static int count;\n    Dog(String name) { this.name = name; count++; }\n    static void info() { System.out.println(count); }\n    void bark() { System.out.println(name + \": гав\"); }\n    static void wrong() { System.out.println(name); }\n}",
          "answer": [
           7
-         ],
+         ], "spots": [{"line": 7, "tok": "name"}],
          "why": "В static-методе нет this — нельзя обращаться к полю name напрямую."
         },
         {

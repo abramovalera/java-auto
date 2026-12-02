@@ -163,11 +163,12 @@
         },
         {
          "type": "bug",
-         "q": "Код должен вывести строки CSV без заголовка. В какой строке ошибка?",
+         "q": "Код должен вывести строки CSV без заголовка. Где ошибка?",
          "code": "List<String> lines = Files.readAllLines(Path.of(\"users.csv\"));\nfor (int i = 0; i < lines.size(); i++) {\n    String[] c = lines.get(i).split(\",\");\n    System.out.println(c[0] + \" → \" + c[2]);\n}",
          "answer": [
           2
          ],
+         "spots": [{ "line": 2, "tok": "0" }],
          "why": "Цикл начинается с 0 — заголовок не пропущен. Нужно i = 1 (или skip(1) в стриме)."
         },
         {

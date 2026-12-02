@@ -443,9 +443,9 @@ class Valve {
           { "type": "single", "q": "А какой метод закончил бы работу <b>последним</b>, если бы аварии не было?",
             "options": ["Pump.pump", "Kettle.boil", "Kitchen.main"], "answer": 2,
             "why": "LIFO: первым начал — последним закончит. main ждёт всех." },
-          { "type": "bug", "q": "Программа падает с NullPointerException. В какой строке?",
+          { "type": "bug", "q": "Программа падает с NullPointerException. Где?",
             "code": "class Car {\n    Engine engine;\n    void drive() {\n        engine.start();\n    }\n}\nclass Engine {\n    void start() { System.out.println(\"Вжух\"); }\n}",
-            "answer": [4], "why": "Полю engine никто не присвоил ссылку на объект — в нём значение по умолчанию null. Нужно инициализировать поле: Engine engine = new Engine();" },
+            "answer": [4], "spots": [{"line": 4, "tok": "engine"}], "why": "Полю engine никто не присвоил ссылку на объект — в нём значение по умолчанию null. Нужно инициализировать поле: Engine engine = new Engine();" },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
               { "s": "Каждая строка «at» в stack trace — это один фрейм стека", "a": true },

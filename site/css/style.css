@@ -1550,3 +1550,24 @@ body:not(.mode-free) .free-only { display: none !important; }
 .upd-status pre { margin: 6px 0 0; white-space: pre-wrap; font: 12.5px var(--mono); max-height: 140px; overflow: auto; }
 .upd-manual { margin-top: 12px; }
 .upd-manual summary { cursor: pointer; color: var(--muted); font-weight: 800; }
+/* «Найди ошибку» с точным местом: кликается кусочек кода или промежуток между символами */
+.ck-spots .ck-row { display: grid; grid-template-columns: 38px 1fr; padding: 3px 12px 3px 0; font: 14.5px/1.7 var(--mono); color: var(--code-ink); }
+.ck-spots .ck-row .no { color: #6b6f8a; text-align: right; padding-right: 12px; user-select: none; }
+.ck-spots .ck-row code { white-space: pre; background: none; color: inherit; padding: 0; font: inherit; overflow: visible; }
+.ck-bug.ck-spots { overflow-x: auto; overflow-y: hidden; }
+.ck-spots .ck-row { min-width: max-content; }
+.ck-tok { cursor: pointer; border-radius: 4px; padding: 1px 0; transition: background .12s; }
+.ck-tok:hover { background: rgba(255,255,255,.12); }
+.ck-tok.sel { background: rgba(91,91,214,.55); box-shadow: 0 0 0 2px #8c8cff; }
+.ck-tok.right { background: rgba(31,179,90,.4); box-shadow: 0 0 0 2px #3ddc7a; }
+.ck-tok.wrong { background: rgba(236,70,70,.4); box-shadow: 0 0 0 2px #ff7070; }
+.ck-tok.missed { box-shadow: 0 0 0 2px #3ddc7a; outline: 2px dashed #3ddc7a; outline-offset: 2px; }
+.ck-gap { display: inline-block; position: relative; width: 12px; margin: 0 -6px; height: 1.35em; vertical-align: -0.3em; cursor: pointer; z-index: 1; }
+.ck-gap::after { content: ""; position: absolute; left: 5px; top: -1px; bottom: -1px; width: 2px; border-radius: 2px; background: transparent; transition: background .12s; }
+.ck-gap:hover::after { background: rgba(255,255,255,.7); }
+.ck-gap.sel::after { background: #b4b4ff; width: 4px; left: 4px; top: -3px; bottom: -3px; box-shadow: 0 0 8px 2px #8c8cff; }
+.ck-gap.right::after { background: #5df59a; width: 4px; left: 4px; top: -3px; bottom: -3px; box-shadow: 0 0 8px 2px #3ddc7a; }
+.ck-gap.wrong::after { background: #ff7070; width: 4px; left: 4px; top: -3px; bottom: -3px; box-shadow: 0 0 8px 2px #ff7070; }
+.ck-gap.missed::after { background: #5df59a; width: 4px; left: 4px; top: -3px; bottom: -3px; animation: ck-blink 1s steps(2) 3; }
+@keyframes ck-blink { 50% { opacity: 0; } }
+.locked .ck-tok, .locked .ck-gap { pointer-events: none; }

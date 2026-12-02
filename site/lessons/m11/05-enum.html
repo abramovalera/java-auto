@@ -296,11 +296,11 @@ System.out.println(lang.getGreeting() + ", Аня!");</code></pre>
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "enum Level {\n    LOW(1), HIGH(10);\n    private final int weight;\n    Level(int weight) { this.weight = weight; }\n}\nLevel a = Level.HIGH;\nLevel b = new Level(5);",
          "answer": [
           7
-         ],
+         ], "spots": [{"line": 7, "tok": "Level", "nth": 2, "or": [{"line": 7, "tok": "new"}]}],
          "why": "Объекты enum создаёт только сама Java — по одному на константу. Конструктор enum всегда приватный."
         },
         {

@@ -342,11 +342,12 @@ System.out.println(counts);</code></pre>
         },
         {
          "type": "bug",
-         "q": "Программа падает с NullPointerException. В какой строке?",
+         "q": "Программа падает с NullPointerException. Где именно?",
          "code": "Map<String, Integer> stock = new HashMap<>();\nstock.put(\"яблоки\", 10);\nint apples = stock.get(\"яблоки\");\nint pears = stock.get(\"груши\");\nSystem.out.println(apples + pears);",
          "answer": [
           4
          ],
+         "spots": [{ "line": 4, "tok": "get" }],
          "why": "Груш нет — get вернул null, распаковка null в int падает. Безопасно: getOrDefault(\"груши\", 0)."
         },
         {

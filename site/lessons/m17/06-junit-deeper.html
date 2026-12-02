@@ -25,9 +25,9 @@
       <script type="application/json">
       { "title": "Вспомним основы JUnit", "icon": "🔁",
         "items": [
-          { "type": "bug", "q": "В каком тесте ошибка: он зелёный, но ничего не проверяет?",
+          { "type": "bug", "q": "Один тест зелёный, но ничего не проверяет. Где ошибка?",
             "code": "@Test\nvoid feeForSmallOrder() {\n    assertEquals(199, DeliveryFee.feeFor(500));\n}\n\n@Test\nvoid feeForBigOrder() {\n    DeliveryFee.feeFor(2500);\n}\n\n@Test\nvoid zeroRejected() {\n    assertThrows(IllegalArgumentException.class,\n            () -> DeliveryFee.feeFor(0));\n}",
-            "answer": [8], "why": "Во втором тесте нет assert: метод вызывается, а результат никто не сравнивает." },
+            "answer": [8], "spots": [{ "line": 8, "before": "DeliveryFee" }], "why": "Во втором тесте нет assert: метод вызывается, а результат никто не сравнивает." },
           { "type": "single", "q": "Что не так в <code>assertEquals(fee, 199)</code>?",
             "options": ["Ничего, порядок не важен", "Перепутаны ожидаемое и фактическое — при падении сообщение будет врать", "Не скомпилируется"], "answer": 1,
             "why": "Сначала expected, потом actual. Иначе JUnit напишет «ждали 0, а было 199» наоборот." }

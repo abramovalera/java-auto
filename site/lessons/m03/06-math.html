@@ -275,11 +275,11 @@ int n = (int) (Math.random() * (max - min + 1)) + min;   // от 10 до 20 вк
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "int a = Math.abs(-5);\nint b = Math.max(3, 8);\nint p = Math.pow(2, 10);\nSystem.out.println(a + b + p);",
          "answer": [
           3
-         ],
+         ], "spots": [{ "line": 3, "before": "Math", "or": [ { "line": 3, "tok": "pow" } ] }],
          "why": "Math.pow возвращает double, а инициализировать переменную int значением double без приведения (int) нельзя."
         },
         {

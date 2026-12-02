@@ -352,11 +352,11 @@ public class Coffee {
         },
         {
          "type": "bug",
-         "q": "Пользователь вводит возраст, потом имя из двух слов. Какая строка всё портит?",
+         "q": "Пользователь вводит возраст, потом имя из двух слов. Где ошибка?",
          "code": "Scanner sc = new Scanner(System.in);\nint age = sc.nextInt();\nString name = sc.nextLine();\nSystem.out.println(name + \", \" + age);",
          "answer": [
           3
-         ],
+         ], "spots": [{ "line": 3, "tok": "nextLine", "or": [ { "line": 3, "before": "String" } ] }],
          "why": "nextInt оставил на ленте Enter, и nextLine сразу вернул пустую строку — ею и инициализировалась name. Нужен лишний sc.nextLine() перед чтением имени."
         },
         {

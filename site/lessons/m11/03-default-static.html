@@ -312,9 +312,9 @@ public class Toys {
           { "type": "single", "q": "Класс реализует A и B, в обоих есть <code>default void go()</code>. Класс go() не переопределил. Что будет?",
             "options": ["Возьмётся go() из A — он записан первым", "Ошибка компиляции", "Ошибка при запуске"], "answer": 1,
             "why": "Проблема ромба: Java не выбирает за программиста. Надо переопределить go() и при желании вызвать A.super.go() или B.super.go()." },
-          { "type": "bug", "q": "Какая строка не скомпилируется?",
+          { "type": "bug", "q": "Где ошибка компиляции?",
             "code": "interface Limits {\n    int MAX = 3;\n    static int twice() { return MAX * 2; }\n}\nSystem.out.println(Limits.MAX);\nSystem.out.println(Limits.twice());\nLimits.MAX = 10;",
-            "answer": [7], "why": "Поле интерфейса — public static final, то есть константа. Изменить её нельзя." },
+            "answer": [7], "spots": [{"line": 7, "tok": "MAX"}], "why": "Поле интерфейса — public static final, то есть константа. Изменить её нельзя." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
               { "s": "default-метод можно переопределить в реализации", "a": true },

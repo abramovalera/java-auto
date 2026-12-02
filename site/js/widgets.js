@@ -770,6 +770,31 @@
   const normOut = (s) => String(s ?? "").replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
   const codeHtml = (src) => `<pre class="ck-code"><code>${JC.highlightJava(src)}</code></pre>`;
 
+  // <bugspots> — вопрос «найди ошибку»: строка кода → кусочки; место ошибки из данных урока → кусочек или промежуток.
+  // Тот же код проверяет разметку уроков: node tools/check-bug-spots.js (вырезает его отсюда по этим меткам).
+  function codeTokens(line) {
+    const re = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$|[A-Za-z_$А-Яа-яЁё][\w$А-Яа-яЁё]*|\d[\d_]*(?:\.\d[\d_]*)?[LlFfDd]?|==|!=|<=|>=|&&|\|\||\+\+|--|->|\+=|-=|\*=|\/=|%=|::|\S/g;
+    const out = []; let m;
+    while ((m = re.exec(line))) out.push({ t: m[0], s: m.index, e: m.index + m[0].length });
+    return out;
+  }
+  /**
+   * Место ошибки → { line, kind: "tok" | "gap", i } или null, если в строке такого нет.
+   * { line, tok: "Sytem" } — неверный кусочек; { line, after: ")" } — не хватает чего-то сразу после кусочка;
+   * { line, before: "x" } — перед кусочком; { line, end: true } — в конце строки. nth: 2 — второе такое же на строке, last: true — последнее.
+   * Промежуток i — сразу после кусочка i (i = -1 — перед первым). У места могут быть равноценные варианты: or: [ {...} ].
+   */
+  function resolveSpot(lines, sp) {
+    const toks = codeTokens(lines[sp.line - 1] || "");
+    const find = (text) => { const idx = []; toks.forEach((t, i) => { if (t.t === text) idx.push(i); }); if (!idx.length) return -1; const k = sp.last ? idx[idx.length - 1] : idx[(sp.nth || 1) - 1]; return k == null ? -1 : k; };
+    if (sp.tok != null) { const i = find(sp.tok); return i < 0 ? null : { line: sp.line, kind: "tok", i }; }
+    if (sp.after != null) { const i = find(sp.after); return i < 0 ? null : { line: sp.line, kind: "gap", i }; }
+    if (sp.before != null) { const i = find(sp.before); return i < 0 ? null : { line: sp.line, kind: "gap", i: i - 1 }; }
+    if (sp.end) return toks.length ? { line: sp.line, kind: "gap", i: toks.length - 1 } : null;
+    return null;
+  }
+  // </bugspots>
+
   W.check = function (el) {
     const data = readData(el);
     const items = data.items;
@@ -922,6 +947,29 @@
       bug(box, it, st, ready) {
         st.picks = new Set();
         const lines = it.code.split("\n");
+        if (it.spots) { // точное место: неверный кусочек кода или промежуток, где чего-то не хватает
+          const need = it.spots.length;
+          const gap = (n, i) => `<span class="ck-gap" data-key="${n}:gap:${i}" title="здесь чего-то не хватает"></span>`;
+          const row = (l, n) => {
+            const toks = codeTokens(l); let h = "", pos = 0;
+            toks.forEach((t, i) => {
+              h += esc(l.slice(pos, t.s)) + (i === 0 ? gap(n, -1) : "");
+              h += `<span class="ck-tok" data-key="${n}:tok:${i}">${JC.highlightJava(t.t)}</span>` + gap(n, i);
+              pos = t.e;
+            });
+            return (h + esc(l.slice(pos))) || " ";
+          };
+          box.innerHTML = `<p class="ck-hint">${need > 1 ? `Здесь ${need} ошибки — отметь каждую.` : "Нажми точно на ошибку."} Неверное слово или знак — нажми на него. Если чего-то не хватает — нажми в промежуток между символами, где оно должно стоять.</p>
+            <div class="ck-bug ck-spots">${lines.map((l, k) => `<div class="ck-row"><span class="no">${k + 1}</span><code>${row(l, k + 1)}</code></div>`).join("")}</div>`;
+          box.querySelectorAll(".ck-tok, .ck-gap").forEach((el) => el.addEventListener("click", () => {
+            if (box.classList.contains("locked") || st.locked) return;
+            const k = el.dataset.key;
+            if (need === 1) { st.picks = new Set([k]); box.querySelectorAll(".ck-tok, .ck-gap").forEach((x) => x.classList.toggle("sel", x === el)); }
+            else { st.picks.has(k) ? st.picks.delete(k) : st.picks.add(k); el.classList.toggle("sel"); }
+            ready(st.picks.size > 0);
+          }));
+          return;
+        }
         box.innerHTML = `<p class="ck-hint">${it.answer.length > 1 ? `Здесь ${it.answer.length} ошибочные строки — отметь их` : "Нажми на строку с ошибкой"}</p>
           <div class="ck-bug">${lines.map((l, k) => `<button class="ck-line" data-k="${k + 1}"><span class="no">${k + 1}</span><code>${JC.highlightJava(l) || " "}</code></button>`).join("")}</div>`;
         box.querySelectorAll(".ck-line").forEach((b) => b.addEventListener("click", () => {
@@ -1014,6 +1062,15 @@
         return ok;
       },
       bug(box, it, st) {
+        if (it.spots) {
+          const lines = it.code.split("\n");
+          const want = it.spots.map((sp) => [sp, ...(sp.or || [])].map((x) => resolveSpot(lines, x)).filter(Boolean).map((p) => `${p.line}:${p.kind}:${p.i}`));
+          const hit = new Set(); let ok = st.picks.size === want.length;
+          want.forEach((alts) => { const h = alts.find((k) => st.picks.has(k)); if (h) hit.add(h); else ok = false; });
+          box.querySelectorAll(".ck-tok, .ck-gap").forEach((el) => { const k = el.dataset.key; el.classList.toggle("right", hit.has(k)); el.classList.toggle("wrong", st.picks.has(k) && !hit.has(k)); });
+          want.forEach((alts) => { if (!alts.some((k) => hit.has(k)) && alts[0]) { const el = box.querySelector(`[data-key="${alts[0]}"]`); if (el) el.classList.add("missed"); } });
+          return ok;
+        }
         const ans = new Set(it.answer);
         box.querySelectorAll(".ck-line").forEach((b) => { const k = +b.dataset.k; b.classList.toggle("right", ans.has(k)); b.classList.toggle("wrong", st.picks.has(k) && !ans.has(k)); });
         return ans.size === st.picks.size && [...ans].every((k) => st.picks.has(k));

@@ -330,11 +330,11 @@ static int power(int base, int exp) {
         },
         {
          "type": "bug",
-         "q": "Метод должен считать сумму 1 + 2 + … + n, но падает с StackOverflowError. Какая строка виновата?",
+         "q": "Метод должен считать сумму 1 + 2 + … + n, но падает с StackOverflowError. Где ошибка?",
          "code": "static int total(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + total(n + 1);\n}",
          "answer": [
           5
-         ],
+         ], "spots": [{"line": 5, "tok": "+", "last": true}],
          "why": "Аргумент n + 1 уводит от базового случая: n растёт и никогда не станет 0. Нужно total(n - 1)."
         },
         {

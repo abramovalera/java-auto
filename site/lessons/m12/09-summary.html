@@ -109,11 +109,11 @@
         },
         {
          "type": "bug",
-         "q": "Кликни строку своего кода, где случилась самая первая беда — корень проблемы",
+         "q": "Кликни место в своём коде, где случилась самая первая беда — корень проблемы",
          "code": "Exception in thread \"main\" java.lang.IllegalStateException: не прочитать количество товара\n\tat Cart.readQuantity(Cart.java:20)\n\tat Cart.checkout(Cart.java:31)\n\tat Shop.main(Shop.java:9)\nCaused by: java.lang.NumberFormatException: For input string: \"\"\n\tat java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:672)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:778)\n\tat Cart.readQuantity(Cart.java:18)\n\t... 2 more",
          "answer": [
           9
-         ],
+         ], "spots": [{"line": 9, "tok": "readQuantity", "or": [{"line": 9, "tok": "Cart"}, {"line": 9, "tok": "18"}]}],
          "why": "Корень — последний Caused by: parseInt получил пустую строку. Первая своя строка под ним — Cart.readQuantity, строка 18. Строка 20 — лишь место, где исключение завернули в IllegalStateException и выбросили заново."
         },
         {
@@ -130,11 +130,11 @@
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "try {\n    int n = Integer.parseInt(text);\n} catch (IllegalArgumentException e) {\n    System.out.println(\"Плохой аргумент\");\n} catch (NumberFormatException e) {\n    System.out.println(\"Не число\");\n}",
          "answer": [
           5
-         ],
+         ], "spots": [{"line": 5, "tok": "NumberFormatException"}],
          "why": "NumberFormatException — потомок IllegalArgumentException, уже перехвачен выше: has already been caught."
         },
         {

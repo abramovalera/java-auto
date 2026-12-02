@@ -245,11 +245,11 @@ public class Parking {
         },
         {
          "type": "bug",
-         "q": "В какой строке ошибка компиляции?",
+         "q": "Где ошибка компиляции?",
          "code": "int lives = 3;\nif (lives) {\n    System.out.println(\"Играем!\");\n}",
          "answer": [
           2
-         ],
+         ], "spots": [{ "line": 2, "after": "lives", "or": [ { "line": 2, "tok": "lives" } ] }],
          "why": "Условие должно быть boolean, а <code>lives</code> — int. Нужно задать вопрос явно: <code>if (lives &gt; 0)</code>."
         },
         {

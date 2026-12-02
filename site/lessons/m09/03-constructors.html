@@ -325,11 +325,11 @@ murzik.describe();   // Мурзик, 3 г. — сам Мурзик не изм�
         },
         {
          "type": "bug",
-         "q": "Какая строка не скомпилируется?",
+         "q": "Где ошибка компиляции?",
          "code": "class Dog {\n    String name;\n    Dog(String name) { this.name = name; }\n}\n\n// в main:\nDog a = new Dog(\"Шарик\");\nDog b = new Dog();",
          "answer": [
           8
-         ],
+         ], "spots": [{"line": 8, "after": "("}],
          "why": "Свой конструктор написан — невидимый пустой исчез. new Dog() без аргументов не найдёт подходящего конструктора."
         },
         {

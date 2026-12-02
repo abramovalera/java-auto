@@ -229,12 +229,12 @@
        "items": [
         {
          "type": "bug",
-         "q": "В какой строке ошибка?",
+         "q": "Где ошибка?",
          "code": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Привет\")\n    }\n}",
          "answer": [
           3
-         ],
-         "why": "Инструкция не закончена: в конце строки 3 нужна точка с запятой <code>;</code>."
+         ], "spots": [{ "line": 3, "end": true }],
+         "why": "Инструкция не закончена: в конце нужна точка с запятой <code>;</code>."
         },
         {
          "type": "bug",
@@ -242,7 +242,7 @@
          "code": "public class Hello {\n    public static void main(String[] args) {\n        system.out.println(\"Привет\");\n    }\n}",
          "answer": [
           3
-         ],
+         ], "spots": [{ "line": 3, "tok": "system" }],
          "why": "<code>system</code> с маленькой буквы — для Java неизвестное имя. Класс называется <code>System</code>."
         },
         {
