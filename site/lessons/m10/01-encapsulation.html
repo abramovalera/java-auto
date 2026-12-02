@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 10 · Урок 1</div>
     <h1>Инкапсуляция: прячем данные</h1>
-    <p class="lead">Объект — не мешок с полями, куда любой может залезть руками. Хороший объект сам охраняет свои данные и пускает к ним только через «окошки» с проверкой. Учимся писать такие классы на примере банковского счёта.</p>
+    <p class="lead">Если поля объекта открыты, любой код может записать в них что угодно. Хороший объект сам охраняет свои данные и даёт менять их только через методы с проверкой. Учимся писать такие классы на примере банковского счёта.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>🔒 private и методы</span><span>🧠 память по шагам</span></div>
   </header>
 
@@ -127,7 +127,7 @@
   <!-- ШАГ 3 -->
   <section class="step">
     <h2>Что не так с открытыми полями</h2>
-    <p>Представь банковский счёт, у которого поле баланса открыто всем:</p>
+    <p>Возьмём банковский счёт, у которого поле баланса открыто всем:</p>
 <pre data-file="OpenBank.java"><code class="java">public class OpenBank {
     public static void main(String[] args) {
         OpenAccount acc = new OpenAccount();
@@ -146,11 +146,7 @@ class OpenAccount {
       <p><b>Скомпилируется и напечатает «Баланс: -999999».</b> Java не знает, что у счёта баланс не бывает отрицательным. Это знаем только мы — а охранять правило некому: любая строчка любого класса может присвоить полю что угодно.</p>
     </details>
     <p>В маленькой программе ошибку легко найти. А в проекте на сто тысяч строк, где баланс меняют из двадцати мест? Какое из них увело счёт в минус — ищи до вечера.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: банкомат и сейф</span>
-      <p>Деньги банка лежат в <b>сейфе</b>, и клиенту туда залезть нельзя. Клиент говорит <b>банкомату</b>: «сними 500». Банкомат проверяет, хватает ли денег, и только потом выдаёт. Если не хватает — вежливо отказывает.</p>
-      <p>Открытое поле — это сейф без двери: каждый берёт сколько хочет. <b>Инкапсуляция</b> — это сейф (<code>private</code>-поле) плюс банкомат (публичные методы с проверками).</p>
-    </div>
+    <p>Решение: закрыть поле, чтобы снаружи его нельзя было менять напрямую, и дать метод «снять», который сначала проверяет, хватает ли денег, а если не хватает — отказывает.</p>
   </section>
 
   <!-- ШАГ 4 -->
@@ -168,9 +164,9 @@ class OpenAccount {
 }
 
 class BankAccount {
-    private int balance;                      // сейф: снаружи не достать
+    private int balance;                      // private: снаружи не достать
 
-    public boolean deposit(int amount) {      // окошко «положить»
+    public boolean deposit(int amount) {      // метод «положить»
         if (amount &lt;= 0) {
             return false;
         }
@@ -178,7 +174,7 @@ class BankAccount {
         return true;
     }
 
-    public boolean withdraw(int amount) {     // окошко «снять»
+    public boolean withdraw(int amount) {     // метод «снять»
         if (amount &lt;= 0 || amount &gt; balance) {
             return false;                     // отказ: баланс не трогаем
         }
@@ -186,7 +182,7 @@ class BankAccount {
         return true;
     }
 
-    public int getBalance() {                 // окошко «посмотреть»
+    public int getBalance() {                 // метод «посмотреть»
         return balance;
     }
 }</code></pre>
@@ -195,22 +191,22 @@ class BankAccount {
       <div class="annot-row"><code>if (amount &lt;= 0 || amount &gt; balance)</code><div><p>Правило «нельзя снять больше, чем есть» записано <b>в одном месте</b> — внутри класса. Обойти его снаружи невозможно.</p></div></div>
       <div class="annot-row"><code>return false;</code><div><p>Метод не молчит: он <b>возвращает</b> <code>false</code> или <code>true</code> — сообщает, получилось или нет. Вызывающий код решает, что делать с отказом. (Позже, в модуле 12, научимся сообщать об ошибке исключением.)</p></div></div>
       <div class="annot-row"><code>public int getBalance()</code><div><p><b>Геттер</b> — метод, который возвращает значение поля; <b>сеттер</b> — метод, который присваивает полю новое значение. Геттер есть, а <b>сеттера нет</b>. Баланс можно прочитать, но поменять — только через <code>deposit</code> и <code>withdraw</code>.</p></div></div>
-      <div class="annot-row"><code>public</code> у методов<div><p>Поле закрыто (<code>private</code>), а методы-окошки открыты всем (<code>public</code>) — как геттеры в модуле 9. Дальше в примерах модуля мы ради краткости часто не пишем <code>public</code> у методов: все классы примера лежат в одном пакете, и доступ «без модификатора» им не мешает. В настоящих классах окошки делают <code>public</code>.</p></div></div>
+      <div class="annot-row"><code>public</code> у методов<div><p>Поле закрыто (<code>private</code>), а методы открыты всем (<code>public</code>) — как геттеры в модуле 9. Дальше в примерах модуля мы ради краткости часто не пишем <code>public</code> у методов: все классы примера лежат в одном пакете, и доступ «без модификатора» им не мешает. В настоящих классах такие методы делают <code>public</code>.</p></div></div>
     </div>
-    <p>Попробуй всё-таки залезть в сейф из <code>main</code> — IDEA остановит тебя ещё до запуска:</p>
+    <p>Попробуй всё-таки обратиться к закрытому полю из <code>main</code> — IDEA остановит тебя ещё до запуска:</p>
     <div data-widget="ide" id="shot-private-access">
       <script type="application/json">
       { "tree": false, "file": "Bank.java", "statusPath": "module-10", "gutterRun": [1, 2],
         "code": "public class Bank {\n    public static void main(String[] args) {\n        BankAccount acc = new BankAccount();\n        acc.deposit(100);\n        acc.balance = -999999;\n    }\n}",
         "errors": [ { "line": 5, "text": "balance", "msg": "'balance' has private access in 'BankAccount'", "tip": true } ],
-        "marks": [ { "n": 1, "target": "line-4", "text": "Через «окошко» <code>deposit</code> — можно: метод <code>public</code>" },
+        "marks": [ { "n": 1, "target": "line-4", "text": "Через метод <code>deposit</code> — можно: метод <code>public</code>" },
                    { "n": 2, "target": "err-5", "side": "top", "text": "Красным стало имя поля: к <code>balance</code> снаружи не подобраться" },
                    { "n": 3, "target": "tip", "text": "<b>has private access in 'BankAccount'</b> — «доступ только внутри класса BankAccount». <code>javac</code> скажет почти так же: <code>balance has private access in BankAccount</code>" } ],
         "caption": "Обращение к private-полю снаружи — ошибка компиляции" }
       </script>
     </div>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="Объект счёта как капсула: внутри приватное поле balance, снаружи три метода-окошка. Код снаружи может пройти только через методы">
+      <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="Объект счёта как капсула: внутри приватное поле balance, снаружи три публичных метода. Код снаружи может пройти только через методы">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
         <rect x="20" y="40" width="170" height="190" rx="14" class="d-soft"/>
         <text x="105" y="68" text-anchor="middle" class="d-title">Код снаружи</text>
@@ -263,7 +259,7 @@ class BankAccount {
     </div>
     <dl class="terms">
       <dt>Инвариант</dt><dd>Правило, которое <b>всегда</b> верно для объекта. У счёта: «баланс ≥ 0». Инкапсуляция нужна, чтобы инвариант нельзя было нарушить снаружи.</dd>
-      <dt>Интерфейс объекта</dt><dd>Набор методов, которые видны снаружи (здесь — <code>deposit</code>, <code>withdraw</code>, <code>getBalance</code>). Это «пульт» объекта. Не путай со словом <code>interface</code> из модуля 11 — это родственная, но отдельная штука.</dd>
+      <dt>Интерфейс объекта</dt><dd>Набор методов, которые видны снаружи (здесь — <code>deposit</code>, <code>withdraw</code>, <code>getBalance</code>). Не путай со словом <code>interface</code> из модуля 11 — это родственная, но отдельная штука.</dd>
     </dl>
   </section>
 
@@ -322,7 +318,7 @@ class BankAccount {
 }</code></pre>
     <details class="predict">
       <summary>Предскажи: чем такой счёт лучше счёта с открытым полем?</summary>
-      <p><b>Почти ничем.</b> <code>acc.setBalance(-999999)</code> делает то же самое, что <code>acc.balance = -999999</code>. Поле формально закрыто, но дверь в сейф по-прежнему распахнута. Инкапсуляция — не слово <code>private</code>, а <b>защита правил</b>. Сеттер имеет смысл, только если в нём есть проверка или если любое значение поля действительно допустимо.</p>
+      <p><b>Почти ничем.</b> <code>acc.setBalance(-999999)</code> делает то же самое, что <code>acc.balance = -999999</code>. Поле формально закрыто, но записать в него по-прежнему можно что угодно. Инкапсуляция — не слово <code>private</code>, а <b>защита правил</b>. Сеттер имеет смысл, только если в нём есть проверка или если любое значение поля действительно допустимо.</p>
     </details>
     <div class="callout warn">
       <span class="callout-title">Правило</span>
@@ -335,7 +331,7 @@ class BankAccount {
     private int[] operations = {100, -50, 200};
 
     int[] getOperations() {
-        return operations;                    // отдали ключ от сейфа!
+        return operations;                    // отдали ссылку на внутренний массив!
     }
 }
 
@@ -390,11 +386,11 @@ history.getOperations()[0] = 1_000_000;      // поменяли «чужую» 
          "q": "В классе кофемашины поля с настройками (температура воды, граммы зёрен) обычно делают…",
          "options": [
           "public — чтобы любой код мог сам подкрутить что хочет",
-          "private — снаружи вызывают методы-действия, а детали рецепта спрятаны",
+          "private — снаружи вызывают методы-действия, а детали спрятаны",
           "static — чтобы не создавать объект машины"
          ],
          "answer": 1,
-         "why": "Программа говорит «сделай латте», а сколько грамм молоть — секрет машины. Поменялся рецепт — правится один класс."
+         "why": "Программа говорит «сделай латте», а сколько грамм молоть — секрет машины. Поменялись настройки — правится один класс."
         }
        ]
       }
@@ -411,7 +407,7 @@ history.getOperations()[0] = 1_000_000;      // поменяли «чужую» 
         <li>Инкапсуляция: поля <code>private</code>, работа с ними — через методы, которые проверяют правила.</li>
         <li>Публичное поле может испортить кто угодно; правило объекта (инвариант) должен охранять сам объект.</li>
         <li>Геттер без сеттера — поле только для чтения. Сеттер без проверки — почти то же, что открытое поле.</li>
-        <li>Хороший класс как кофемашина: детали спрятаны, наружу — действия.</li>
+        <li>Хороший класс прячет детали и показывает наружу только действия.</li>
         <li>Примеры модуля набирай в пакете урока: <code>lesson10.l1</code>, <code>lesson10.l2</code>… — тогда одноимённые классы из разных уроков не столкнутся.</li>
       </ul>
     </div>

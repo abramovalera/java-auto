@@ -53,11 +53,15 @@ Function&lt;String, String&gt; upper = s -&gt; s.toUpperCase();</code></pre>
 <pre data-file="Relay.java"><code class="java">names.forEach(System.out::println);
 Function&lt;String, Integer&gt; parse = Integer::parseInt;
 Function&lt;String, String&gt; upper = String::toUpperCase;</code></pre>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: «Переключаю на специалиста»</span>
-      <p>Звонишь в поддержку, а оператор говорит: «Соединяю с бухгалтерией» — и всё, сам ничего не решает. Такой оператор и есть лямбда-передатчик. Проще сразу дать номер бухгалтерии: <code>Бухгалтерия::ответить</code>.</p>
+    <p>Важно: ссылка на метод <b>не вызывает</b> метод прямо сейчас — после имени нет скобок. Она указывает, какой метод вызвать потом, когда понадобится, — точно как с лямбдой.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Лямбда</th><th>Ссылка на метод</th></tr>
+        <tr><td>Что это</td><td>метод без имени: <code>n -&gt; System.out.println(n)</code></td><td>имя готового метода: <code>System.out::println</code></td></tr>
+        <tr><td>Когда подходит</td><td>всегда, когда нужен функциональный интерфейс</td><td>только если лямбда лишь передаёт параметры в один метод (шаг 5)</td></tr>
+        <tr><td>Когда метод выполнится</td><td>потом, при вызове</td><td>тоже потом, при вызове</td></tr>
+      </table>
     </div>
-    <p>Важно: ссылка на метод <b>не вызывает</b> метод прямо сейчас — после имени нет скобок. Это «адрес» метода, который вызовут потом, когда понадобится, — точно как с лямбдой.</p>
     <details class="predict">
       <summary>Скомпилируется ли <code>names.forEach(System.out::println());</code>?</summary>
       <p><b>Нет.</b> Скобки после имени в ссылке на метод не пишут: <code>System.out::println</code>. Со скобками это выглядело бы как вызов метода, а <code>::</code> так не работает.</p>
@@ -155,7 +159,7 @@ students.forEach(s -&gt; System.out.println(s.name() + " " + s.score()));</code>
     <div class="annot">
       <div class="annot-row"><code>Comparator.comparing(Student::score)</code><div><p>Вызов статического метода <code>comparing</code> с аргументом — ссылкой на метод <code>Student::score</code> (вид ③: «у каждого студента спроси балл»). Возвращает компаратор «по баллу, по возрастанию».</p></div></div>
       <div class="annot-row"><code>.reversed()</code><div><p>Возвращает новый компаратор — по убыванию.</p></div></div>
-      <div class="annot-row"><code>.thenComparing(Student::name)</code><div><p>Второй судья: при равных баллах — по имени.</p></div></div>
+      <div class="annot-row"><code>.thenComparing(Student::name)</code><div><p>Второе правило: при равных баллах — по имени.</p></div></div>
     </div>
     <div class="callout warn">
       <span class="callout-title">Ловушка: comparing(лямбда).reversed()</span>

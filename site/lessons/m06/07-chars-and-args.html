@@ -44,10 +44,10 @@
 letters[0] = 'j';                         // ячейку можно поменять
 System.out.println(letters.length);       // 4
 System.out.println(letters);              // java — печатается как текст!</code></pre>
-    <p>Заметь последнюю строку: если передать аргументом <code>int[]</code>, <code>println</code> напечатал бы «паспорт» <code>[I@…</code>, а <code>char[]</code> он умеет печатать как текст. Это единственное такое исключение — <code>println</code> специально обучен массивам символов.</p>
+    <p>Заметь последнюю строку: если передать аргументом <code>int[]</code>, <code>println</code> напечатал бы тип и номер объекта <code>[I@…</code>, а <code>char[]</code> он умеет печатать как текст. Это единственное такое исключение — <code>println</code> специально обучен массивам символов.</p>
     <details class="predict">
       <summary>Что выведет: char[] w = {'о', 'к'}; System.out.println("Ответ: " + w);</summary>
-      <p>Что-то вроде <b>Ответ: [C@7a81197d</b>. Ловушка! Особый режим у <code>println(char[])</code> работает, только когда массив передан единственным аргументом. Здесь же сначала вычисляется выражение <code>"Ответ: " + w</code>, а при склейке массив превращается в «паспорт» (<code>[C</code> — массив <code>char</code>). Чинится так: <code>"Ответ: " + new String(w)</code> или <code>Arrays.toString(w)</code> → <code>[о, к]</code>.</p>
+      <p>Что-то вроде <b>Ответ: [C@7a81197d</b>. Ловушка! Особый режим у <code>println(char[])</code> работает, только когда массив передан единственным аргументом. Здесь же сначала вычисляется выражение <code>"Ответ: " + w</code>, а при склейке массив превращается в строку с типом и номером объекта (<code>[C</code> — массив <code>char</code>). Чинится так: <code>"Ответ: " + new String(w)</code> или <code>Arrays.toString(w)</code> → <code>[о, к]</code>.</p>
     </details>
   </section>
 
@@ -248,7 +248,7 @@ System.out.println(word + " → " + changed);   // кот → рот</code></pre
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li><code>char[]</code> — массив символов; <code>println(chars)</code> печатает его как текст, но при склейке со строкой — «паспорт» <code>[C@…</code>.</li>
+        <li><code>char[]</code> — массив символов; <code>println(chars)</code> печатает его как текст, но при склейке со строкой — тип и номер объекта <code>[C@…</code>.</li>
         <li>Вызов <code>s.toCharArray()</code> возвращает новый массив символов, <code>new String(chars)</code> создаёт строку из массива.</li>
         <li>Массив: <code>a.length</code>, <code>a[i]</code>, можно менять. Строка: <code>s.length()</code>, <code>s.charAt(i)</code>, менять нельзя.</li>
         <li><code>String[] args</code> — параметр метода <code>main</code>, аргументы запуска программы; без аргументов это пустой массив длины 0.</li>

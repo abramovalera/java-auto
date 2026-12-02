@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Свои generics: Box&lt;T&gt; · Java с нуля</title>
+  <title>Свои generics: обобщённый класс · Java с нуля</title>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/course.js"></script>
   <script src="/js/app.js" defer></script>
@@ -13,7 +13,7 @@
 
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 13 · Урок 8</div>
-    <h1>Свои generics: коробка для чего угодно</h1>
+    <h1>Свои generics: обобщённый класс</h1>
     <p class="lead">Ты уже пользуешься <code>List&lt;T&gt;</code> и <code>Map&lt;K, V&gt;</code>. Теперь заглянем с другой стороны: как написать свой класс и метод с угловыми скобками. Коротко — но так, чтобы чужой код с <code>&lt;T&gt;</code> больше не пугал.</p>
     <div class="meta"><span>⏱ 15 минут</span><span>📦 класс Box&lt;T&gt;</span><span>🔎 wildcards для любопытных</span></div>
   </header>
@@ -38,8 +38,8 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>Коробка без generics: Object и приведения</h2>
-    <p>Хотим класс-коробку, в которую можно положить одну вещь, а потом достать. Вещь может быть строкой, числом, товаром — чем угодно. Первая мысль — поле типа <code>Object</code> (модуль 10: от него наследуются все классы):</p>
+    <h2>Класс-контейнер без generics: Object и приведения</h2>
+    <p>Хотим класс-контейнер, который хранит один объект: положить его, а потом достать. Объект может быть строкой, числом, товаром — чем угодно. Первая мысль — поле типа <code>Object</code> (модуль 10: от него наследуются все классы):</p>
 <pre data-file="ObjectBox.java"><code class="java">class ObjectBox {
     private Object item;
     void put(Object item) { this.item = item; }
@@ -65,7 +65,7 @@ Integer n = (Integer) box.get();   // 💥 ClassCastException — при зап�
                    { "n": 2, "target": "output", "text": "Приведение к <code>String</code> сработало — внутри и правда строка" },
                    { "n": 3, "target": "error", "side": "bottom", "text": "<b>ClassCastException</b>: «класс <code>String</code> нельзя привести к классу <code>Integer</code>». Остаток в скобках — служебный" },
                    { "n": 4, "target": "link-1", "text": "Упало в строке <b>13</b> — при запуске, а не при компиляции. С <code>Box&lt;String&gt;</code> такая строка была бы красной ещё в редакторе" } ],
-        "caption": "Коробка на Object: ClassCastException при запуске" }
+        "caption": "Контейнер на Object: ClassCastException при запуске" }
       </script>
     </div>
   </section>
@@ -90,9 +90,9 @@ Box&lt;Integer&gt; coins = new Box&lt;&gt;();
 coins.put(42);                // автоупаковка в Integer
 int c = coins.get();</code></pre>
     <div class="annot">
-      <div class="annot-row"><code>class Box&lt;T&gt;</code><div><p><code>T</code> — <b>параметр типа</b>: «сюда подставят конкретный тип, когда будут создавать коробку». Как параметр метода, только вместо значения — тип.</p></div></div>
+      <div class="annot-row"><code>class Box&lt;T&gt;</code><div><p><code>T</code> — <b>параметр типа</b>: «сюда подставят конкретный тип, когда будут создавать объект Box». Как параметр метода, только вместо значения — тип.</p></div></div>
       <div class="annot-row"><code>private T item;</code><div><p>Внутри класса <code>T</code> используется как обычный тип: поле, параметр, результат.</p></div></div>
-      <div class="annot-row"><code>Box&lt;String&gt; gift</code><div><p>Подставили <code>String</code> вместо <code>T</code>. Для этой коробки компилятор «видит» <code>put(String)</code> и <code>String get()</code>.</p></div></div>
+      <div class="annot-row"><code>Box&lt;String&gt; gift</code><div><p>Подставили <code>String</code> вместо <code>T</code>. Для этого объекта компилятор «видит» <code>put(String)</code> и <code>String get()</code>.</p></div></div>
     </div>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 720 230" role="img" aria-label="Один шаблон Box T превращается в Box String и Box Integer при подстановке типа">

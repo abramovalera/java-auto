@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="think">
     <div class="kicker">Модуль 3 · Урок 1</div>
     <h1>Арифметика: деление и остаток</h1>
-    <p class="lead">Плюс, минус и умножение ты знаешь со школы. А вот деление в Java умеет удивлять: 7 / 2 здесь равно 3, а у деления есть брат-близнец — остаток. Разберёмся, почему так и чем это полезно.</p>
+    <p class="lead">Плюс, минус и умножение ты знаешь со школы. А вот деление в Java умеет удивлять: 7 / 2 здесь равно 3, а кроме деления есть ещё остаток от деления. Разберёмся, почему так и чем это полезно.</p>
     <div class="meta"><span>⏱ 25 минут</span><span>⌨️ открой IDEA и проверяй примеры</span><span>🔍 трассировка</span></div>
   </header>
 
@@ -32,7 +32,7 @@
          "q": "Что выведет программа?",
          "code": "int apples = 5;\napples = apples + 3;\nSystem.out.println(\"Яблок: \" + apples);",
          "answer": "Яблок: 8",
-         "why": "Сначала вычисляется выражение <code>apples + 3</code> (5 + 3 = 8), потом результат присваивается той же переменной apples — новое значение кладём обратно в коробку."
+         "why": "Сначала вычисляется выражение <code>apples + 3</code> (5 + 3 = 8), потом результат присваивается той же переменной apples."
         },
         {
          "type": "single",
@@ -53,8 +53,8 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>Операторы — глаголы программы</h2>
-    <p>Переменные — это «существительные» программы: в них лежат данные. А <b>операторы</b> — «глаголы»: они выполняют действие над значениями. Сложить, сравнить, увеличить на единицу. Весь модуль 3 — про них.</p>
+    <h2>Операторы, операнды и выражения</h2>
+    <p>В переменных хранятся данные. <b>Операторы</b> выполняют действия над значениями: сложить, сравнить, увеличить на единицу. Весь модуль 3 — про них.</p>
     <dl class="terms">
       <dt>Оператор</dt><dd>Значок действия: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> и другие.</dd>
       <dt>Операнд</dt><dd>То, над чем действует оператор. В <code>price * count</code> операнды — <code>price</code> и <code>count</code>.</dd>
@@ -116,22 +116,19 @@ System.out.println(+t);       // 5  — унарный плюс ничего н�
   <section class="step">
     <h2>Целочисленное деление</h2>
     <p>Правило простое: <b>если оба операнда целые (<code>int</code> или <code>long</code>), то и результат целый</b>. Дробная часть просто отбрасывается — не округляется, а <b>отрезается</b>.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: печенье для детей</span>
-      <p>У тебя 17 печенек и 5 детей. Ломать печенье нельзя. Каждому достанется по 3 — это <code>17 / 5</code>. Две печеньки останутся в коробке — это <code>17 % 5</code>. Целочисленное деление отвечает на вопрос «сколько <b>целых</b> раз поместится».</p>
-    </div>
+    <p>Целочисленное деление отвечает на вопрос «сколько <b>целых</b> раз делитель помещается в число». То, что не поместилось, называется <b>остатком</b>, его даёт оператор <code>%</code>. Например, 17 на 5: <code>17 / 5</code> = 3, <code>17 % 5</code> = 2, потому что 5 × 3 + 2 = 17.</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 700 200" role="img" aria-label="17 печенек на 5 детей: каждому по 3, остаётся 2">
+      <svg class="wide" viewBox="0 0 700 200" role="img" aria-label="17 единиц делятся на 5 групп: в каждой по 3, остаётся 2">
         <rect x="16" y="30" width="96" height="110" rx="14" class="d-soft"/>
         <rect x="124" y="30" width="96" height="110" rx="14" class="d-soft"/>
         <rect x="232" y="30" width="96" height="110" rx="14" class="d-soft"/>
         <rect x="340" y="30" width="96" height="110" rx="14" class="d-soft"/>
         <rect x="448" y="30" width="96" height="110" rx="14" class="d-soft"/>
-        <text x="64" y="22" text-anchor="middle" class="d-small">ребёнок 1</text>
-        <text x="172" y="22" text-anchor="middle" class="d-small">ребёнок 2</text>
-        <text x="280" y="22" text-anchor="middle" class="d-small">ребёнок 3</text>
-        <text x="388" y="22" text-anchor="middle" class="d-small">ребёнок 4</text>
-        <text x="496" y="22" text-anchor="middle" class="d-small">ребёнок 5</text>
+        <text x="64" y="22" text-anchor="middle" class="d-small">группа 1</text>
+        <text x="172" y="22" text-anchor="middle" class="d-small">группа 2</text>
+        <text x="280" y="22" text-anchor="middle" class="d-small">группа 3</text>
+        <text x="388" y="22" text-anchor="middle" class="d-small">группа 4</text>
+        <text x="496" y="22" text-anchor="middle" class="d-small">группа 5</text>
         <circle cx="64" cy="58" r="13" class="d-yellow"/><circle cx="64" cy="88" r="13" class="d-yellow"/><circle cx="64" cy="118" r="13" class="d-yellow"/>
         <circle cx="172" cy="58" r="13" class="d-yellow"/><circle cx="172" cy="88" r="13" class="d-yellow"/><circle cx="172" cy="118" r="13" class="d-yellow"/>
         <circle cx="280" cy="58" r="13" class="d-yellow"/><circle cx="280" cy="88" r="13" class="d-yellow"/><circle cx="280" cy="118" r="13" class="d-yellow"/>
@@ -140,10 +137,10 @@ System.out.println(+t);       // 5  — унарный плюс ничего н�
         <rect x="566" y="30" width="118" height="110" rx="14" class="d-red"/>
         <text x="625" y="22" text-anchor="middle" class="d-small">осталось</text>
         <circle cx="605" cy="85" r="13" class="d-yellow"/><circle cx="645" cy="85" r="13" class="d-yellow"/>
-        <text x="280" y="176" text-anchor="middle" class="d-mono-ink">17 / 5 = 3  (по 3 каждому)</text>
+        <text x="280" y="176" text-anchor="middle" class="d-mono-ink">17 / 5 = 3  (по 3 в группе)</text>
         <text x="625" y="176" text-anchor="middle" class="d-mono-ink">17 % 5 = 2</text>
       </svg>
-      <figcaption>Деление отвечает «по сколько досталось», остаток — «сколько не поместилось».</figcaption>
+      <figcaption>Деление показывает, сколько целых раз 5 помещается в 17, остаток — сколько не поместилось.</figcaption>
     </figure>
 <pre data-file="Division.java"><code class="java">System.out.println(17 / 5);   // 3
 System.out.println(9 / 10);   // 0 — ноль целых раз!
@@ -275,7 +272,7 @@ System.out.println(0.0 / 0);     // NaN — «не число» (Not a Number)</
     <div class="say" data-mood="oops"><p>Что опаснее? Как ни странно, <b>double</b>. Упавшую программу видно сразу. А <code>Infinity</code> или <code>NaN</code> тихо поедут дальше по программе и испортят все следующие вычисления. В интернет-магазинах такое иногда всплывает как «цена: NaN ₽» прямо на странице — и покупатели видят, что где-то поделили на ноль.</p></div>
     <details class="curious">
       <summary>🔎 Для любопытных: переполнение — когда int «заворачивается»</summary>
-      <p>У <code>int</code> есть предел: от −2 147 483 648 до 2 147 483 647 (примерно ±2.1 миллиарда). Если результат не помещается, Java <b>не</b> сообщает об ошибке — число «перескакивает» на другой край, как одометр старой машины после 999 999 км:</p>
+      <p>У <code>int</code> есть предел: от −2 147 483 648 до 2 147 483 647 (примерно ±2.1 миллиарда). Если результат не помещается, Java <b>не</b> сообщает об ошибке — число «перескакивает» на другой край диапазона:</p>
 <pre data-file="Overflow.java"><code class="java">int max = Integer.MAX_VALUE;                 // 2147483647 — готовая константа из модуля 2
 System.out.println(max + 1);                 // -2147483648
 

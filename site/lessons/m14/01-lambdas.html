@@ -102,16 +102,21 @@ System.out.println(names);</code></pre>
         <text x="488" y="250" class="d-small">параметры  →  результат</text>
         <text x="488" y="270" class="d-small">остальное выброшено</text>
       </svg>
-      <figcaption>Лямбда — это анонимный класс, из которого выжали всё, что компилятор может додумать сам.</figcaption>
+      <figcaption>Лямбда — это анонимный класс без всего, что компилятор может вывести сам: остаются параметры и тело.</figcaption>
     </figure>
     <div class="annot">
       <div class="annot-row"><code>(a, b)</code><div><p><b>Параметры</b> лямбды <code>a</code> и <code>b</code> — те же, что были у метода <code>compare</code>. Типы не пишем: компилятор берёт их из того, что ждёт <code>sort</code>.</p></div></div>
       <div class="annot-row"><code>-&gt;</code><div><p><b>Стрелка</b> — читается «переходит в» или «даёт». Слева — что пришло, справа — что сделать.</p></div></div>
       <div class="annot-row"><code>a.length() - b.length()</code><div><p><b>Тело</b> лямбды. Если это одно выражение, его значение и есть <b>возвращаемое значение</b> — <code>return</code> писать не нужно.</p></div></div>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: записка в доставку</span>
-      <p>Курьерская служба (метод <code>sort</code>) говорит: «Напишите, как сравнивать посылки». Анонимный класс — это заявление на бланке со штампом, ФИО и подписью. Лямбда — стикер «сначала лёгкие». Курьер и так знает, что это за бланк, — ему нужна только суть.</p>
+    <p>Итак, два способа передать методу действие:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Анонимный класс</th><th>Лямбда</th></tr>
+        <tr><td>Что это</td><td>класс без имени: <code>new</code>, имя интерфейса, заголовок метода, типы параметров, <code>return</code></td><td>метод без имени: только параметры, стрелка и тело</td></tr>
+        <tr><td>Длина</td><td>шесть строк в примере с <code>sort</code></td><td>одна строка</td></tr>
+        <tr><td>Чем отличается</td><td>всё пишешь сам</td><td>то, что компилятор знает из контекста, не пишешь; подходит только для функционального интерфейса (шаг 4)</td></tr>
+      </table>
     </div>
   </section>
 
@@ -150,17 +155,17 @@ Comparator&lt;String&gt; byLengthLoud = (a, b) -&gt; {
 
   <!-- ШАГ 4 -->
   <section class="step">
-    <h2>Функциональный интерфейс: куда «вставляется» лямбда</h2>
+    <h2>Функциональный интерфейс: тип для лямбды</h2>
     <p>Лямбда не живёт сама по себе: у неё всегда есть <b>тип-интерфейс</b>, и она становится реализацией его метода. Но не любого интерфейса, а только такого, в котором <b>ровно один абстрактный метод</b>. Такой интерфейс называют <b>функциональным интерфейсом</b>.</p>
     <p>Почему один? Потому что у лямбды нет имени метода. Если бы в интерфейсе было два нереализованных метода, компилятор не понял бы, какой из них ты пишешь.</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Функциональный интерфейс — розетка с одним гнездом, лямбда — вилка, которая в неё вставляется; интерфейс с двумя методами лямбду не принимает">
+      <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Интерфейс с одним абстрактным методом принимает лямбду; интерфейс с двумя абстрактными методами лямбду не принимает">
         <rect x="20" y="20" width="330" height="150" rx="16" class="d-green"/>
         <text x="185" y="50" text-anchor="middle" class="d-title">PriceRule — 1 метод</text>
         <rect x="60" y="68" width="250" height="40" rx="10" class="d-box"/>
         <text x="185" y="94" text-anchor="middle" class="d-mono-ink">boolean check(int price)</text>
-        <text x="185" y="136" text-anchor="middle" class="d-small">одно гнездо — лямбда понятно</text>
-        <text x="185" y="156" text-anchor="middle" class="d-small">куда вставляется</text>
+        <text x="185" y="136" text-anchor="middle" class="d-small">один метод — понятно, какой</text>
+        <text x="185" y="156" text-anchor="middle" class="d-small">реализует лямбда</text>
         <rect x="70" y="190" width="230" height="44" rx="12" class="d-accent"/>
         <text x="185" y="218" text-anchor="middle" class="d-mono-ink">p -&gt; p &gt; 0</text>
         <text x="330" y="218" class="d-c-green d-title">✓</text>
@@ -170,12 +175,12 @@ Comparator&lt;String&gt; byLengthLoud = (a, b) -&gt; {
         <text x="575" y="87" text-anchor="middle" class="d-mono-ink">int apply(int a, int b)</text>
         <rect x="450" y="104" width="250" height="34" rx="10" class="d-box"/>
         <text x="575" y="127" text-anchor="middle" class="d-mono-ink">int other()</text>
-        <text x="575" y="158" text-anchor="middle" class="d-small">два гнезда — куда вставлять?</text>
+        <text x="575" y="158" text-anchor="middle" class="d-small">два метода — какой реализовать?</text>
         <rect x="460" y="190" width="230" height="44" rx="12" class="d-soft"/>
         <text x="575" y="218" text-anchor="middle" class="d-mono-ink">(a, b) -&gt; a + b</text>
         <text x="710" y="218" class="d-c-red d-title">✗</text>
       </svg>
-      <figcaption>Функциональный интерфейс — розетка с одним гнездом. Лямбда — вилка, которая подходит только к такой розетке.</figcaption>
+      <figcaption>Лямбда реализует единственный абстрактный метод интерфейса. Если абстрактных методов два, компилятор не знает, какой из них лямбда реализует, и выдаёт ошибку.</figcaption>
     </figure>
     <p>Напишем свой функциональный интерфейс — правило проверки цены — и передадим в него разные лямбды:</p>
 <pre data-file="PriceRules.java"><code class="java">@FunctionalInterface
@@ -318,7 +323,7 @@ names.forEach(n -&gt; count++);   // ❌ ошибка компиляции</code
           { "type": "match", "q": "Соедини часть лямбды с её смыслом",
             "left": ["(a, b)", "-&gt;", "a.length() - b.length()", "Comparator&lt;String&gt;"],
             "right": ["параметры метода, который реализуем", "стрелка: «пришло → сделать»", "тело: возвращаемое значение метода", "функциональный интерфейс — тип лямбды"],
-            "why": "Лямбда всегда «вставляется» в функциональный интерфейс и реализует его единственный метод." },
+            "why": "Лямбда всегда имеет тип функционального интерфейса и реализует его единственный абстрактный метод." },
           { "type": "bug", "q": "В какой строке ошибка компиляции?",
             "code": "int total = 0;\nList<Integer> prices = List.of(100, 200);\nprices.forEach(p -> System.out.println(p));\nprices.forEach(p -> total += p);",
             "answer": [4], "why": "Внутри лямбды нельзя менять локальную переменную снаружи: она должна быть effectively final. Строка 3 законна — она ничего не меняет." },

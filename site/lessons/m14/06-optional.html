@@ -13,8 +13,8 @@
 
   <header class="lesson-head" data-mood="oops">
     <div class="kicker">Модуль 14 · Урок 6</div>
-    <h1>Optional: коробка, в которой может быть пусто</h1>
-    <p class="lead"><code>NullPointerException</code> — самое частое исключение в Java. Optional — способ прямо в типе сказать: «результата может не быть, проверь». Научимся открывать эту коробку правильно.</p>
+    <h1>Optional: значение, которого может не быть</h1>
+    <p class="lead"><code>NullPointerException</code> — самое частое исключение в Java. Optional — способ прямо в типе сказать: «результата может не быть, проверь». Научимся правильно доставать из него значение.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>📦 Optional</span><span>🧩 2 проверки</span></div>
   </header>
 
@@ -30,7 +30,7 @@
             "why": "findFirst, min, max могут «ничего не найти» — поэтому Optional. count — long, anyMatch — boolean." },
           { "type": "predict", "q": "Что выведет?",
             "code": "System.out.println(Stream.of(3, 8, 5).filter(x -> x > 4).findFirst());",
-            "answer": "Optional[8]", "why": "Первый элемент больше 4 — это 8. Он лежит в коробке Optional." },
+            "answer": "Optional[8]", "why": "Первый элемент больше 4 — это 8. Он возвращается внутри Optional." },
           { "type": "single", "q": "Модуль 12: что будет при <code>String s = null; s.length();</code>?",
             "options": ["0", "Ошибка компиляции", "NullPointerException при запуске"], "answer": 2,
             "why": "У null нет методов: вызов любого метода на null роняет программу с NPE." }
@@ -42,7 +42,7 @@
   <!-- ШАГ 2 -->
   <section class="step">
     <h2>Чем плох null</h2>
-    <p>Представь метод из программы интернет-магазина: найти пользователя по email. А если такого нет? Раньше возвращали <code>null</code>:</p>
+    <p>Возьмём метод из программы интернет-магазина: найти пользователя по email. А если такого нет? Раньше возвращали <code>null</code>:</p>
 <pre data-file="NullProblem.java"><code class="java">static String findUserName(String email) {
     if (email.equals("anna@mail.ru")) {
         return "Анна";
@@ -68,34 +68,34 @@ System.out.println(name.toUpperCase());  // 💥 NullPointerException</code></pr
       </script>
     </div>
     <p>Беда не в том, что пользователя нет, — это нормальная ситуация. Беда в том, что по типу <code>String</code> этого <b>не видно</b>. Тот, кто вызывает метод, легко забудет проверить на <code>null</code>, и программа упадёт где-то далеко от места, где всё началось.</p>
-    <p><b>Optional&lt;T&gt;</b> — это класс-обёртка: объект <code>Optional</code> («коробка») либо содержит один объект типа T, либо пуст. Если метод возвращает <code>Optional&lt;String&gt;</code>, сам тип возвращаемого значения кричит: «тут может быть пусто — разберись».</p>
+    <p><b>Optional&lt;T&gt;</b> — это класс-обёртка: объект <code>Optional</code> либо содержит один объект типа T, либо пуст. Если метод возвращает <code>Optional&lt;String&gt;</code>, сам тип возвращаемого значения сообщает: «тут может быть пусто — разберись».</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 240" role="img" aria-label="Optional — коробка: полная, с объектом внутри, или пустая. Чтобы взять значение, коробку надо открыть одним из методов">
+      <svg class="wide" viewBox="0 0 760 240" role="img" aria-label="Optional бывает со значением или пустым. Чтобы взять значение, нужно вызвать один из методов">
         <rect x="30" y="30" width="200" height="130" rx="14" class="d-green"/>
         <path d="M30 70 H230" class="d-line"/>
         <text x="130" y="56" text-anchor="middle" class="d-title">Optional[Анна]</text>
         <rect x="80" y="88" width="100" height="48" rx="10" class="d-box"/>
         <text x="130" y="118" text-anchor="middle" class="d-mono-ink">"Анна"</text>
-        <text x="130" y="186" text-anchor="middle" class="d-small">полная коробка</text>
+        <text x="130" y="186" text-anchor="middle" class="d-small">Optional со значением</text>
         <text x="130" y="206" text-anchor="middle" class="d-small">Optional.of("Анна")</text>
 
         <rect x="280" y="30" width="200" height="130" rx="14" class="d-soft"/>
         <path d="M280 70 H480" class="d-line"/>
         <text x="380" y="56" text-anchor="middle" class="d-title">Optional.empty</text>
         <text x="380" y="118" text-anchor="middle" class="d-small">пусто</text>
-        <text x="380" y="186" text-anchor="middle" class="d-small">пустая коробка</text>
+        <text x="380" y="186" text-anchor="middle" class="d-small">пустой Optional</text>
         <text x="380" y="206" text-anchor="middle" class="d-small">Optional.empty()</text>
 
         <rect x="530" y="30" width="210" height="130" rx="14" class="d-yellow"/>
-        <text x="635" y="58" text-anchor="middle" class="d-title">Как открыть</text>
+        <text x="635" y="58" text-anchor="middle" class="d-title">Как достать</text>
         <text x="548" y="86" class="d-small">• orElse("гость")</text>
         <text x="548" y="108" class="d-small">• ifPresent(…)</text>
         <text x="548" y="130" class="d-small">• map(…).orElse(…)</text>
         <text x="548" y="152" class="d-small">• orElseThrow()</text>
-        <text x="635" y="196" text-anchor="middle" class="d-small">снаружи не видно,</text>
-        <text x="635" y="216" text-anchor="middle" class="d-small">что внутри — открой!</text>
+        <text x="635" y="196" text-anchor="middle" class="d-small">значение берут только</text>
+        <text x="635" y="216" text-anchor="middle" class="d-small">через эти методы</text>
       </svg>
-      <figcaption>Optional — посылка. Прежде чем пользоваться содержимым, её надо открыть — и решить, что делать, если внутри пусто.</figcaption>
+      <figcaption>Optional либо содержит значение, либо пуст. Чтобы пользоваться значением, его достают одним из методов — и при этом решают, что делать, если Optional пуст.</figcaption>
     </figure>
   </section>
 
@@ -107,9 +107,9 @@ Optional&lt;String&gt; empty = Optional.empty();            // точно пус
 // name может быть null — тогда будет пусто
 Optional&lt;String&gt; maybe = Optional.ofNullable(name);</code></pre>
     <dl class="terms">
-      <dt>Optional.of(x)</dt><dd>Вызов статического метода <code>of</code> с аргументом x возвращает коробку с x. Если x окажется <code>null</code> — метод сразу выбросит <code>NullPointerException</code>. Бери, когда уверен, что значение есть.</dd>
-      <dt>Optional.empty()</dt><dd>Возвращает пустой Optional — пустую коробку.</dd>
-      <dt>Optional.ofNullable(x)</dt><dd>«Мост» из старого мира: если аргумент x — <code>null</code>, метод возвращает пустую коробку, иначе — коробку с x.</dd>
+      <dt>Optional.of(x)</dt><dd>Вызов статического метода <code>of</code> с аргументом x возвращает Optional с x. Если x окажется <code>null</code> — метод сразу выбросит <code>NullPointerException</code>. Бери, когда уверен, что значение есть.</dd>
+      <dt>Optional.empty()</dt><dd>Возвращает пустой Optional.</dd>
+      <dt>Optional.ofNullable(x)</dt><dd>Для перехода от старого кода, где возвращают <code>null</code>: если аргумент x — <code>null</code>, метод возвращает пустой Optional, иначе — Optional с x.</dd>
     </dl>
     <p>Перепишем поиск пользователя:</p>
 <pre data-file="FindUser.java"><code class="java">static Optional&lt;String&gt; findUserName(String email) {
@@ -123,7 +123,7 @@ Optional&lt;String&gt; maybe = Optional.ofNullable(name);</code></pre>
 
   <!-- ШАГ 4 -->
   <section class="step">
-    <h2>Как открыть коробку правильно</h2>
+    <h2>Как правильно достать значение</h2>
     <div class="table-wrap">
       <table>
         <tr><th>Метод</th><th>Что делает</th><th>Когда брать</th></tr>
@@ -170,8 +170,8 @@ System.out.println(toaster.inStock());   // false — в каталоге ест
 
   <!-- ШАГ 5 -->
   <section class="step">
-    <h2>map и filter — прямо в коробке</h2>
-    <p>Optional похож на маленький стрим из нуля или одного элемента. У него тоже есть методы <code>map</code> и <code>filter</code>: им передают аргументом лямбда-выражение, они работают с содержимым, если оно есть, и ничего не делают с пустой коробкой.</p>
+    <h2>map и filter у Optional</h2>
+    <p>По набору методов Optional ведёт себя как стрим из нуля или одного элемента. У него тоже есть методы <code>map</code> и <code>filter</code>: им передают аргументом лямбда-выражение, они работают со значением, если оно есть, и ничего не делают с пустым Optional.</p>
 <pre data-file="OptionalMap.java"><code class="java">record Student(String name, int score) { }
 
 List&lt;Student&gt; group = List.of(
@@ -190,13 +190,10 @@ String none = group.stream()
         .findFirst()           // Optional.empty
         .map(Student::name)    // Optional.empty — map пропущен
         .orElse("Не найден");  // "Не найден"</code></pre>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: курьер и пустая коробка</span>
-      <p><code>map</code> — сотрудник, который «открывает коробку, перекладывает содержимое в новую упаковку и закрывает». Если коробка пустая, он ничего не делает и передаёт дальше пустую. В конце <code>orElse</code> — получатель: «если пусто — дайте мне вот это».</p>
-    </div>
+    <p><code>map</code> применяет лямбду к значению и возвращает новый Optional с результатом. Если Optional пуст, <code>map</code> лямбду не вызывает и возвращает пустой Optional. В конце цепочки <code>orElse</code> задаёт значение на случай, если Optional пуст.</p>
     <details class="predict">
       <summary>Что вернёт <code>Optional.of("  ").filter(s -&gt; !s.isBlank()).orElse("пусто")</code>?</summary>
-      <p><code>"пусто"</code>. В коробке была строка из пробелов, <code>filter</code> её не пропустил и вернул пустую коробку — <code>orElse</code> вернул запасное значение.</p>
+      <p><code>"пусто"</code>. В Optional была строка из пробелов, <code>filter</code> её не пропустил и вернул пустой Optional — <code>orElse</code> вернул запасное значение.</p>
     </details>
   </section>
 
@@ -205,7 +202,7 @@ String none = group.stream()
     <h2>Как не надо</h2>
     <div class="callout warn">
       <span class="callout-title">❌ get() без проверки</span>
-      <p>Вызов <code>opt.get()</code> возвращает значение, а если пусто — выбрасывает <code>NoSuchElementException: No value present</code>. Это тот же NPE, только в профиль. Вместо <code>get()</code> бери <code>orElse</code>, <code>orElseThrow</code>, <code>map</code>. (В новых версиях Java <code>orElseThrow()</code> без аргументов делает то же, что <code>get()</code>, но по имени честно предупреждает: «может выбросить исключение».)</p>
+      <p>Вызов <code>opt.get()</code> возвращает значение, а если пусто — выбрасывает <code>NoSuchElementException: No value present</code>. По сути это та же ошибка, что и NPE, только с другим именем. Вместо <code>get()</code> бери <code>orElse</code>, <code>orElseThrow</code>, <code>map</code>. (В новых версиях Java <code>orElseThrow()</code> без аргументов делает то же, что <code>get()</code>, но по имени честно предупреждает: «может выбросить исключение».)</p>
     </div>
 <pre data-file="BadOptional.java"><code class="java">Optional&lt;String&gt; nobody = Optional.empty();
 
@@ -231,10 +228,10 @@ if (nobody == null) { … }</code></pre>
           { "t": "err", "s": "\tat java.base/java.util.Optional.get(Optional.java:143)" },
           { "t": "err", "s": "\tat BadOptional.main(BadOptional.java:8)" },
           { "t": "exit", "s": "Process finished with exit code 1" } ] },
-        "marks": [ { "n": 1, "target": "tip", "text": "«<code>get()</code> без проверки <code>isPresent()</code>». IDEA знает, что коробка может оказаться пустой" },
-                   { "n": 2, "target": "error", "side": "bottom", "text": "Пользователя на «v» нет — коробка пустая: <b>NoSuchElementException: No value present</b> — «значения нет»" },
+        "marks": [ { "n": 1, "target": "tip", "text": "«<code>get()</code> без проверки <code>isPresent()</code>». IDEA знает, что Optional может оказаться пустым" },
+                   { "n": 2, "target": "error", "side": "bottom", "text": "Пользователя на «v» нет — Optional пустой: <b>NoSuchElementException: No value present</b> — «значения нет»" },
                    { "n": 3, "target": "link-2", "text": "Строка <b>8</b> — та самая, жёлтая. Предупреждения IDEA стоит читать: это бесплатная проверка до запуска" } ],
-        "caption": "Optional.get() на пустой коробке" }
+        "caption": "Optional.get() на пустом Optional" }
       </script>
     </div>
     <ul>
@@ -243,8 +240,16 @@ if (nobody == null) { … }</code></pre>
     </ul>
     <details class="predict">
       <summary>Ловушка с собеседования: что напечатает <code>Optional.of("A").orElse(make())</code>, если <code>make()</code> печатает «make» и возвращает «B»?</summary>
-      <p>Сначала <b>make</b>, потом <b>A</b>. Аргумент <code>orElse</code> вычисляется <b>всегда</b> — до вызова метода, как у любого метода Java. Значение «B» просто выбрасывается. А <code>orElseGet(() -&gt; make())</code> вызовет <code>make()</code> только для пустой коробки. Если запасное значение дорогое (запрос к базе, чтение большого файла) — бери <code>orElseGet</code>.</p>
+      <p>Сначала <b>make</b>, потом <b>A</b>. Аргумент <code>orElse</code> вычисляется <b>всегда</b> — до вызова метода, как у любого метода Java. Значение «B» просто выбрасывается. А <code>orElseGet(() -&gt; make())</code> вызовет <code>make()</code> только для пустого Optional. Если запасное значение дорогое (запрос к базе, чтение большого файла) — бери <code>orElseGet</code>.</p>
     </details>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th><code>orElse(запасное)</code></th><th><code>orElseGet(() -&gt; …)</code></th></tr>
+        <tr><td>Что передают</td><td>готовое значение</td><td>Supplier — лямбду без параметров</td></tr>
+        <tr><td>Когда вычисляется запасное</td><td>всегда, до вызова метода</td><td>только если Optional пуст</td></tr>
+        <tr><td>Когда брать</td><td>запасное дёшево получить</td><td>запасное дорого вычислять</td></tr>
+      </table>
+    </div>
   </section>
 
   <!-- ШАГ 7 -->
@@ -256,22 +261,22 @@ if (nobody == null) { … }</code></pre>
         "items": [
           { "type": "predict", "q": "Что выведет?",
             "code": "Optional<String> a = Optional.of(\"java\");\nOptional<String> b = Optional.empty();\nSystem.out.println(a.map(String::toUpperCase).orElse(\"-\"));\nSystem.out.println(b.map(String::toUpperCase).orElse(\"-\"));",
-            "answer": "JAVA\n-", "why": "map работает с содержимым полной коробки и пропускает пустую. orElse отдаёт запасное значение только для пустой." },
+            "answer": "JAVA\n-", "why": "map работает со значением, если оно есть, и пропускает пустой Optional. orElse отдаёт запасное значение только для пустой." },
           { "type": "single", "q": "Что будет при <code>Optional.empty().get()</code>?",
             "options": ["Вернёт null", "NoSuchElementException", "Ошибка компиляции"], "answer": 1,
-            "why": "get() на пустой коробке выбрасывает NoSuchElementException: No value present. Поэтому get без проверки — плохая идея." },
+            "why": "get() на пустом Optional выбрасывает NoSuchElementException: No value present. Поэтому get без проверки — плохая идея." },
           { "type": "match", "q": "Соедини задачу и метод Optional",
             "left": ["Есть запасное значение", "Пусто = баг, упасть с сообщением", "Сделать что-то, только если есть", "Значение может быть null"],
             "right": ["orElse(…)", "orElseThrow(() -&gt; new …)", "ifPresent(…)", "Optional.ofNullable(…)"],
-            "why": "orElse — по умолчанию, orElseThrow — пустота как ошибка, ifPresent — действие при наличии, ofNullable — мост из мира null." },
+            "why": "orElse — по умолчанию, orElseThrow — пустота как ошибка, ifPresent — действие при наличии, ofNullable — переход от значения, которое может быть null." },
           { "type": "bug", "q": "Какая строка упадёт при запуске?",
             "code": "Optional<String> a = Optional.ofNullable(null);\nOptional<String> b = Optional.empty();\nString c = a.orElse(\"гость\");\nOptional<String> d = Optional.of(null);",
-            "answer": [4], "why": "Optional.of(null) выбрасывает NullPointerException. ofNullable(null) спокойно возвращает пустую коробку." },
+            "answer": [4], "why": "Optional.of(null) выбрасывает NullPointerException. ofNullable(null) спокойно возвращает пустой Optional." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
-              { "s": "Аргумент <code>orElse(…)</code> вычисляется, даже если коробка полная", "a": true },
+              { "s": "Аргумент <code>orElse(…)</code> вычисляется, даже если в Optional есть значение", "a": true },
               { "s": "Optional хорошо использовать как тип поля класса", "a": false, "why": "Optional задуман для возвращаемых значений методов." },
-              { "s": "<code>filter</code> у Optional может превратить полную коробку в пустую", "a": true },
+              { "s": "<code>filter</code> у Optional может превратить Optional со значением в пустой", "a": true },
               { "s": "Если метод вернул Optional, его стоит проверять на <code>== null</code>", "a": false, "why": "сам Optional никогда не должен быть null; проверяют isEmpty()/isPresent()." }
             ] }
         ] }
@@ -284,11 +289,11 @@ if (nobody == null) { … }</code></pre>
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li><code>Optional&lt;T&gt;</code> — объект-обёртка («коробка»): либо один объект, либо пусто. Тип возвращаемого значения сам предупреждает «может не быть».</li>
+        <li><code>Optional&lt;T&gt;</code> — объект-обёртка: либо один объект, либо пусто. Тип возвращаемого значения сам предупреждает «может не быть».</li>
         <li>Создать: <code>Optional.of</code>, <code>Optional.empty()</code>, <code>Optional.ofNullable</code>. Чаще — получить из <code>findFirst</code>, <code>min</code>, <code>max</code>.</li>
-        <li>Открыть: <code>orElse</code>, <code>orElseGet</code>, <code>orElseThrow</code>, <code>ifPresent</code>, <code>ifPresentOrElse</code>; преобразовать: <code>map</code>, <code>filter</code>.</li>
+        <li>Достать значение: <code>orElse</code>, <code>orElseGet</code>, <code>orElseThrow</code>, <code>ifPresent</code>, <code>ifPresentOrElse</code>; преобразовать: <code>map</code>, <code>filter</code>.</li>
         <li>Не надо: <code>get()</code> без проверки, <code>Optional.of(null)</code>, Optional в полях и параметрах.</li>
-        <li><code>orElse</code> вычисляет аргумент всегда, <code>orElseGet</code> — только для пустой коробки.</li>
+        <li><code>orElse</code> вычисляет аргумент всегда, <code>orElseGet</code> — только для пустого Optional.</li>
       </ul>
     </div>
   </section>

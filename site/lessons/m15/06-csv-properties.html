@@ -212,10 +212,7 @@ System.out.println("Прокси: " + proxy);</code></pre>
       <div class="annot-row"><code>getProperty("language", "en")</code><div><p>Второй аргумент — значение по умолчанию: нет такого ключа — метод вернёт его. Без второго аргумента метод вернёт <code>null</code> (как у <code>proxy</code>).</p></div></div>
       <div class="annot-row"><code>Integer.parseInt(…)</code><div><p>В properties всё — строки. Число нужно разобрать самому: вызываем статический метод <code>Integer.parseInt</code>, он возвращает <code>int</code>, и этим значением инициализируется переменная <code>volume</code>.</p></div></div>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: пульт от телевизора</span>
-      <p>Код программы — телевизор, конфиг — пульт. Чтобы переключить канал (язык ru → en), не разбирают телевизор, а нажимают кнопку: правят одну строку <code>language</code>.</p>
-    </div>
+    <p>Итог: чтобы поменять настройку (например, язык ru → en), правят одну строку <code>language</code> в <code>config.properties</code>, а код программы не трогают и не перекомпилируют.</p>
     <details class="predict">
       <summary>Предскажи: в файле ключ записан дважды — <code>language=ru</code>, ниже <code>language=en</code>. Что вернёт <code>getProperty("language")</code>?</summary>
       <p><code>en</code>. Как в <code>Map.put</code>: повторный ключ перезаписывает старое значение, побеждает последнее.</p>

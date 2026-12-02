@@ -246,7 +246,7 @@ static void click() {
 }</code></pre>
     <ul>
       <li data-why="synchronized как раз работает с любыми объектами. Дело в том, какой это объект.">synchronized не работает с Object</li>
-      <li data-correct data-why="Каждый вызов создаёт новый объект-замок. У каждого потока своя «дверь», никто никого не ждёт. Замок должен быть общим: static final Object lock = new Object(); или synchronized у самого метода.">Каждый раз новый замок — потоки не ждут друг друга</li>
+      <li data-correct data-why="Каждый вызов создаёт новый объект-замок. У каждого потока свой замок, никто никого не ждёт. Замок должен быть общим: static final Object lock = new Object(); или synchronized у самого метода.">Каждый раз новый замок — потоки не ждут друг друга</li>
       <li data-why="Метод static тут ни при чём: static synchronized-метод работает нормально, его замок — сам класс.">static-методы нельзя синхронизировать</li>
     </ul>
   </div>

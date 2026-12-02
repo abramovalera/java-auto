@@ -71,8 +71,8 @@ if (!status.equals("Доставлен")) {
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>Строка в памяти: номерок и пальто</h2>
-    <p>Вспомни гардероб из модуля 2. Ты сдаёшь пальто (объект) — оно висит на вешалке в зале (в <b>куче</b>). В руке у тебя только номерок (<b>ссылка</b>). Со строкой ровно так же: объявляем переменную <code>name</code> типа <code>String</code> и инициализируем её строковым литералом <code>"Мурзик"</code> — в переменную попадает ссылка:</p>
+    <h2>Строка в памяти: ссылка и объект</h2>
+    <p>Вспомни модуль 2: объекты живут в <b>куче</b>, а в переменной лежит только <b>ссылка</b> — адрес объекта в куче. Строка — объект, поэтому с ней ровно так же: объявляем переменную <code>name</code> типа <code>String</code> и инициализируем её строковым литералом <code>"Мурзик"</code> — в переменную попадает ссылка:</p>
 <pre data-file="Memory.java"><code class="java">String name = "Мурзик";
 int age = 3;</code></pre>
     <figure class="fig">
@@ -88,7 +88,7 @@ int age = 3;</code></pre>
         <text x="40" y="176" class="d-mono-ink">String name</text>
         <rect x="150" y="152" width="70" height="36" rx="6" class="d-violet"/>
         <text x="185" y="176" text-anchor="middle" class="d-mono-ink">#1</text>
-        <text x="130" y="226" text-anchor="middle" class="d-small">число или номерок</text>
+        <text x="130" y="226" text-anchor="middle" class="d-small">число или ссылка</text>
 
         <rect x="300" y="10" width="410" height="230" rx="14" class="d-soft"/>
         <text x="505" y="40" text-anchor="middle" class="d-title">Куча (объекты)</text>
@@ -105,12 +105,12 @@ int age = 3;</code></pre>
         <text x="594" y="196" text-anchor="middle" class="d-mono-ink">4</text><text x="652" y="196" text-anchor="middle" class="d-mono-ink">5</text>
         <path d="M222 170 C270 170 280 120 316 120" class="d-arrow"/>
       </svg>
-      <figcaption>В <code>age</code> лежит само число. В <code>name</code> — номерок #1. Символы строки — в куче, пронумерованы с нуля, как ячейки массива.</figcaption>
+      <figcaption>В <code>age</code> лежит само число. В <code>name</code> — ссылка #1. Символы строки — в куче, пронумерованы с нуля, как ячейки массива.</figcaption>
     </figure>
     <p>Внутри объект String похож на массив символов: ряд пронумерованных ячеек плюс записанная длина. Отсюда и знакомые тебе вызовы методов <code>charAt(0)</code> и <code>length()</code>. Но есть важное отличие от массива — о нём следующий шаг.</p>
     <details class="predict">
       <summary>Почему у String тип пишется с большой буквы, а у int — с маленькой?</summary>
-      <p><code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code> — <b>примитивы</b>, встроенные в язык «коробочки» со значением. <code>String</code> — это <b>класс</b>, чертёж объекта (вспомни урок 1.1). Имена классов в Java пишут с большой буквы. Строка — объект, поэтому и тип у неё «объектный».</p>
+      <p><code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code> — <b>примитивы</b>: встроенные в язык типы, переменная такого типа хранит само значение. <code>String</code> — это <b>класс</b>, описание объекта (вспомни урок 1.1). Имена классов в Java пишут с большой буквы. Строка — объект, поэтому и тип у неё «объектный».</p>
     </details>
     <details class="curious">
       <summary>🔎 Для любопытных: что на самом деле внутри объекта String</summary>
@@ -123,10 +123,6 @@ int age = 3;</code></pre>
   <section class="step">
     <h2>Строки неизменяемы (immutable)</h2>
     <p>Массив можно поменять — присвоить элементу новое значение: <code>a[0] = 99</code>. А у строки такого способа <b>нет</b>. Ни одного метода, который поменял бы символы готового объекта String. Это свойство называется <b>неизменяемость</b> (англ. <i>immutable</i> — «не подлежащий изменению»).</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: табличка на двери</span>
-      <p>Строка — как табличка, выгравированная на металле. Исправить на ней букву нельзя. Хочешь другую надпись — заказываешь <b>новую</b> табличку и вешаешь её вместо старой. Старая отправляется в мусор, если её никто не забрал.</p>
-    </div>
     <p>Но ведь у строки есть <code>toUpperCase()</code>, <code>replace()</code>, <code>trim()</code>… Они не меняют строку? Нет. Мы <b>вызываем метод у объекта</b> строки, и каждый такой метод <b>возвращает новую строку</b>, а исходная остаётся как была:</p>
 <pre data-file="Immutable.java"><code class="java">String word = "кот";
 word.toUpperCase();              // новая строка "КОТ" создана… и сразу потеряна
@@ -141,7 +137,7 @@ System.out.println(word);        // КОТ</code></pre>
     <div class="annot">
       <div class="annot-row"><code>word.toUpperCase();</code><div><p>Вызываем метод <code>toUpperCase</code> у объекта <code>word</code>. Метод честно создал новую строку «КОТ» и вернул ссылку на неё. Но возвращаемое значение мы никуда не сохранили — оно пропало. IDEA подсветит такую строку жёлтым: «Result of String.toUpperCase() is ignored».</p></div></div>
       <div class="annot-row"><code>String loud = word.toUpperCase();</code><div><p>Объявляем переменную <code>loud</code> и инициализируем её результатом вызова метода. Теперь в куче две строки: «кот» и «КОТ».</p></div></div>
-      <div class="annot-row"><code>word = word.toUpperCase();</code><div><p>Объект «кот» не изменился! Это <b>присваивание</b>: переменной <code>word</code> присвоили ссылку на новую строку — номерок от новой вешалки.</p></div></div>
+      <div class="annot-row"><code>word = word.toUpperCase();</code><div><p>Объект «кот» не изменился! Это <b>присваивание</b>: переменной <code>word</code> присвоили ссылку на новую строку.</p></div></div>
     </div>
     <p>Вот как это выглядит в IDEA. Код компилируется и запускается, но строка с потерянным возвращаемым значением подсвечена:</p>
     <div data-widget="ide" id="shot-ignored-result">
@@ -203,21 +199,20 @@ System.out.println(word);        // КОТ</code></pre>
     </div>
     <div class="callout warn">
       <span class="callout-title">Цена неизменяемости</span>
-      <p>Каждая склейка — новый объект. Одна-две — не страшно. А присваивание <code>result = result + c</code> в теле цикла на 100 000 итераций создаст 100 000 строк, и каждая следующая длиннее предыдущей. Для таких случаев есть изменяемый «черновик» — <code>StringBuilder</code> (урок 8.5).</p>
+      <p>Каждая склейка — новый объект. Одна-две — не страшно. А присваивание <code>result = result + c</code> в теле цикла на 100 000 итераций создаст 100 000 строк, и каждая следующая длиннее предыдущей. Для таких случаев есть изменяемая строка — <code>StringBuilder</code> (урок 8.5).</p>
     </div>
   </section>
 
   <!-- ШАГ 7 -->
   <section class="step">
     <h2>Строка, которой нет: null и пустая строка</h2>
-    <p>Раз в переменной номерок, номерка может и не быть: <code>String s = null;</code> — переменная объявлена и инициализирована литералом <code>null</code>, а объекта нет. А пустая строка <code>""</code> — это настоящий объект, просто в нём ноль символов.</p>
+    <p>Раз в переменной ссылка, ссылки может и не быть: <code>String s = null;</code> — переменная объявлена и инициализирована литералом <code>null</code>, а объекта нет. А пустая строка <code>""</code> — это настоящий объект, просто в нём ноль символов.</p>
     <div class="table-wrap">
       <table>
         <tr><th></th><th><code>String a = "";</code></th><th><code>String b = null;</code></th></tr>
         <tr><td>Есть объект в куче?</td><td>да, пустой</td><td>нет</td></tr>
         <tr><td><code>.length()</code></td><td>0</td><td>💥 NullPointerException</td></tr>
         <tr><td><code>System.out.println(x)</code></td><td>пустая строка</td><td>напечатает <code>null</code></td></tr>
-        <tr><td>Аналогия</td><td>номерок от пустой вешалки</td><td>номерка нет вообще</td></tr>
       </table>
     </div>
     <details class="predict">
@@ -331,7 +326,7 @@ System.out.println(word);        // КОТ</code></pre>
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li><code>String</code> — класс, строка — объект в куче. В переменной лежит ссылка (номерок).</li>
+        <li><code>String</code> — класс, строка — объект в куче. В переменной лежит ссылка.</li>
         <li>Строки <b>неизменяемы</b>: ни один метод не меняет готовую строку — вызов метода у строки <b>возвращает новую строку</b>.</li>
         <li>Чтобы «поменять» строку, присвой переменной возвращаемое значение: <code>s = s.trim();</code></li>
         <li><code>s = s + "!"</code> создаёт новый объект; старый, если на него нет ссылок, уберёт сборщик мусора.</li>

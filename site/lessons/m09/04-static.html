@@ -74,10 +74,7 @@ Cat b = new Cat("Барсик");
 System.out.println(Cat.count);   // 2
 System.out.println(b.number);    // 2
 System.out.println(a.number);    // 1</code></pre>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: доска в классе</span>
-      <p>У каждого ученика свой дневник — это обычные поля: у каждого свои оценки. А доска в классе одна на всех: написал на ней один — видят все. <code>static</code>-поле — это доска. Оно принадлежит не ученику, а классу.</p>
-    </div>
+    <p>Чем они отличаются: обычное поле — своя копия в каждом объекте, изменение видно только у этого объекта. <code>static</code>-поле — одна копия на весь класс, оно принадлежит классу, а не объекту, и изменение видно всем.</p>
   </section>
 
   <!-- ШАГ 3 -->
@@ -109,8 +106,8 @@ System.out.println(a.number);    // 1</code></pre>
         <path d="M300 88 L 140 136" class="d-dash"/>
         <path d="M380 88 L 380 136" class="d-dash"/>
         <path d="M460 88 L 620 136" class="d-dash"/>
-        <text x="130" y="110" text-anchor="middle" class="d-small">все видят одну</text>
-        <text x="630" y="110" text-anchor="middle" class="d-small">«доску» count</text>
+        <text x="130" y="110" text-anchor="middle" class="d-small">все видят одно</text>
+        <text x="630" y="110" text-anchor="middle" class="d-small">поле count</text>
       </svg>
       <figcaption>Три кота — три набора name и number. А count — один на всех, внутри объектов его нет.</figcaption>
     </figure>
@@ -205,7 +202,7 @@ System.out.println(Cat.report());</code></pre>
         "caption": "Метод объекта из main без объекта" }
       </script>
     </div>
-    <div class="say" data-mood="think"><p>Расшифровка заклинания из первого урока: <code>public</code> — <b>модификатор доступа</b> «виден всем» (даже JVM; подробно — в уроке 9.5), <code>static</code> — статический метод, вызывается без объекта, <code>void</code> — ничего не возвращает, <code>main</code> — имя, которое ищет JVM, <code>String[] args</code> — массив строк-аргументов запуска. Ни одного непонятного слова не осталось!</p></div>
+    <div class="say" data-mood="think"><p>Расшифровка объявления <code>main</code> из первого урока: <code>public</code> — <b>модификатор доступа</b> «виден всем» (даже JVM; подробно — в уроке 9.5), <code>static</code> — статический метод, вызывается без объекта, <code>void</code> — ничего не возвращает, <code>main</code> — имя, которое ищет JVM, <code>String[] args</code> — массив строк-аргументов запуска. Ни одного непонятного слова не осталось!</p></div>
   </section>
 
   <!-- ШАГ 6 -->
@@ -341,7 +338,7 @@ Cat.MAX_LIVES = 10;</code></pre>
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li><code>static</code>-поле — одно на весь класс (доска в классе), обычное поле — своё у каждого объекта (дневник).</li>
+        <li><code>static</code>-поле — одно на весь класс, обычное поле — своё у каждого объекта.</li>
         <li>К static-полям обращаются и static-методы вызывают через имя класса: <code>Cat.count</code>, <code>Math.max</code>.</li>
         <li>В static-методе нет this — к полям объекта напрямую обращаться нельзя.</li>
         <li><code>main</code> — static, чтобы JVM могла вызвать его без объектов.</li>

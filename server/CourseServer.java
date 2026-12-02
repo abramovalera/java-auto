@@ -61,6 +61,7 @@ public class CourseServer {
         ensureSystemFolder();
         retireRunner();
         migrateStarters();
+        hideUntouchedDeferred();
 
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/api/tasks", ex -> safe(ex, CourseServer::handleTasks));
@@ -73,6 +74,7 @@ public class CourseServer {
         // «вышло обновление курса?» — сверка коммита папки курса с GitHub (UpdateCheck, кэш 30 минут)
         server.createContext("/api/courier/preview/", ex -> safe(ex, CourseServer::handleCourierPreview));
         server.createContext("/api/source/", ex -> safe(ex, CourseServer::handleSource));
+        server.createContext("/api/starter/", ex -> safe(ex, CourseServer::handleStarter));
         server.createContext("/api/update", ex -> safe(ex, e -> sendJson(e, 200, UpdateCheck.status(
                 Path.of(env("COURSE_DIR", "/app/course")), env("COURSE_REPO", "abramovalera/java-auto")))));
         server.createContext("/", ex -> safe(ex, CourseServer::handleStatic));
@@ -615,12 +617,76 @@ public class CourseServer {
             for (Path src : walk.filter(Files::isRegularFile).toList()) {
                 Path dst = workspaceDir.resolve(starterDir.relativize(src).toString()).normalize();
                 if (!dst.startsWith(workspaceDir) || Files.exists(dst)) continue;
+                if (deferred().containsKey(starterDir.relativize(src).toString().replace(File.separatorChar, '/'))) continue; // «сломанная» заготовка — только по открытию задачи
                 Files.createDirectories(dst.getParent());
                 Files.copy(src, dst);
                 System.out.println("Заготовка добавлена: " + workspaceDir.relativize(dst));
             }
         } catch (IOException e) {
             System.err.println("Не удалось скопировать заготовки: " + e);
+        }
+    }
+
+    // ---------------- «сломанные» заготовки задач «почини ошибку» ----------------
+    private static Map<String, String> deferredCache;
+    /** starter/_meta/deferred.json: файл заготовки → id задачи. Такие заготовки не компилируются нарочно. */
+    @SuppressWarnings("unchecked")
+    static synchronized Map<String, String> deferred() {
+        if (deferredCache != null) return deferredCache;
+        Map<String, String> m = new LinkedHashMap<>();
+        try {
+            Path p = starterDir.resolve("_meta").resolve("deferred.json");
+            if (Files.exists(p)) for (Object o : (List<Object>) Json.parse(Files.readString(p, StandardCharsets.UTF_8)))
+                if (o instanceof Map<?, ?> e) m.put(String.valueOf(e.get("file")), String.valueOf(e.get("task")));
+        } catch (Exception e) {
+            System.err.println("starter/_meta/deferred.json: " + e);
+        }
+        return deferredCache = m;
+    }
+
+    /** Положить заготовку задачи в workspace, если её там ещё нет. true — файл только что появился. */
+    static boolean giveStarter(Task t) {
+        if (t.project || t.file == null) return false;
+        try {
+            Path src = starterDir.resolve(t.file).normalize(), dst = workspaceDir.resolve(t.file).normalize();
+            if (!src.startsWith(starterDir) || !dst.startsWith(workspaceDir) || !Files.isRegularFile(src) || Files.exists(dst)) return false;
+            Files.createDirectories(dst.getParent());
+            Files.copy(src, dst);
+            System.out.println("Заготовка добавлена (открыта задача " + t.id + "): " + workspaceDir.relativize(dst));
+            return true;
+        } catch (IOException e) {
+            System.err.println("Не удалось положить заготовку " + t.file + ": " + e);
+            return false;
+        }
+    }
+
+    /** GET /api/starter/{taskId} — ученик открыл задачу: положить её заготовку, если её ещё нет. */
+    private static void handleStarter(HttpExchange ex) throws Exception {
+        String id = ex.getRequestURI().getPath().substring("/api/starter/".length());
+        Task task = loadTasks().stream().filter(t -> t.id.equals(id)).findFirst().orElse(null);
+        if (task == null) { sendJson(ex, 404, Map.of("status", "not_found")); return; }
+        boolean created = giveStarter(task);
+        sendJson(ex, 200, Map.of("status", created ? "created" : "ok", "file", shownPath(task)));
+    }
+
+    /**
+     * При запуске: «сломанная» заготовка, которую ученик не трогал и по задаче которой не было проверок, убирается из workspace —
+     * иначе она мешает запускать в IDEA остальные программы модуля. Вернётся, когда ученик откроет эту задачу.
+     */
+    private static void hideUntouchedDeferred() {
+        try {
+            Path log = workspaceDir.resolve(".history.log");
+            String history = Files.exists(log) ? Files.readString(log, StandardCharsets.UTF_8) : "";
+            for (Map.Entry<String, String> e : deferred().entrySet()) {
+                Path dst = workspaceDir.resolve(e.getKey()).normalize(), src = starterDir.resolve(e.getKey()).normalize();
+                if (!Files.isRegularFile(dst) || !Files.isRegularFile(src)) continue;
+                if (history.contains("| " + e.getValue() + " |")) continue; // задачу уже проверяли — файл ученика
+                if (!fingerprint(Files.readString(dst, StandardCharsets.UTF_8)).equals(fingerprint(Files.readString(src, StandardCharsets.UTF_8)))) continue;
+                Files.delete(dst);
+                System.out.println("Убрана нетронутая «сломанная» заготовка (появится, когда откроешь задачу " + e.getValue() + "): " + e.getKey());
+            }
+        } catch (IOException e) {
+            System.err.println("hideUntouchedDeferred: " + e);
         }
     }
 
@@ -907,6 +973,11 @@ public class CourseServer {
         Path base = reference != null ? reference.getParent() : baseDir(task);
         Path source = reference != null ? reference : base.resolve(task.file).normalize();
 
+        if (reference == null && !Files.exists(source) && giveStarter(task)) {
+            res.put("status", "missing");
+            res.put("message", "Заготовка появилась: workspace/" + task.file + ". Открой её в IntelliJ IDEA, реши задачу и нажми «Проверить» ещё раз.");
+            return res;
+        }
         if (!source.startsWith(base) || !Files.exists(source)) {
             res.put("status", "missing");
             res.put("message", task.project

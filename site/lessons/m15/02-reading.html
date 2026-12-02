@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="think">
     <div class="kicker">Модуль 15 · Урок 2</div>
     <h1>Чтение текстовых файлов</h1>
-    <p class="lead">Адрес файла мы знаем. Теперь достанем, что внутри: целиком, по строкам или конвейером-стримом. И разберёмся, почему компилятор вдруг требует какой-то IOException.</p>
+    <p class="lead">Адрес файла мы знаем. Теперь достанем, что внутри: целиком, по строкам или стримом. И разберёмся, почему компилятор вдруг требует какой-то IOException.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>📖 Files.readString / readAllLines / lines</span><span>🔍 трассировка</span></div>
   </header>
 
@@ -46,7 +46,7 @@
     <h2>Три способа прочитать файл</h2>
     <p>Для чтения есть класс-помощник <code>Files</code> (с <b>s</b> на конце) из того же пакета <code>java.nio.file</code>. Все его методы статические: вызываем их прямо у класса, объект <code>Files</code> создавать не нужно — <code>Files.что-то(путь)</code>. Путь передаём аргументом, а метод возвращает прочитанное. Для текста — три главных:</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="Файл users.txt читается тремя способами: readString — одна строка, readAllLines — список строк, lines — конвейер-стрим">
+      <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="Файл users.txt читается тремя способами: readString — одна строка, readAllLines — список строк, lines — стрим">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
         <rect x="16" y="80" width="170" height="140" rx="14" class="d-teal"/>
         <text x="101" y="108" text-anchor="middle" class="d-title">📄 users.txt</text>
@@ -79,7 +79,7 @@
         <rect x="684" y="232" width="56" height="36" rx="18" class="d-box"/><text x="712" y="255" text-anchor="middle" class="d-small">vera</text>
         <text x="640" y="290" text-anchor="middle" class="d-small">Stream&lt;String&gt; — строки по одной</text>
       </svg>
-      <figcaption>Один файл — три формы результата: строка, список, конвейер.</figcaption>
+      <figcaption>Один файл — три формы результата: строка, список, стрим.</figcaption>
     </figure>
     <div class="table-wrap">
       <table>
@@ -188,11 +188,7 @@ public class ReadUsers {
       </script>
     </div>
     <p>Вспомни модуль 12: <code>IOException</code> — <b>checked</b>-исключение. Компилятор видит, что метод <code>readString</code> объявлен с <code>throws IOException</code>, и требует от тебя решения: перехватить исключение в <code>catch</code> или объявить его в <code>throws</code> и передать дальше.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: курьер</span>
-      <p>Ты заказываешь доставку. Курьер может не найти дом, дверь может быть заперта, лифт сломан — и курьер в этом не виноват, это <b>внешний мир</b>. Поэтому служба заранее спрашивает: «Если не застанем — оставить у соседей или вернуть?» Отказаться отвечать нельзя.</p>
-      <p>С файлом так же: его могли удалить, у программы может не быть прав, флешку выдернули. Это не ошибка в твоём коде (как <code>NullPointerException</code>), а ситуация, к которой надо быть готовым. Поэтому исключение checked.</p>
-    </div>
+    <p>Почему именно checked: работа с файлом зависит от <b>внешнего мира</b>. Файл могли удалить, у программы может не быть прав, флешку выдернули. Это не ошибка в твоём коде (как <code>NullPointerException</code>), а ситуация, к которой надо быть готовым заранее.</p>
     <p>Два способа ответить компилятору:</p>
 <pre data-file="ReadSafely.java"><code class="java">// Способ 1: передать наверх — подходит для учебных программ
 public static void main(String[] args) throws IOException {
@@ -285,7 +281,7 @@ public static void main(String[] args) {
   <!-- ШАГ 6 -->
   <section class="step">
     <h2>Files.lines — файл как стрим</h2>
-    <p><code>readAllLines</code> загружает <b>весь</b> файл в память. Для лога на пару гигабайт это плохо: памяти не хватит. <code>Files.lines</code> возвращает стрим: строки идут по одной, как по конвейеру, — и к нему сразу добавляются промежуточные операции <code>filter</code>, <code>map</code> и терминальные <code>count</code>, <code>toList</code> из модуля 14.</p>
+    <p><code>readAllLines</code> загружает <b>весь</b> файл в память. Для лога на пару гигабайт это плохо: памяти не хватит. <code>Files.lines</code> возвращает стрим: строки читаются по одной, и к нему сразу добавляются промежуточные операции <code>filter</code>, <code>map</code> и терминальные <code>count</code>, <code>toList</code> из модуля 14.</p>
     <p>Это тот самый <code>Stream</code> из модуля 14, просто его источник — строки файла. Не путай его с <b>потоками ввода-вывода</b> (<code>InputStream</code>) из урока 15.4: по-английски оба называются stream, но это разные вещи — там же разберём, какие ещё бывают «потоки».</p>
 <pre data-file="LogErrors.java"><code class="java">Path log = Path.of("run.log");
 
@@ -297,10 +293,7 @@ try (Stream&lt;String&gt; lines = Files.lines(log)) {
     System.out.println("Ошибок: " + errors.size());
     errors.forEach(System.out::println);
 }</code></pre>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: грузовик и конвейер</span>
-      <p><code>readAllLines</code> — привезти на склад весь грузовик коробок и только потом разбирать. <code>Files.lines</code> — конвейерная лента: коробки едут по одной, ненужные сразу сбрасываешь, а склад не переполняется.</p>
-    </div>
+    <p>Разница в памяти: <code>readAllLines</code> сначала читает весь файл в список и только потом отдаёт его тебе. <code>Files.lines</code> отдаёт строки по одной: ненужные отбрасываются сразу (<code>filter</code>), и весь файл в памяти не накапливается.</p>
     <div class="callout warn">
       <span class="callout-title">Стрим из файла нужно закрыть</span>
       <p>Пока стрим жив, файл открыт. Поэтому <code>Files.lines</code> вызывают в <b>try-с-ресурсами</b> (try-with-resources): ресурс — здесь стрим — объявляется и инициализируется в круглых скобках после <code>try</code>: <code>try (Stream&lt;String&gt; lines = …) { … }</code>. После закрывающей фигурной скобки Java закроет его автоматически, а с ним и файл. У <code>readString</code> и <code>readAllLines</code> такой заботы нет: они закрывают файл до того, как вернут результат. Подробно про «закрывать» — в уроке 15.4.</p>
@@ -364,7 +357,7 @@ try (Stream&lt;String&gt; lines = Files.lines(log)) {
           "List&lt;String&gt; — все строки сразу",
           "Stream&lt;String&gt; — строки по одной"
          ],
-         "why": "Строка, список, конвейер. Для огромных файлов — lines."
+         "why": "Строка, список, стрим. Для огромных файлов — lines."
         },
         {
          "type": "bug",

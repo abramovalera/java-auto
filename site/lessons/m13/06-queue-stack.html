@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="happy">
     <div class="kicker">Модуль 13 · Урок 6</div>
     <h1>Очередь и стек</h1>
-    <p class="lead">Очередь в магазине: кто первым пришёл, того первым и обслужили. Стопка тарелок: берёшь ту, что положили последней. Два простых правила — и на них держатся кнопка «Назад» в браузере, Ctrl+Z и обработка заявок.</p>
+    <p class="lead">Очередь отдаёт элементы в порядке добавления: первым добавлен — первым и извлечён. Стек — наоборот: первым извлекается элемент, добавленный последним. Два простых правила — и на них держатся кнопка «Назад» в браузере, Ctrl+Z и обработка заявок.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>🔍 трассировка</span><span>🎯 PriorityQueue</span></div>
   </header>
 
@@ -54,7 +54,7 @@ System.out.println(queue);          // [Борис, Вера]</code></pre>
     </dl>
     <div class="callout tip">
       <span class="callout-title">Две версии каждого метода</span>
-      <p>У очереди есть и «строгие» близнецы: <code>add</code>, <code>remove()</code>, <code>element()</code>. Делают то же самое, но на пустой очереди не возвращают <code>null</code>, а бросают <code>NoSuchElementException</code>. Цикл «пока есть кого обслуживать» удобно писать на мягких: <code>while (!queue.isEmpty()) { … queue.poll() … }</code>.</p>
+      <p>У очереди есть и «строгие» версии: <code>add</code>, <code>remove()</code>, <code>element()</code>. Делают то же самое, но на пустой очереди не возвращают <code>null</code>, а бросают <code>NoSuchElementException</code>. Цикл «пока есть кого обслуживать» удобно писать на мягких: <code>while (!queue.isEmpty()) { … queue.poll() … }</code>.</p>
     </div>
     <p>Где очереди в жизни программиста: заявки в службу поддержки, задания на печать, сообщения между сервисами, обход ссылок сайта «по слоям» (поисковый робот кладёт найденные ссылки в очередь и обходит их по порядку).</p>
   </section>
@@ -62,13 +62,13 @@ System.out.println(queue);          // [Борис, Вера]</code></pre>
   <!-- ШАГ 3 -->
   <section class="step">
     <h2>Стек: последним пришёл — первым ушёл</h2>
-    <p><b>Стек</b> работает наоборот — <b>LIFO</b>, Last In, First Out. Как стопка тарелок: кладёшь сверху и берёшь сверху. Ты уже видел стек в модуле 7 — <b>стек вызовов</b> методов устроен именно так. Для стека в Java тоже берут <code>ArrayDeque</code>, только другими методами.</p>
+    <p><b>Стек</b> работает наоборот — <b>LIFO</b>, Last In, First Out. Элементы кладут на верх стека и снимают тоже с верха. Ты уже видел стек в модуле 7 — <b>стек вызовов</b> методов устроен именно так. Для стека в Java тоже берут <code>ArrayDeque</code>, только другими методами.</p>
     <p>Одна тонкость: переменную стека объявляют типом не <code>Queue</code>, а <code>Deque</code> («дэк», double-ended queue — <b>двусторонняя очередь</b>). Это интерфейс, который разрешает класть и забирать элементы <b>с обоих концов</b>. У <code>Queue</code> методов <code>push</code> и <code>pop</code> нет, а у <code>Deque</code> есть. <code>ArrayDeque</code> выполняет контракт <code>Deque</code>, поэтому годится и в очередь, и в стек:</p>
 <pre data-file="DequeDemo.java"><code class="java">Queue&lt;String&gt; queue = new ArrayDeque&lt;&gt;();   // нужна очередь: offer, poll, peek
 Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();   // нужен стек: push, pop, peek</code></pre>
     <p>Методы стека:</p>
     <dl class="terms">
-      <dt>push(x)</dt><dd>положить на верх стопки.</dd>
+      <dt>push(x)</dt><dd>положить на верх стека.</dd>
       <dt>pop()</dt><dd>снять верхний (удаляется). Стек пуст — <code>NoSuchElementException</code>.</dd>
       <dt>peek()</dt><dd>посмотреть на верхний, не снимая. Пусто — <code>null</code>.</dd>
     </dl>
@@ -98,7 +98,7 @@ Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();   // нужен стек: 
         <text x="604" y="66" class="d-small">pop()</text>
         <text x="560" y="252" text-anchor="middle" class="d-small">всё — через верх</text>
       </svg>
-      <figcaption>Очередь — труба: входят с одного конца, выходят с другого. Стек — стакан: что положили последним, то и достанут первым.</figcaption>
+      <figcaption>Очередь: элементы входят в хвост, выходят из головы. Стек: элементы кладут и снимают с одного конца — сверху, поэтому последний положенный достают первым.</figcaption>
     </figure>
     <p>Кнопка «Назад» в браузере — стек: каждая открытая страница кладётся сверху, «Назад» снимает верхнюю. Пройди по шагам:</p>
     <div data-widget="trace" id="trace-m13-06-history">
@@ -108,7 +108,7 @@ Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();   // нужен стек: 
         "code": "Deque<String> history = new ArrayDeque<>();\nhistory.push(\"Главная\");\nhistory.push(\"Каталог\");\nhistory.push(\"Товар\");\nString left = history.pop();\nString now = history.peek();\nSystem.out.println(left + \" → \" + now);",
         "steps": [
           { "line": 1, "vars": { "history": "[]" }, "note": "Deque — интерфейс двусторонней очереди; он умеет быть и очередью, и стеком." },
-          { "line": 2, "vars": { "history": "[Главная]" }, "note": "Открыли главную — положили на стопку." },
+          { "line": 2, "vars": { "history": "[Главная]" }, "note": "Открыли главную — положили на верх стека." },
           { "line": 3, "vars": { "history": "[Каталог, Главная]" }, "note": "Каталог лёг сверху. Печатается первым." },
           { "line": 4, "vars": { "history": "[Товар, Каталог, Главная]" }, "note": "Открыли карточку товара — теперь она наверху." },
           { "line": 5, "vars": { "history": "[Каталог, Главная]", "left": "\"Товар\"" }, "ask": ["left"], "note": "Нажали «Назад»: pop снимает верхнюю — последнюю открытую страницу." },
@@ -146,12 +146,24 @@ Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();   // нужен стек: 
       <span class="callout-title">Класс Stack — устаревший</span>
       <p>В Java есть класс <code>Stack</code>, и в старых статьях его используют. Он из Java 1.0 и медленнее. Сейчас стек делают на <code>ArrayDeque</code> — так советует сама документация Java. И ещё: в ArrayDeque нельзя класть <code>null</code> — будет <code>NullPointerException</code>.</p>
     </div>
+    <p>Очередь и стек рядом:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Очередь</th><th>Стек</th></tr>
+        <tr><td>Правило</td><td>FIFO: первым пришёл — первым ушёл</td><td>LIFO: последним пришёл — первым ушёл</td></tr>
+        <tr><td>Откуда забирают</td><td>из головы (самый ранний элемент)</td><td>сверху (самый поздний элемент)</td></tr>
+        <tr><td>Методы</td><td><code>offer</code>, <code>poll</code>, <code>peek</code></td><td><code>push</code>, <code>pop</code>, <code>peek</code></td></tr>
+        <tr><td>Тип переменной</td><td><code>Queue</code></td><td><code>Deque</code></td></tr>
+        <tr><td>Забрать из пустой</td><td><code>poll()</code> вернёт <code>null</code></td><td><code>pop()</code> бросит <code>NoSuchElementException</code></td></tr>
+        <tr><td>Пример</td><td>заявки в службу поддержки</td><td>кнопка «Назад» в браузере</td></tr>
+      </table>
+    </div>
   </section>
 
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>PriorityQueue: очередь по важности</h2>
-    <p>Иногда обслуживают не по порядку прихода, а по <b>важности</b>: в приёмном покое тяжёлых пациентов берут раньше. Для этого есть <code>PriorityQueue</code> — очередь с приоритетом. <code>poll()</code> всегда отдаёт <b>самый маленький</b> элемент (по естественному порядку: числа по возрастанию, строки по алфавиту).</p>
+    <p>Иногда обслуживают не по порядку прихода, а по <b>важности</b>: например, срочные заявки берут раньше обычных. Для этого есть <code>PriorityQueue</code> — очередь с приоритетом. <code>poll()</code> всегда отдаёт <b>самый маленький</b> элемент (по естественному порядку: числа по возрастанию, строки по алфавиту).</p>
 <pre data-file="Urgency.java"><code class="java">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(List.of(5, 1, 4, 2, 3));
 System.out.println(pq.poll());   // 1
 System.out.println(pq.poll());   // 2
@@ -166,7 +178,7 @@ System.out.println(pq.peek());   // 3</code></pre>
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>А LinkedList?</h2>
-    <p>В старых статьях очередь часто делают на <code>LinkedList</code> («связный список»): он тоже выполняет контракт <code>Deque</code>. Работает, но <code>ArrayDeque</code> быстрее и экономнее. Чем LinkedList отличается от ArrayList и зачем он вообще нужен, подробно разберём в уроке <a href="/lessons/m13/12-twins.html">«Сравниваем близнецов»</a>. Пока запомни практическое правило:</p>
+    <p>В старых статьях очередь часто делают на <code>LinkedList</code> («связный список»): он тоже выполняет контракт <code>Deque</code>. Работает, но <code>ArrayDeque</code> быстрее и экономнее. Чем LinkedList отличается от ArrayList и зачем он вообще нужен, подробно разберём в уроке <a href="/lessons/m13/12-twins.html">«Реализации коллекций»</a>. Пока запомни практическое правило:</p>
     <div class="say" data-mood="cool"><p><b>Список — ArrayList, очередь и стек — ArrayDeque.</b></p></div>
   </section>
 

@@ -94,7 +94,7 @@ class Dog extends Animal {
 }</code></pre>
     <details class="predict">
       <summary>Предскажи: что выведет программа? В классе Cat ведь нет ни поля name, ни метода eat…</summary>
-      <p><b>«Мурка ест», потом «Мурка: Мяу!».</b> Класс <code>Cat</code> <b>унаследовал</b> от класса <code>Animal</code> поля <code>name</code>, <code>age</code> и методы <code>eat</code>, <code>sleep</code>. В объекте класса <code>Cat</code> они есть, как будто объявлены в самом <code>Cat</code>. А <code>meow</code> — его собственный метод.</p>
+      <p><b>«Мурка ест», потом «Мурка: Мяу!».</b> Класс <code>Cat</code> <b>унаследовал</b> от класса <code>Animal</code> поля <code>name</code>, <code>age</code> и методы <code>eat</code>, <code>sleep</code>. В объекте класса <code>Cat</code> они есть и работают так же, как объявленные в самом <code>Cat</code>. А <code>meow</code> — его собственный метод.</p>
     </details>
     <dl class="terms">
       <dt>Родитель (суперкласс, базовый класс)</dt><dd>Класс, от которого наследуют: <code>Animal</code>.</dd>
@@ -155,7 +155,7 @@ class Dog extends Animal {
     </div>
     <h3>Только один родитель. Почему?</h3>
     <p>В Java у класса может быть <b>только один</b> прямой родитель: <code>class Cat extends Pet, WildAnimal</code> не скомпилируется. Зато цепочка может быть длинной: <code>Kitten extends Cat</code>, <code>Cat extends Animal</code> — котёнок получит всё и от кота, и от животного.</p>
-    <p>Почему так строго? Представь, что двух родителей разрешили. «Домашний питомец» <code>Pet</code> и «дикий зверь» <code>WildAnimal</code> оба наследуют <code>Animal</code>, и у обоих свой метод <code>voice()</code>. Кот наследует от обоих:</p>
+    <p>Почему так строго? Допустим, двух родителей разрешили. «Домашний питомец» <code>Pet</code> и «дикий зверь» <code>WildAnimal</code> оба наследуют <code>Animal</code>, и у обоих свой метод <code>voice()</code>. Кот наследует от обоих:</p>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="Ромб наследования: Animal сверху, под ним Pet с voice «Мур» и WildAnimal с voice «Р-р-р», снизу Cat, который наследует от обоих. Вопрос: чей voice у кота?">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
@@ -221,7 +221,7 @@ class Cat extends Animal {
 }</code></pre>
     <div class="annot">
       <div class="annot-row"><code>super(name, age);</code><div><p><b>Вызов конструктора родителя</b> через <code>super</code>. Поля <code>name</code> и <code>age</code> — приватные поля Animal, конструктор Cat не может присвоить им значения сам. Он передаёт аргументы <code>name</code> и <code>age</code> конструктору родителя: «заполни свою часть, вот данные».</p></div></div>
-      <div class="annot-row"><code>первая строка</code><div><p>Вызов <code>super(...)</code> должен стоять <b>самой первой</b> строкой (инструкцией) конструктора. Сначала строится «животная» часть объекта, потом «кошачья» — как дом: сначала фундамент, потом этажи.</p></div></div>
+      <div class="annot-row"><code>первая строка</code><div><p>Вызов <code>super(...)</code> должен стоять <b>самой первой</b> строкой (инструкцией) конструктора. Сначала строится «животная» часть объекта, потом «кошачья».</p></div></div>
     </div>
     <p>Что будет при <code>new Cat("Мурка", 3, true)</code>? Пройди по шагам — следи за стеком вызовов слева.</p>
     <div data-widget="trace" id="trace-m10-02-ctor">
@@ -323,7 +323,7 @@ class Child extends Parent {
       <li><b>Родительская часть объекта</b>: поля с начальными значениями и блоки инициализации родителя (сверху вниз, как написаны), затем тело конструктора родителя. Это и есть невидимый <code>super()</code>.</li>
       <li><b>Часть наследника</b>: его поля и блоки инициализации, затем тело его конструктора.</li>
     </ol>
-    <div class="say" data-mood="think"><p>Запомни картинкой: дом строят от фундамента. Сначала чертежи классов (static), потом этаж родителя, потом этаж наследника. Ещё одна классика «что выполнится и когда» — <code>finally</code> и <code>return</code>, она ждёт тебя в модуле 12.</p></div>
+    <div class="say" data-mood="think"><p>Коротко: сначала static-часть классов, потом часть объекта от родителя, потом часть от наследника. Ещё одна классика «что выполнится и когда» — <code>finally</code> и <code>return</code>, она ждёт тебя в модуле 12.</p></div>
   </section>
 
   <!-- ШАГ 7 -->

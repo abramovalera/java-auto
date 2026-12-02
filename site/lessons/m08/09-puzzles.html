@@ -28,7 +28,7 @@
         <text x="78" y="56" text-anchor="middle" class="d-title">⚖️</text>
         <text x="78" y="86" text-anchor="middle" class="d-title">== или</text>
         <text x="78" y="108" text-anchor="middle" class="d-title">equals</text>
-        <text x="78" y="140" text-anchor="middle" class="d-small">номерки или</text>
+        <text x="78" y="140" text-anchor="middle" class="d-small">ссылки или</text>
         <text x="78" y="158" text-anchor="middle" class="d-small">буквы?</text>
 
         <rect x="156" y="20" width="136" height="160" rx="14" class="d-violet"/>
@@ -79,7 +79,7 @@
             "code": "String s = \"java\";\ns.toUpperCase();\ns.concat(\"!\");\ns.replace('j', 'J');\nSystem.out.println(s);",
             "answer": "java",
             "why": "Напомним: <code>concat(\"!\")</code> — склейка, как <code>s + \"!\"</code> (урок 8.3). Все три вызова метода вернули новые строки, но возвращаемые значения никуда не сохранили. Сама <code>s</code> не изменилась и не может измениться: строки неизменяемы." },
-          { "type": "predict", "q": "3. Снежный ком со строкой. Две строки вывода:",
+          { "type": "predict", "q": "3. Сложение и склейка слева направо. Две строки вывода:",
             "code": "System.out.println(\"a\" + 1 + 2);\nSystem.out.println(1 + 2 + \"a\");",
             "answer": "a12\n3a",
             "why": "Выражение вычисляется слева направо. В первом левый операнд — строковый литерал, ком сразу строка: «a1», потом «a12». Во втором сначала два числа: 1 + 2 = 3, потом склейка: «3a»." },
@@ -95,7 +95,7 @@
             "code": "String[] parts = \"a,b,,c,,\".split(\",\");\nSystem.out.println(parts.length);",
             "answer": "4",
             "why": "<code>[\"a\", \"b\", \"\", \"c\"]</code>. Пустой кусок между двумя запятыми в середине остаётся, а пустые хвосты в конце split отбрасывает — поле length равно 4." },
-          { "type": "predict", "q": "7. Два одинаковых черновика. Две строки вывода:",
+          { "type": "predict", "q": "7. Два одинаковых StringBuilder. Две строки вывода:",
             "code": "StringBuilder x = new StringBuilder(\"ok\");\nStringBuilder y = new StringBuilder(\"ok\");\nSystem.out.println(x.equals(y));\nSystem.out.println(x.toString().equals(y.toString()));",
             "answer": "false\ntrue",
             "why": "У StringBuilder метод <code>equals</code> не сравнивает по содержимому — сравнивает по ссылке, как <code>==</code>. Два разных объекта — false. Вызовы <code>toString()</code> вернули строки, и equals сравнивает уже их содержимое — true." },
@@ -110,11 +110,11 @@
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>Разбор: снежный ком с символами</h2>
-    <p>Посложнее, чем задачки 3 и 4: числа, символы и строки в одном выражении. Пройди медленно и на каждом шаге впиши, каким стал ком.</p>
+    <h2>Разбор: + слева направо с символами</h2>
+    <p>Посложнее, чем задачки 3 и 4: числа, символы и строки в одном выражении. Пройди медленно и на каждом шаге впиши промежуточный результат.</p>
     <div data-widget="trace" id="trace-m08-pz-snowball">
       <script type="application/json">
-      { "title": "Снежный ком: 'a' + 1 + \"b\" + 'c' + 1", "icon": "☃️", "kind": "Разбор по шагам",
+      { "title": "Слева направо: 'a' + 1 + \"b\" + 'c' + 1", "icon": "➡️", "kind": "Разбор по шагам",
         "intro": "Java вычисляет слева направо, по одному плюсу за раз. Главный вопрос на каждом шаге: есть ли уже строка слева?",
         "code": "System.out.println('a' + 1 + \"b\" + 'c' + 1);",
         "steps": [

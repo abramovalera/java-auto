@@ -144,15 +144,15 @@
   };
 
   // =====================================================================
-  // 3. Чертёж и объекты: класс Кот → new Кот(...)
+  // 3. Класс и объекты: класс Кот → new Кот(...)
   // =====================================================================
   W.blueprint = function (el) {
-    const { body, goal } = frame(el, { icon: "📐", kind: "Песочница", title: "Чертёж и объекты: класс Кот", goals: ["Создай 3 кота по одному чертежу", "Вызови метод мяу() у кота"] });
+    const { body, goal } = frame(el, { icon: "📐", kind: "Песочница", title: "Класс и объекты: класс Кот", goals: ["Создай 3 объекта класса Кот", "Вызови метод мяу() у кота"] });
     const MAX = 6;
     let cats = [], n = 0, color = 0;
     body.innerHTML = `<div class="bp">
       <div>
-        <div class="bp-plan"><div class="c">// чертёж = класс</div><div class="t">class Кот {</div>
+        <div class="bp-plan"><div class="c">// класс описывает, какие поля и методы будут у объектов</div><div class="t">class Кот {</div>
           <div>&nbsp;&nbsp;String имя;</div><div>&nbsp;&nbsp;String цвет;</div><div>&nbsp;&nbsp;void мяу() {…}</div><div class="t">}</div>
           <span class="stamp">ЧЕРТЁЖ</span></div>
         <div style="display:grid;gap:10px;margin-top:14px">
@@ -162,7 +162,7 @@
         </div>
       </div>
       <div><div class="bp-world"></div><div class="bp-code"><pre><code class="java-live"></code></pre></div></div>
-    </div><div class="w-msg">Слева — чертёж. По нему пока ничего не построено. Введи имя, выбери цвет и нажми <b>new Кот(…)</b>.</div>`;
+    </div><div class="w-msg">Слева — класс. Объектов этого класса пока нет. Введи имя, выбери цвет и нажми <b>new Кот(…)</b>.</div>`;
     const world = body.querySelector(".bp-world"), code = body.querySelector(".java-live"), msg = body.querySelector(".w-msg");
     const nameIn = body.querySelector(".name");
     const showCode = (s) => { code.innerHTML = JC.highlightJava(s); };
@@ -170,7 +170,7 @@
       color = +b.dataset.c; body.querySelectorAll("[data-c]").forEach((x) => x.classList.toggle("sel", x === b));
     }));
     function draw() {
-      if (!cats.length) { world.innerHTML = `<div class="empty">Тут пока пусто.<br>Объектов нет — есть только чертёж.</div>`; return; }
+      if (!cats.length) { world.innerHTML = `<div class="empty">Тут пока пусто.<br>Объектов нет — есть только класс.</div>`; return; }
       world.innerHTML = cats.map((c, i) => `<div class="obj" data-i="${i}" title="Нажми — кот замяукает">${cat(c.color)}<div class="name">${esc(c.name)}</div><div class="var">${c.v}</div></div>`).join("");
       world.querySelectorAll(".obj").forEach((o) => o.addEventListener("click", () => meow(+o.dataset.i, o)));
     }
@@ -201,17 +201,17 @@
       msg.innerHTML = cats.length === 1
         ? `Готово! <code>new</code> построил по чертежу первый <b>объект</b>. Создай ещё парочку — с другими именами и цветами.`
         : cats.length === 3
-          ? `Три разных кота, один чертёж. У каждого свои <b>данные</b> (имя, цвет), но устроены все одинаково. Это и есть суть ООП. Теперь нажми на любого кота.`
-          : `Объектов: ${cats.length}. Чертёж при этом один и не изменился.`;
+          ? `Три разных объекта одного класса. У каждого свои <b>данные</b> (имя, цвет), но устроены все одинаково. Это и есть суть ООП. Теперь нажми на любого кота.`
+          : `Объектов: ${cats.length}. Класс при этом один и не изменился.`;
       if (cats.length >= 3) goal(0);
     });
     nameIn.addEventListener("keydown", (e) => { if (e.key === "Enter") body.querySelector(".make").click(); });
-    body.querySelector(".clear").addEventListener("click", () => { cats = []; n = 0; draw(); showCode("// объектов нет"); msg.className = "w-msg"; msg.textContent = "Все объекты удалены. Чертёж остался — можно строить заново."; });
+    body.querySelector(".clear").addEventListener("click", () => { cats = []; n = 0; draw(); showCode("// объектов нет"); msg.className = "w-msg"; msg.textContent = "Все объекты удалены. Класс остался — можно создать новые объекты."; });
     draw(); showCode("// тут появится код");
   };
 
   // =====================================================================
-  // 4. Сборщик мусора: переменные-ниточки и объекты в памяти
+  // 4. Сборщик мусора: переменные-ссылки и объекты в памяти
   // =====================================================================
   W.gc = function (el) {
     const { body, goal } = frame(el, { icon: "🧹", kind: "Мини-игра", title: "Сборщик мусора: кто кому нужен?", xp: 30,
@@ -232,7 +232,7 @@
         <div class="gc-heap"><div class="gc-meter">${"<b></b>".repeat(CAP)}</div></div>
       </div>
       <div class="w-row" style="justify-content:center;margin-top:16px"><button class="btn green run">🧹 Запустить сборщик мусора</button></div>
-      <div class="w-msg">Слева — <b>переменные</b>: это ниточки, за которые программа держит объекты. Справа — <b>память</b>. Нажми <code>= new Кот()</code> у переменной <code>кот1</code>.</div>`;
+      <div class="w-msg">Слева — <b>переменные</b>: в каждой хранится ссылка на объект (линия на схеме). Справа — <b>память</b>. Нажми <code>= new Кот()</code> у переменной <code>кот1</code>.</div>`;
     const wrap = body.querySelector(".gc"), svg = body.querySelector(".gc-lines"), heap = body.querySelector(".gc-heap"), msg = body.querySelector(".w-msg");
     const say = (cls, html) => { msg.className = "w-msg " + cls; msg.innerHTML = html; };
     const refCount = (id) => Object.values(refs).filter((r) => r === id).length;
@@ -265,7 +265,7 @@
       let html = "";
       VARS.forEach((x) => {
         const id = refs[x.v]; if (id === null) return;
-        // ниточка выходит из правого края карточки переменной (на телефоне — из нижнего), чтобы не пересекать соседние карточки
+        // линия-ссылка выходит из правого края карточки переменной (на телефоне — из нижнего), чтобы не пересекать соседние карточки
         const a = wrap.querySelector(`[data-v="${x.v}"]`).getBoundingClientRect();
         const bNode = heap.querySelector(`[data-id="o${id}"]`); if (!bNode) return;
         const b = bNode.getBoundingClientRect();
@@ -285,7 +285,7 @@
 
     async function collect(auto) {
       const junk = objs.filter((o) => refCount(o.id) === 0);
-      if (!junk.length) { if (!auto) say("info", "Мусора нет: на каждый объект кто-то держит ниточку. Сборщик ничего не тронет — эти объекты ещё нужны программе."); return 0; }
+      if (!junk.length) { if (!auto) say("info", "Мусора нет: на каждый объект есть хотя бы одна ссылка. Сборщик ничего не тронет — эти объекты ещё нужны программе."); return 0; }
       busy = true;
       const robot = document.createElement("div"); robot.className = "gc-robot"; robot.textContent = "🧹"; robot.style.left = "0px";
       heap.appendChild(robot);
@@ -312,21 +312,21 @@
         const o = { id: ++seq, name: CAT_NAMES[(seq - 1) % CAT_NAMES.length], color: c.c };
         objs.push(o); refs[v] = o.id;
         goal(0);
-        if (objs.length < CAP || msg.className.indexOf("info") < 0) say("ok", `<code>${v} = new Кот()</code> — в памяти появился объект <b>${o.name}</b>, а ${v} держит его за ниточку.`);
+        if (objs.length < CAP || msg.className.indexOf("info") < 0) say("ok", `<code>${v} = new Кот()</code> — в памяти появился объект <b>${o.name}</b>, а в ${v} лежит ссылка на него.`);
       } else if (a === "null") {
         refs[v] = null;
-        say("", `<code>${v} = null</code> — переменная отпустила ниточку.`);
+        say("", `<code>${v} = null</code> — в переменной больше нет ссылки на объект.`);
       } else if (a === "copy") {
         const src = VARS[VARS.findIndex((x) => x.v === v) - 1].v;
         if (refs[src] === null) { say("info", `<code>${src}</code> сейчас ни на кого не смотрит, копировать нечего. Сначала создай объект для ${src}.`); return; }
         refs[v] = refs[src];
-        say("ok", `<code>${v} = ${src}</code> — теперь <b>две</b> переменные смотрят на один и тот же объект. Это не копия кота, это вторая ниточка к тому же коту!`);
+        say("ok", `<code>${v} = ${src}</code> — теперь <b>две</b> переменные смотрят на один и тот же объект. Это не копия объекта, а вторая ссылка на тот же объект.`);
         goal(3);
       }
       render();
       if (before !== null && refCount(before) === 0 && objs.find((o) => o.id === before)) {
         const o = objs.find((q) => q.id === before);
-        say("info", `🎈 На объект <b>${o.name}</b> больше никто не держит ниточку — он стал <b>мусором</b>: программа не сможет до него добраться. Нажми «Запустить сборщик мусора».`);
+        say("info", `На объект <b>${o.name}</b> больше нет ни одной ссылки — он стал <b>мусором</b>: программа не сможет до него добраться. Нажми «Запустить сборщик мусора».`);
         goal(1);
       }
     }
@@ -334,16 +334,16 @@
     body.querySelector(".run").addEventListener("click", async () => {
       if (busy) return;
       const n = await collect(false);
-      if (n) say("ok", `🧹 Сборщик мусора убрал ${n === 1 ? "1 объект, за который" : n + (n < 5 ? " объекта" : " объектов") + ", за которые"} никто не держал ниточку. Память освобождена!`);
+      if (n) say("ok", `🧹 Сборщик мусора убрал ${n === 1 ? "1 объект, на который" : n + (n < 5 ? " объекта" : " объектов") + ", на которые"} не было ни одной ссылки. Память освобождена!`);
     });
     render();
   };
 
   // =====================================================================
-  // 5. Фабрика Java: Main.java → javac → Main.class → JVM → экран
+  // 5. Путь программы: Main.java → javac → Main.class → JVM → экран
   // =====================================================================
   W.pipeline = function (el) {
-    const { body, goal } = frame(el, { icon: "🏭", kind: "Мини-игра", title: "Фабрика Java: скомпилируй и запусти", xp: 30,
+    const { body, goal } = frame(el, { icon: "⚙️", kind: "Мини-игра", title: "Путь программы: скомпилируй и запусти", xp: 30,
       goals: ["Скомпилируй и запусти программу", "Сломай код и посмотри, что скажет javac", "Измени текст и запусти без javac — что будет?"] });
     let text = "Hello, World!", broken = false, cls = null, busy = false;
     const ST = [["📄", "Main.java", "исходный код"], ["⚙️", "javac", "компилятор"], ["📦", "Main.class", "байт-код"], ["☕", "JVM", "виртуальная машина"], ["🖥️", "Экран", "вывод программы"]];
@@ -358,7 +358,7 @@
       <div class="pl-track">${ST.map((s, i) => `<div class="pl-st" data-i="${i}"><div class="ic"><span>${s[0]}</span></div><div><div class="lb">${s[1]}</div><div class="sb">${s[2]}</div></div></div>`).join("")}<div class="pl-packet"></div></div>
       <div class="pl-actions"><button class="btn indigo javac">javac Main.java</button><button class="btn green java">java Main</button></div>
       <div class="pl-term"><span class="h ph">// здесь, как в настоящем терминале, появятся команды и ответы</span></div>
-      <div class="w-msg">Сначала <b>скомпилируй</b> (javac), потом <b>запусти</b> (java). Следи за посылкой — она едет по конвейеру.</div>`;
+      <div class="w-msg">Сначала <b>скомпилируй</b> (javac), потом <b>запусти</b> (java). Смотри, через какие этапы проходит программа.</div>`;
     const src = body.querySelector(".src"), term = body.querySelector(".pl-term"), msg = body.querySelector(".w-msg");
     const track = body.querySelector(".pl-track"), packet = body.querySelector(".pl-packet");
     const st = [...body.querySelectorAll(".pl-st")];
@@ -465,7 +465,7 @@
         await line("o", "Hello, World!");
         ran.add(osId);
         msg.className = "w-msg ok";
-        msg.innerHTML = ran.size < 3 ? `Сработало на ${os.name}! Свою JVM для каждой системы уже сделали за нас. Запусти и на остальных.` : `✅ Один и тот же <code>Main.class</code> заработал везде. Байт-код — как ноты, а JVM — музыкант, который играет их на своём инструменте.`;
+        msg.innerHTML = ran.size < 3 ? `Сработало на ${os.name}! Свою JVM для каждой системы уже сделали за нас. Запусти и на остальных.` : `✅ Один и тот же <code>Main.class</code> заработал везде. Байт-код один для всех систем, а JVM на каждой системе переводит его в команды своего процессора.`;
         if (ran.size === 3) goal(0);
       } else {
         await line("", prompt + (osId === "win" ? "hello.exe" : "./hello.exe"));

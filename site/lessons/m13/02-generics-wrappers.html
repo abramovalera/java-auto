@@ -63,15 +63,11 @@ String first = names.get(0);</code></pre>
       { "tree": false, "file": "NewStyle.java", "gutterRun": [4, 5], "statusPath": "module-13",
         "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class NewStyle {\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>();\n        names.add(\"Аня\");\n        Integer first = names.get(0);\n        System.out.println(first);\n    }\n}",
         "errors": [ { "line": 8, "text": "names.get(0)", "msg": "Incompatible types. Found: 'java.lang.String', required: 'java.lang.Integer'", "tip": true, "fix": "Change variable 'first' type to 'String'" } ],
-        "marks": [ { "n": 1, "target": "line-6", "text": "Надпись на коробке: <code>List&lt;String&gt;</code> — внутри только строки" },
+        "marks": [ { "n": 1, "target": "line-6", "text": "Тип <code>List&lt;String&gt;</code>: в списке только строки" },
                    { "n": 2, "target": "err-8", "side": "top", "text": "Красная волна под <code>names.get(0)</code>: оттуда придёт <code>String</code>, а переменная — <code>Integer</code>" },
                    { "n": 3, "target": "tip", "text": "<b>Incompatible types</b> — «несовместимые типы». <b>Found</b> — что нашлось (<code>String</code>), <b>required</b> — что требуется (<code>Integer</code>). <code>javac</code> скажет то же своими словами: <code>incompatible types: String cannot be converted to Integer</code>" } ],
         "caption": "Generics в деле: ошибка типов поймана до запуска" }
       </script>
-    </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: подписанные коробки при переезде</span>
-      <p>На коробке маркером написано «КНИГИ». Грузчик на входе смотрит на надпись и не даст положить туда кастрюлю. А когда ты открываешь коробку, точно знаешь, что достанешь книгу. <b>Generics — надпись на коробке, компилятор — грузчик.</b> Сырой список — коробка без надписи: сюрприз ждёт при распаковке.</p>
     </div>
     <div class="say" data-mood="cool"><p>Запомни принцип: <b>ошибка компиляции лучше ошибки при запуске</b>. Компилятор показывает место ошибки ещё до того, как программа сделала что-то не то. Generics переносят целый класс ошибок из «упало у пользователя» в «подчёркнуто красным в IDEA».</p></div>
   </section>
@@ -128,7 +124,7 @@ List&lt;Integer&gt; scores = new ArrayList&lt;&gt;();  // ✅</code></pre>
         <rect x="366" y="174" width="110" height="52" rx="10" class="d-teal"/><text x="421" y="196" text-anchor="middle" class="d-small">Integer</text><text x="421" y="216" text-anchor="middle" class="d-mono-ink">75</text>
         <rect x="516" y="174" width="110" height="52" rx="10" class="d-teal"/><text x="571" y="196" text-anchor="middle" class="d-small">Integer</text><text x="571" y="216" text-anchor="middle" class="d-mono-ink">100</text>
       </svg>
-      <figcaption>В списке не числа, а стрелки на маленькие объекты Integer. Каждый — «коробочка с одним числом».</figcaption>
+      <figcaption>В списке не числа, а стрелки на маленькие объекты Integer. Каждый такой объект хранит одно число.</figcaption>
     </figure>
   </section>
 
@@ -180,7 +176,7 @@ int a = age;</code></pre>
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>Ловушка: 127 == 127, но 128 != 128</h2>
-    <p>Маленькие числа встречаются в программах постоянно: 0, 1, 10, 100. Чтобы не плодить тысячи одинаковых объектов, Java заранее создаёт объекты <code>Integer</code> для чисел <b>от −128 до 127</b> и хранит их в <b>кэше</b> (запаснике). Упаковка <code>Integer.valueOf(5)</code> не создаёт новый объект, а выдаёт готовый из кэша. Для чисел за пределами кэша каждый раз создаётся <b>новый</b> объект.</p>
+    <p>Маленькие числа встречаются в программах постоянно: 0, 1, 10, 100. Чтобы не плодить тысячи одинаковых объектов, Java заранее создаёт объекты <code>Integer</code> для чисел <b>от −128 до 127</b> и хранит их в <b>кэше</b>. Упаковка <code>Integer.valueOf(5)</code> не создаёт новый объект, а выдаёт готовый из кэша. Для чисел за пределами кэша каждый раз создаётся <b>новый</b> объект.</p>
     <div data-widget="trace" id="trace-m13-02-cache">
       <script type="application/json">
       { "title": "Кэш Integer в памяти",
@@ -220,6 +216,15 @@ int a = age;</code></pre>
     <div class="callout warn">
       <span class="callout-title">Правило</span>
       <p>Обёртки (<code>Integer</code>, <code>Double</code>, <code>Long</code>…) сравнивай через <code>equals</code>, как строки. <code>==</code> «работает» на маленьких числах только благодаря кэшу — и ломается на 128. Тест на маленьких данных пройдёт, а на реальных — упадёт. Самый неприятный вид бага.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th><code>int</code></th><th><code>Integer</code></th></tr>
+        <tr><td>Что это</td><td>примитив: переменная хранит само число</td><td>класс-обёртка: объект в куче, переменная хранит ссылку</td></tr>
+        <tr><td>Может быть <code>null</code></td><td>нет</td><td>да (распаковка <code>null</code> — <code>NullPointerException</code>)</td></tr>
+        <tr><td>В коллекции</td><td>нельзя: <code>List&lt;int&gt;</code> не скомпилируется</td><td>можно: <code>List&lt;Integer&gt;</code></td></tr>
+        <tr><td>Сравнение</td><td><code>==</code></td><td><code>equals</code></td></tr>
+      </table>
     </div>
     <details class="predict">
       <summary>А что напечатает: Integer x = 1000; int y = 1000; System.out.println(x == y);</summary>

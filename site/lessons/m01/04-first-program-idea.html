@@ -39,13 +39,12 @@
   <!-- ШАГ 2 -->
   <section class="step">
     <h2>Создаём класс</h2>
-    <p>Программа на Java живёт в <b>классе</b> — помнишь чертёж из урока 1.1? Создадим первый. В дереве проекта слева щёлкни <b>правой кнопкой по синей папке <code>module-01</code></b>, наведи на <b>New</b> и выбери <b>Java Class</b>:</p>
+    <p>Программа на Java живёт в <b>классе</b> — помнишь классы и объекты из урока 1.1? Создадим первый. В дереве проекта слева щёлкни <b>правой кнопкой по синей папке <code>module-01</code></b>, наведи на <b>New</b> и выбери <b>Java Class</b>:</p>
     <div data-widget="ide" id="shot-new-class">
       <script type="application/json">
       { "project": "workspace", "statusPath": "module-01",
         "tree": [ { "name": "workspace", "type": "folder", "depth": 0, "open": true },
                   { "name": "module-01", "type": "src", "depth": 1, "open": true, "selected": true },
-                  { "name": "FixMe", "type": "class", "depth": 2 },
                   { "name": "README.md", "type": "file", "depth": 1 } ],
         "menu": { "at": "tree-module-01", "items": ["New ›", "-", "Cut", "Copy", "Paste", "-", "Find in Files…", "Mark Directory as ›"], "hl": "New",
                   "sub": { "items": ["Java Class", "Kotlin Class/File", "File", "Directory", "-", "HTML File"], "hl": "Java Class" } },
@@ -59,8 +58,7 @@
     <div data-widget="ide" id="shot-new-class-name">
       <script type="application/json">
       { "tree": [ { "name": "workspace", "type": "folder", "depth": 0, "open": true },
-                  { "name": "module-01", "type": "src", "depth": 1, "open": true, "selected": true },
-                  { "name": "FixMe", "type": "class", "depth": 2 } ],
+                  { "name": "module-01", "type": "src", "depth": 1, "open": true, "selected": true } ],
         "popup": { "title": "New Java Class", "input": "HelloWorld", "list": ["Class", "Interface", "Record", "Enum", "Annotation"], "hl": "Class" },
         "marks": [ { "n": 1, "target": "popup", "text": "Имя класса: <b>HelloWorld</b>. Тип оставь <b>Class</b> и жми Enter" } ],
         "caption": "Окно «New Java Class»" }
@@ -71,12 +69,11 @@
   <!-- ШАГ 3 -->
   <section class="step">
     <h2>IDEA создала файл</h2>
-    <p>В дереве появился <code>HelloWorld</code>, а в редакторе открылся файл <code>HelloWorld.java</code> с пустой «коробкой» класса:</p>
+    <p>В дереве появился <code>HelloWorld</code>, а в редакторе открылся файл <code>HelloWorld.java</code> с пустым классом — между фигурными скобками пока ничего нет:</p>
     <div data-widget="ide" id="shot-empty-class">
       <script type="application/json">
       { "tree": [ { "name": "workspace", "type": "folder", "depth": 0, "open": true },
                   { "name": "module-01", "type": "src", "depth": 1, "open": true },
-                  { "name": "FixMe", "type": "class", "depth": 2 },
                   { "name": "HelloWorld", "type": "class", "depth": 2, "selected": true } ],
         "file": "HelloWorld.java", "code": "public class HelloWorld {\n    \n}", "caretLine": 2,
         "marks": [ { "n": 1, "target": "tree-HelloWorld", "text": "Новый класс в дереве проекта. Значок Ⓒ — это класс Java" },
@@ -91,7 +88,7 @@
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>Точка входа: метод main</h2>
-    <p>Когда ты запускаешь программу, Java ищет, <b>с какой строчки начать</b>. Это место называется <b>точкой входа</b>, и в Java это всегда метод <code>main</code> — как входная дверь в дом. Без него программу нельзя запустить.</p>
+    <p>Когда ты запускаешь программу, Java ищет, <b>с какой строчки начать</b>. Это место называется <b>точкой входа</b>, и в Java это всегда метод <code>main</code>. Без него программу нельзя запустить.</p>
     <p>Можно набрать его целиком, а можно хитро: внутри класса напечатай <code>psvm</code> — IDEA покажет подсказку. Нажми <kbd>Tab</kbd> или <kbd>Enter</kbd>:</p>
     <div data-widget="ide" id="shot-psvm">
       <script type="application/json">
@@ -149,13 +146,13 @@
       </script>
     </div>
     <div class="say" data-mood="wow"><p>Поздравляю, ты программист! 🎉 Серьёзно: каждый разработчик в мире начинал ровно с этой строчки.</p></div>
-    <p>Под капотом кнопка ▶ сделала весь конвейер из урока 1.2: вызвала компилятор <code>javac</code>, положила <code>HelloWorld.class</code> в папку <code>out</code> (её видно в дереве проекта слева, если раскрыть; трогать её не нужно — IDEA сама её заполняет), запустила JVM — и показала тебе вывод.</p>
+    <p>Под капотом кнопка ▶ прошла весь путь из урока 1.2: вызвала компилятор <code>javac</code>, положила <code>HelloWorld.class</code> в папку <code>out</code> (её видно в дереве проекта слева, если раскрыть; трогать её не нужно — IDEA сама её заполняет), запустила JVM — и показала тебе вывод.</p>
   </section>
 
   <!-- ШАГ 6б -->
   <section class="step">
     <h2>Один раз — руками: javac и java в терминале</h2>
-    <p>Посмотрим на конвейер без кнопки ▶. В IDEA есть <b>терминал</b> — окно, куда вводят команды текстом. Открой вкладку <b>Terminal</b> внизу окна или нажми <kbd>Alt</kbd>+<kbd>F12</kbd>. Терминал откроется в папке <code>workspace</code>.</p>
+    <p>Пройдём этот путь без кнопки ▶. В IDEA есть <b>терминал</b> — окно, куда вводят команды текстом. Открой вкладку <b>Terminal</b> внизу окна или нажми <kbd>Alt</kbd>+<kbd>F12</kbd>. Терминал откроется в папке <code>workspace</code>.</p>
     <p>Java, которую IDEA скачала в уроке 0.3, лежит в папке <code>.jdks</code>, и терминал про неё пока не знает. Первая команда подсказывает ему, где она. Она действует, пока открыт этот терминал. Команды можно скопировать кнопкой «копировать» и вставить в терминал (<kbd>Ctrl</kbd>+<kbd>V</kbd>), они выполнятся по очереди:</p>
 <pre class="terminal"><span class="cmd">$env:Path = (Get-Item ~\.jdks\temurin-21*\bin)[0].FullName + ";" + $env:Path</span>
 <span class="cmd">cd module-01</span>

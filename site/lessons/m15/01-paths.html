@@ -85,19 +85,22 @@
         <rect x="395" y="138" width="150" height="34" rx="8" class="d-code"/>
         <text x="404" y="160" class="d-mono">notes.txt</text>
         <path d="M330 300 C400 320 480 318 510 294" class="d-arrow"/>
-        <text x="300" y="334" class="d-small">«я стою здесь» → шаг к файлу</text>
+        <text x="300" y="334" class="d-small">рабочая папка → путь к файлу</text>
       </svg>
-      <figcaption>Абсолютный путь идёт от корня диска, относительный — от папки, в которой «стоит» программа.</figcaption>
+      <figcaption>Абсолютный путь идёт от корня диска, относительный — от рабочей папки программы.</figcaption>
     </figure>
     <dl class="terms">
       <dt>Абсолютный путь</dt><dd>Полный адрес от самого корня: на Windows начинается с буквы диска (<code>C:\…</code>), на Linux и macOS — с косой черты (<code>/home/…</code>). Работает откуда угодно.</dd>
-      <dt>Относительный путь</dt><dd>Адрес «от того места, где я стою»: <code>notes.txt</code>, <code>data/users.csv</code>. Без диска и без косой черты в начале.</dd>
-      <dt>Рабочая папка</dt><dd>То самое «место, где стоит программа» (working directory). Относительные пути Java отсчитывает от неё.</dd>
+      <dt>Относительный путь</dt><dd>Путь, который отсчитывается от рабочей папки: <code>notes.txt</code>, <code>data/users.csv</code>. Без диска и без косой черты в начале.</dd>
+      <dt>Рабочая папка</dt><dd>Папка, от которой Java отсчитывает относительные пути (working directory).</dd>
     </dl>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: как объяснить дорогу</span>
-      <p><b>Абсолютный путь</b> — полный почтовый адрес: «Россия, Москва, ул. Ленина, д. 5, кв. 12». Письмо дойдёт, откуда бы его ни отправили.</p>
-      <p><b>Относительный</b> — «вторая дверь налево». Удобно и коротко, но работает, только если ты знаешь, <b>откуда</b> считать. Встанешь в другом коридоре — попадёшь не туда.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Абсолютный путь</th><th>Относительный путь</th></tr>
+        <tr><td>Что это</td><td>полный путь от корня диска</td><td>путь от рабочей папки</td></tr>
+        <tr><td>Как выглядит</td><td><code>C:&#92;…</code> или <code>/home/…</code></td><td><code>notes.txt</code>, <code>data/users.csv</code></td></tr>
+        <tr><td>Чем отличается</td><td>указывает на один и тот же файл, откуда бы ни запустили программу</td><td>короче, но ведёт к нужному файлу, только если рабочая папка та, что ты ожидаешь</td></tr>
+      </table>
     </div>
     <p>Разделитель папок на Windows — обратный слэш <code>\</code>, на Linux и macOS — прямой <code>/</code>. Хорошая новость: <b>Java понимает прямой слэш <code>/</code> на всех системах</b>, так что пиши <code>data/users.csv</code> и не думай.</p>
     <details class="predict">
@@ -108,7 +111,7 @@
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>Где «стоит» твоя программа</h2>
+    <h2>Рабочая папка программы</h2>
     <p>Самый частый вопрос новичка: «Я записал файл <code>notes.txt</code> — где он?». Ответ: в <b>рабочей папке</b>. Узнать её можно прямо из программы:</p>
 <pre data-file="WhereAmI.java"><code class="java">import java.nio.file.Path;
 
@@ -137,7 +140,7 @@ public class WhereAmI {
         "marks": [ { "n": 1, "target": "tree-WhereAmI", "text": "Класс лежит в папке <b>module-15</b>…" },
                    { "n": 2, "target": "output", "text": "…а рабочая папка — <b>workspace</b>, корень проекта. Модуля в пути нет!" },
                    { "n": 3, "target": "output-2", "text": "Значит, <code>notes.txt</code> появится в <b>workspace</b>, рядом с папками модулей", "box": true } ],
-        "caption": "Где «стоит» программа при запуске из IDEA" }
+        "caption": "Рабочая папка при запуске из IDEA" }
       </script>
     </div>
     <div class="annot">
@@ -179,7 +182,7 @@ public class WhereAmI {
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>Path.of — делаем путь</h2>
-    <p>Путь в Java — объект класса <code>Path</code>. <b>Создание объекта <code>Path</code></b> идёт не через <code>new</code>, а через вызов статического метода <code>Path.of(…)</code>: этот метод-«фабрика» сам создаёт объект и возвращает его. Аргументом можно передать строку целиком или по кусочкам — Java сама вставит нужный разделитель:</p>
+    <p>Путь в Java — объект класса <code>Path</code>. <b>Создание объекта <code>Path</code></b> идёт не через <code>new</code>, а через вызов статического метода <code>Path.of(…)</code>: этот статический метод сам создаёт объект и возвращает его. Аргументом можно передать строку целиком или по кусочкам — Java сама вставит нужный разделитель:</p>
 <pre data-file="PathDemo.java"><code class="java">Path config = Path.of("config.properties");             // файл в рабочей папке
 Path users  = Path.of("data/users.csv");                // в подпапке data
 Path photo  = Path.of("photos", "summer", "sea.png");   // по частям
@@ -192,7 +195,7 @@ false true</span></pre>
     <p>На Windows путь печатается с <code>\</code>, на Linux — с <code>/</code>. Сам объект один и тот же.</p>
     <div class="callout fact">
       <span class="callout-title">Важно: Path — только адрес</span>
-      <p>Создать объект <code>Path.of("nope.txt")</code> можно, даже если такого файла нет и никогда не было. Path — это <b>бумажка с адресом</b>, а не сам дом. Ошибка случится позже — когда попробуешь по этому адресу что-то прочитать.</p>
+      <p>Создать объект <code>Path.of("nope.txt")</code> можно, даже если такого файла нет и никогда не было. Объект Path хранит <b>только текст пути</b>, а не сам файл. Ошибка случится позже — когда попробуешь по этому адресу что-то прочитать.</p>
     </div>
     <details class="curious">
       <summary>🔎 Для любопытных: Paths.get и класс File</summary>
@@ -244,7 +247,7 @@ photos\summer\beach.png
 config\app.properties</span></pre>
     <div class="table-wrap">
       <table>
-        <tr><th>Метод</th><th>Что делает</th><th>Пример из жизни</th></tr>
+        <tr><th>Метод</th><th>Что делает</th><th>Где пригодится</th></tr>
         <tr><td><code>getFileName()</code></td><td>последняя часть пути — имя файла или папки</td><td>напечатать имя фото в списке</td></tr>
         <tr><td><code>getParent()</code></td><td>папка, в которой лежит файл; у <code>Path.of("a.txt")</code> — <code>null</code></td><td>создать папку перед записью файла</td></tr>
         <tr><td><code>resolve("x")</code></td><td>«зайти» в папку: <code>папка/x</code></td><td><code>photos.resolve(name + ".png")</code></td></tr>

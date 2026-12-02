@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 14 · Урок 2</div>
     <h1>Встроенные функциональные интерфейсы</h1>
-    <p class="lead">Писать свой интерфейс под каждую лямбду — скучно. В Java уже есть готовый набор «розеток» на все случаи жизни. Выучишь пять — и будешь читать любой код со стримами.</p>
+    <p class="lead">Писать свой интерфейс под каждую лямбду — скучно. В Java уже есть готовые функциональные интерфейсы на типовые случаи. Выучишь пять — и будешь читать любой код со стримами.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>🔌 5 главных интерфейсов</span><span>🧩 2 проверки</span></div>
   </header>
 
@@ -27,13 +27,13 @@
         "items": [
           { "type": "single", "q": "Что такое функциональный интерфейс?",
             "options": ["Интерфейс, в котором все методы default", "Интерфейс ровно с одним абстрактным методом", "Любой интерфейс из пакета java.util"], "answer": 1,
-            "why": "Один абстрактный метод — одно «гнездо», куда вставляется лямбда." },
+            "why": "Ровно один абстрактный метод — его и реализует лямбда." },
           { "type": "bug", "q": "Какая строка не скомпилируется?",
             "code": "Comparator<String> a = (x, y) -> x.compareTo(y);\nComparator<String> b = (x, y) -> { return y.compareTo(x); };\nComparator<String> c = x, y -> x.length() - y.length();",
             "answer": [3], "why": "Два параметра пишутся только в скобках: <code>(x, y) -&gt; …</code>." },
           { "type": "single", "q": "Модуль 13: какой интерфейс передают в <code>list.sort(…)</code>?",
             "options": ["Comparable", "Comparator", "Iterator"], "answer": 1,
-            "why": "<code>sort</code> принимает Comparator — внешнего «судью», который сравнивает два элемента. Comparable — это когда объект умеет сравнивать себя сам." }
+            "why": "<code>sort</code> принимает Comparator — отдельный объект, который сравнивает два элемента. Comparable — это когда объект умеет сравнивать себя сам." }
         ] }
       </script>
     </div>
@@ -41,11 +41,11 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>Готовые розетки из java.util.function</h2>
+    <h2>Готовые интерфейсы из java.util.function</h2>
     <p>В прошлом уроке мы написали свой <code>PriceRule</code> с методом <code>boolean check(int price)</code>. Но «взять что-то и ответить да/нет» нужно так часто, что в Java давно есть готовый функциональный интерфейс — <code>Predicate</code>. Как и ещё несколько на типовые случаи. Все они лежат в пакете <code>java.util.function</code>.</p>
     <p>Чтобы их запомнить, достаточно смотреть на <b>форму</b>: что входит и что выходит.</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Пять функциональных интерфейсов как машинки: Predicate превращает T в да или нет, Function превращает T в R, Consumer принимает T и ничего не возвращает, Supplier ничего не принимает и выдаёт T, BiFunction принимает два значения и выдаёт R">
+      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Пять функциональных интерфейсов: Predicate превращает T в да или нет, Function превращает T в R, Consumer принимает T и ничего не возвращает, Supplier ничего не принимает и выдаёт T, BiFunction принимает два значения и выдаёт R">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
         </defs>
@@ -86,8 +86,17 @@
         <path d="M530 291 H620" class="d-arrow"/>
         <text x="680" y="296" text-anchor="middle" class="d-mono-ink">R</text>
       </svg>
-      <figcaption>Пять машинок. T, U, R — это generics из модуля 13: «какой-то тип», который подставишь сам.</figcaption>
+      <figcaption>Пять интерфейсов: что принимает метод и что возвращает. T, U, R — это generics из модуля 13: «какой-то тип», который подставишь сам.</figcaption>
     </figure>
+    <p>Разберём их по одному.</p>
+    <dl class="terms">
+      <dt>Predicate&lt;T&gt; — проверка</dt><dd>Метод <code>test</code> принимает значение типа T и возвращает <code>true</code> или <code>false</code>. Нужен, чтобы ответить «подходит ли элемент?» — на нём строятся фильтры. Отличие от остальных: результат всегда <code>boolean</code>.</dd>
+      <dt>Function&lt;T, R&gt; — преобразование</dt><dd>Метод <code>apply</code> принимает T и возвращает R — значение, возможно, другого типа. Нужен, чтобы превратить элемент во что-то другое: строку — в её длину, товар — в цену. Отличие от Predicate: результат любого типа, а не только <code>boolean</code>.</dd>
+      <dt>Consumer&lt;T&gt; — действие</dt><dd>Метод <code>accept</code> принимает T и ничего не возвращает (<code>void</code>). Нужен, чтобы сделать что-то с каждым элементом: напечатать, сохранить. Отличие от Function: результата нет.</dd>
+      <dt>Supplier&lt;T&gt; — поставщик</dt><dd>Метод <code>get</code> ничего не принимает и возвращает T. Нужен, чтобы выдать значение по требованию: новый список, случайное число. Отличие от остальных: у метода нет параметров.</dd>
+      <dt>BiFunction&lt;T, U, R&gt; — преобразование двух значений</dt><dd>Метод <code>apply</code> принимает два значения, T и U, и возвращает R. Нужен, чтобы из двух значений сделать одно. Отличие от Function: параметров два, а не один.</dd>
+    </dl>
+    <p>Всё вместе — в таблице:</p>
     <div class="table-wrap">
       <table>
         <tr><th>Интерфейс</th><th>Вход → выход</th><th>Метод</th><th>Пример лямбды</th><th>Где пригодится</th></tr>
@@ -97,10 +106,6 @@
         <tr><td><code>Supplier&lt;T&gt;</code></td><td>ничего → T</td><td><code>get</code></td><td><code>() -&gt; new ArrayList&lt;&gt;()</code></td><td>«выдать по требованию»: новый список, случайное число</td></tr>
         <tr><td><code>BiFunction&lt;T, U, R&gt;</code></td><td>(T, U) → R</td><td><code>apply</code></td><td><code>(a, b) -&gt; a + b</code></td><td>«из двух сделать одно»</td></tr>
       </table>
-    </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: кухонные приборы</span>
-      <p><b>Predicate</b> — сито: кладёшь ягоду, оно говорит «пропустить» или «нет». <b>Function</b> — соковыжималка: яблоко на входе, сок на выходе. <b>Consumer</b> — мусорное ведро: принимает и ничего не отдаёт. <b>Supplier</b> — холодильник: ничего не кладёшь, а достаёшь продукт. <b>BiFunction</b> — блендер на два ингредиента.</p>
     </div>
   </section>
 
@@ -148,7 +153,7 @@ public class FiveInterfaces {
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>Склеиваем правила: and, or, negate, andThen</h2>
-    <p>У этих интерфейсов есть готовые <code>default</code>-методы, которые собирают из простых правил сложные. Это как конструктор: каждое правило маленькое и понятное, а вместе — мощные.</p>
+    <p>У этих интерфейсов есть готовые <code>default</code>-методы, которые собирают из простых правил сложные: каждое правило остаётся маленьким и понятным, а их комбинация проверяет сложное условие.</p>
 <pre data-file="Combine.java"><code class="java">Predicate&lt;String&gt; notEmpty = s -&gt; !s.isEmpty();
 Predicate&lt;String&gt; shortText = s -&gt; s.length() &lt;= 10;
 
@@ -163,7 +168,7 @@ Function&lt;String, Integer&gt; length = s -&gt; s.length();
 System.out.println(trim.andThen(length).apply("  OK  "));  // 2</code></pre>
     <ul>
       <li>Каждый такой метод <b>возвращает новое</b> правило. <code>p1.and(p2)</code> — оба правила (как <code>&amp;&amp;</code>), <code>p1.or(p2)</code> — хотя бы одно (как <code>||</code>), <code>p.negate()</code> — наоборот (как <code>!</code>).</li>
-      <li><code>f1.andThen(f2)</code> — сначала <code>f1</code>, потом её возвращаемое значение передаётся аргументом в <code>f2</code>. Как конвейер из двух станков.</li>
+      <li><code>f1.andThen(f2)</code> — сначала <code>f1</code>, потом её возвращаемое значение передаётся аргументом в <code>f2</code>. Результат — одна функция, которая выполняет обе по очереди.</li>
     </ul>
     <details class="predict">
       <summary><code>Function&lt;Integer, Integer&gt; twice = x -&gt; x * 2;</code> и <code>plus3 = x -&gt; x + 3;</code>. Что даст <code>twice.andThen(plus3).apply(5)</code>?</summary>
@@ -174,7 +179,7 @@ System.out.println(trim.andThen(length).apply("  OK  "));  // 2</code></pre>
   <!-- ШАГ 4б -->
   <section class="step">
     <h2>Метод, который возвращает лямбду</h2>
-    <p><code>and</code> и <code>negate</code> возвращают новое правило. Так умеет и твой собственный метод: тип возвращаемого значения — функциональный интерфейс, а после <code>return</code> — лямбда-выражение. Получается «фабрика правил»: передаёшь настройку, получаешь готовое правило.</p>
+    <p><code>and</code> и <code>negate</code> возвращают новое правило. Так умеет и твой собственный метод: тип возвращаемого значения — функциональный интерфейс, а после <code>return</code> — лямбда-выражение. Такой метод возвращает правило: передаёшь настройку аргументом, получаешь готовый <code>Predicate</code>.</p>
 <pre data-file="RuleFactory.java"><code class="java">import java.util.function.Predicate;
 
 public class RuleFactory {
@@ -252,7 +257,7 @@ students.forEach(s -&gt; System.out.println(s.name() + " " + s.score()));</code>
     <div class="annot">
       <div class="annot-row"><code>Comparator.comparing(s -&gt; s.score())</code><div><p>Вызов статического метода <code>comparing</code>: возвращает компаратор «по баллу, по возрастанию». Им инициализируем переменную <code>byScore</code> — тип <code>Comparator&lt;Student&gt;</code> подсказывает компилятору, что <code>s</code> — студент.</p></div></div>
       <div class="annot-row"><code>byScore.reversed()</code><div><p>Вызов <code>reversed()</code> у этого компаратора возвращает новый — по убыванию. Сам <code>byScore</code> не меняется.</p></div></div>
-      <div class="annot-row"><code>.thenComparing(s -&gt; s.name())</code><div><p>Вызов <code>thenComparing</code> добавляет второе правило: если баллы равны — сравнить по имени. Работает только как «второй судья». Без него Вика и Борис (оба 90) остались бы в том порядке, в каком были в списке.</p></div></div>
+      <div class="annot-row"><code>.thenComparing(s -&gt; s.name())</code><div><p>Вызов <code>thenComparing</code> добавляет второе правило: если баллы равны — сравнить по имени. Оно применяется, только когда первое правило дало равенство. Без него Вика и Борис (оба 90) остались бы в том порядке, в каком были в списке.</p></div></div>
     </div>
     <p>В уроке 14.3 эту же сортировку запишем одной строкой, без переменной <code>byScore</code>, — с помощью ссылок на методы. Там же разберём одну ловушку компилятора.</p>
     <p>Для чисел есть варианты без лишней упаковки: <code>Comparator.comparingInt(s -&gt; s.score())</code>, <code>comparingDouble</code>. А для «естественного» порядка — <code>Comparator.naturalOrder()</code> и <code>Comparator.reverseOrder()</code>.</p>
@@ -283,7 +288,7 @@ students.forEach(s -&gt; System.out.println(s.name() + " " + s.score()));</code>
           "ничего → T",
           "(T, U) → R"
          ],
-         "why": "Сито, соковыжималка, ведро, холодильник, блендер."
+         "why": "Predicate проверяет, Function преобразует, Consumer только принимает, Supplier только выдаёт, BiFunction из двух значений делает одно."
         },
         {
          "type": "single",
@@ -325,7 +330,7 @@ students.forEach(s -&gt; System.out.println(s.name() + " " + s.score()));</code>
           "        byGroup.thenComparing(s -> s.name()));"
          ],
          "code": true,
-         "why": "Сначала объявляем компаратор byGroup — первый судья, потом передаём в sort его вместе со вторым судьёй thenComparing."
+         "why": "Сначала объявляем компаратор byGroup — первое правило, потом передаём в sort его вместе со вторым правилом thenComparing."
         }
        ]
       }

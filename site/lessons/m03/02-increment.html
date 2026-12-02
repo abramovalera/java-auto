@@ -38,32 +38,29 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>«Возьми, измени, положи обратно»</h2>
+    <h2>Прочитать, вычислить, записать обратно</h2>
     <p>Вспомни, как читается присваивание: <b>справа налево</b>. Строку <code>count = count + 1;</code> математик назвал бы бредом (число не может быть равно самому себе плюс один). А для Java это <b>присваивание</b>: вычисляется выражение <code>count + 1</code>, и результат записывается в <code>count</code>. По шагам — три действия:</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 700 190" role="img" aria-label="count = count + 1: взять значение 4, прибавить 1, положить 5 обратно в count">
+      <svg class="wide" viewBox="0 0 700 190" role="img" aria-label="count = count + 1: прочитать значение 4, прибавить 1, записать 5 обратно в count">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
         <rect x="20" y="60" width="140" height="70" rx="14" class="d-blue"/>
         <text x="90" y="88" text-anchor="middle" class="d-small">переменная count</text>
         <text x="90" y="115" text-anchor="middle" class="d-title">4 → 5</text>
         <path d="M160 80 C230 30, 260 30, 300 60" class="d-arrow"/>
-        <text x="235" y="30" text-anchor="middle" class="d-small">① взять 4</text>
+        <text x="235" y="30" text-anchor="middle" class="d-small">① прочитать 4</text>
         <rect x="300" y="60" width="150" height="70" rx="14" class="d-accent"/>
         <text x="375" y="102" text-anchor="middle" class="d-title">4 + 1 = 5</text>
         <text x="375" y="150" text-anchor="middle" class="d-small">② посчитать справа</text>
         <path d="M300 115 C250 165, 210 165, 160 115" class="d-arrow"/>
-        <text x="232" y="178" text-anchor="middle" class="d-small">③ положить обратно</text>
+        <text x="232" y="178" text-anchor="middle" class="d-small">③ записать в count</text>
         <rect x="480" y="52" width="200" height="86" rx="12" class="d-code"/>
         <text x="494" y="86" class="d-mono">count = count + 1;</text>
         <text x="494" y="116" class="d-mono">count++;   // то же</text>
       </svg>
-      <figcaption>Знак <code>=</code> в Java — не «равно», а оператор присваивания: «положи». Сравнение «равно» пишется <code>==</code> (это следующий урок).</figcaption>
+      <figcaption>Знак <code>=</code> в Java — не «равно», а оператор присваивания. Сравнение «равно» пишется <code>==</code> (это следующий урок).</figcaption>
     </figure>
     <p>Писать <code>count = count + 1</code> длинно, а делают это постоянно. Поэтому придумали сокращения.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: кликер охранника</span>
-      <p>У охранника на входе в клуб есть кликер-счётчик: зашёл человек — щёлк, +1. Вышел — щёлк другой кнопкой, −1. Это и есть <b>инкремент</b> (увеличение на 1, <code>++</code>) и <b>декремент</b> (уменьшение на 1, <code>--</code>).</p>
-    </div>
+    <p>Увеличение переменной на 1 называется <b>инкремент</b> (<code>++</code>), уменьшение на 1 — <b>декремент</b> (<code>--</code>). Пример — счётчик посетителей в зале:</p>
 <pre data-file="Counter.java"><code class="java">int visitors = 0;
 visitors++;          // зашёл первый — 1
 visitors++;          // зашёл второй — 2
@@ -88,7 +85,7 @@ System.out.println("В зале: " + visitors);   // В зале: 1</code></pre>
     </div>
     <details class="predict">
       <summary>int k = 3; k *= 2 + 1; — чему равно k? 7 или 9?</summary>
-      <p><b>9.</b> Правая часть составного присваивания вычисляется <b>целиком</b> и только потом применяется: <code>k = k * (2 + 1)</code> = 3 × 3. Скобки как будто стоят сами.</p>
+      <p><b>9.</b> Правая часть составного присваивания вычисляется <b>целиком</b> и только потом применяется: <code>k = k * (2 + 1)</code> = 3 × 3. Результат такой же, как если бы правая часть стояла в скобках.</p>
     </details>
     <details class="curious">
       <summary>🔎 Для любопытных: скрытое приведение типа в +=</summary>
@@ -139,10 +136,7 @@ x = x + 2.7;       // ошибка: possible lossy conversion from double to int
       </svg>
       <figcaption>Порядок слов подсказывает порядок действий: в <code>a++</code> сначала «a» (отдать), потом «++» (увеличить). В <code>++a</code> — наоборот.</figcaption>
     </figure>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: электронная очередь</span>
-      <p>Автомат с талонами в банке. <b>Постфикс</b> <code>n++</code>: автомат печатает тебе талон с текущим номером, а потом переключает табло на следующий. <b>Префикс</b> <code>++n</code>: сначала переключает табло, а потом печатает талон уже с новым номером.</p>
-    </div>
+    <p>Итого: <b>постфиксный</b> <code>n++</code> сначала отдаёт текущее значение, потом увеличивает переменную. <b>Префиксный</b> <code>++n</code> сначала увеличивает переменную, потом отдаёт новое значение.</p>
     <p>Теперь самое интересное. Пройди программу по шагам и впиши значения сам — это та самая трассировочная таблица, которую на собеседовании просят нарисовать на бумажке.</p>
     <div data-widget="trace" id="trace-incr">
       <script type="application/json">
@@ -172,7 +166,7 @@ System.out.println(i);</code></pre>
     </details>
     <p>Ещё пара правил, которые помогут не ошибаться:</p>
     <ul>
-      <li><code>++</code> и <code>--</code> работают только с <b>переменными</b>: <code>5++</code> не скомпилируется — 5 это литерал, у него нет «коробки», куда положить 6.</li>
+      <li><code>++</code> и <code>--</code> работают только с <b>переменными</b>: <code>5++</code> не скомпилируется — 5 это литерал, а не переменная: записать 6 некуда.</li>
       <li>Они работают с <code>int</code>, <code>long</code>, <code>double</code> и даже <code>char</code>: <code>char c = 'A'; c++;</code> — и в <code>c</code> уже <code>'B'</code> (следующий код символа, помнишь коды из модуля 2?).</li>
       <li><code>i++</code> и <code>i += 1</code> для int делают одно и то же.</li>
     </ul>
@@ -245,7 +239,7 @@ System.out.println(i);</code></pre>
           {
            "s": "<code>5++</code> — правильная запись, получится 6",
            "a": false,
-           "why": "++ работает только с переменной: у литерала 5 нет места, куда положить результат."
+           "why": "++ работает только с переменной: литерал 5 — не переменная, записать результат некуда."
           }
          ]
         }
@@ -260,7 +254,7 @@ System.out.println(i);</code></pre>
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li><code>x = x + 1</code> — вычисляется выражение <code>x + 1</code>, результат присваивается <code>x</code>: «возьми, посчитай справа, положи обратно».</li>
+        <li><code>x = x + 1</code> — вычисляется выражение <code>x + 1</code>, результат присваивается <code>x</code>: «прочитай, посчитай справа, запиши обратно».</li>
         <li>Инкремент <code>++</code> / декремент <code>--</code> — плюс/минус 1. Составные присваивания <code>+= -= *= /= %=</code> — то же для любого числа, правая часть считается целиком.</li>
         <li>Постфиксный <code>a++</code> отдаёт старое значение, потом увеличивает. Префиксный <code>++a</code> — сначала увеличивает, потом отдаёт новое.</li>
         <li><code>i = i++</code> ничего не меняет. В рабочем коде пиши <code>++</code> отдельной строкой.</li>

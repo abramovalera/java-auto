@@ -15,7 +15,7 @@
     <div class="kicker">Модуль 11 · Урок 2</div>
     <h1>Интерфейсы: контракт «умеет делать»</h1>
     <p class="lead">Птица, самолёт и супермен — не родственники. Но все трое умеют летать. Как объяснить это Java? Знакомимся с самой важной идеей модуля.</p>
-    <div class="meta"><span>⏱ 20 минут</span><span>🔌 розетка и вилка</span><span>⚡ 2 проверки</span></div>
+    <div class="meta"><span>⏱ 20 минут</span><span>🔌 implements</span><span>⚡ 2 проверки</span></div>
   </header>
 
   <!-- ШАГ 1 -->
@@ -89,10 +89,7 @@ class Plane extends Machine implements Flyable {
         "caption": "Окно Implement Methods (Ctrl+I)" }
       </script>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: розетка и вилка</span>
-      <p>Розетке всё равно, что в неё включают: чайник, лампу или зарядку. Ей важно одно — чтобы вилка подходила под стандарт. <b>Интерфейс — это стандарт розетки</b>, а классы — приборы с подходящей вилкой. Так же USB: в порт втыкается флешка, мышь, телефон — порт знает только «стандарт USB», а не марку устройства.</p>
-    </div>
+    <p>Коду, который работает с интерфейсом, неважно, какой именно класс перед ним: важно только, что класс реализует нужные методы.</p>
     <p>Забыл <code>public</code> — компилятор напомнит:</p>
 <pre class="terminal"><span class="err">error: fly() in Plane cannot implement fly() in Flyable
     void fly() {
@@ -154,7 +151,7 @@ for (Flyable f : flyers) {
         <text x="360" y="278" text-anchor="middle" class="d-title">🔌 interface Flyable</text>
         <text x="360" y="302" text-anchor="middle" class="d-mono-ink">void fly();</text>
       </svg>
-      <figcaption>Сверху — «кто ты» (один родитель). Снизу — «что умеешь» (контракт). Цикл видит только тип интерфейса Flyable — «розетку».</figcaption>
+      <figcaption>Сверху — «кто ты» (один родитель). Снизу — «что умеешь» (контракт). Цикл видит только тип интерфейса Flyable.</figcaption>
     </figure>
     <details class="predict">
       <summary>Предскажи: что напечатает цикл, если Superman печатает «Супермен вытягивает кулак вперёд»?</summary>
@@ -165,7 +162,7 @@ for (Flyable f : flyers) {
     </details>
     <details class="predict">
       <summary>Предскажи: у Plane есть метод <code>refuel()</code>. Скомпилируется ли <code>Flyable f = new Plane(); f.refuel();</code>?</summary>
-      <p>Нет. Через переменную типа <code>Flyable</code> можно вызвать только методы, объявленные в интерфейсе, — <code>fly()</code>. Что объект «на самом деле» самолёт, компилятор не знает. Это как розетка: она даёт ток, но не умеет нажимать кнопки на чайнике.</p>
+      <p>Нет. Через переменную типа <code>Flyable</code> можно вызвать только методы, объявленные в интерфейсе, — <code>fly()</code>. Что объект «на самом деле» самолёт, компилятор не знает.</p>
     </details>
   </section>
 
@@ -194,7 +191,7 @@ Flyable f = duck;     // смотрим на утку как на летающу
 Swimmable s = duck;   // смотрим как на плавающую — видно только swim()</code></pre>
     <div class="callout tip">
       <span class="callout-title">Как запомнить</span>
-      <p><code>extends</code> — <b>один</b> родитель: «кто я такой». <code>implements</code> — класс реализует <b>много</b> интерфейсов («контрактов») через запятую: «что я умею». Человек — один, а водительских, рыбацких и поварских удостоверений у него может быть сколько угодно.</p>
+      <p><code>extends</code> — <b>один</b> родитель: «кто я такой». <code>implements</code> — класс реализует <b>много</b> интерфейсов («контрактов») через запятую: «что я умею».</p>
     </div>
     <details class="curious">
       <summary>🔎 Для любопытных: интерфейс может расширять интерфейс</summary>

@@ -65,10 +65,7 @@
     <h2>Зачем нужен сборщик</h2>
     <p>До сих пор у тебя были только классы JDK — <code>String</code>, <code>ArrayList</code>, <code>Scanner</code>. В работе понадобится чужой код: JUnit, AssertJ, драйвер базы данных. Готовый чужой код в файле <code>.jar</code> называется <b>библиотекой</b>, а библиотека, которая нужна проекту, — <b>зависимостью</b> (dependency).</p>
     <p>Без сборщика пришлось бы искать и скачивать <code>.jar</code> нужной версии, плюс ещё пять, без которых он не работает, — и повторять это у каждого коллеги и на сервере CI.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: список покупок и курьер</span>
-      <p>Ты пишешь <b>список покупок</b> и отдаёшь курьеру — он знает, где склад, привезёт ровно это и сложит в холодильник. <b>Список — файл <code>build.gradle.kts</code></b>, <b>курьер — Gradle</b>, <b>склад — Maven Central</b>, <b>холодильник — папка <code>~/.gradle/caches</code></b> на твоём компьютере.</p>
-    </div>
+    <p>Сборщик решает эту задачу так: ты перечисляешь нужные библиотеки и их версии в файле <code>build.gradle.kts</code>, а сборщик сам скачивает их из общего репозитория библиотек <b>Maven Central</b> и хранит в локальном кэше <code>~/.gradle/caches</code> на твоём компьютере.</p>
     <p><b>Gradle</b> — один из двух главных сборщиков Java (второй — Maven, о нём в конце урока). Он умеет три вещи:</p>
     <div class="cards">
       <div class="card"><span class="emoji">📦</span><h4>Зависимости</h4><p>Сам скачивает библиотеки нужных версий — вместе с зависимостями зависимостей.</p></div>
@@ -99,7 +96,7 @@
 
         <path d="M245 74 H420" class="d-dash"/>
         <rect x="420" y="56" width="300" height="36" rx="8" class="d-accent"/>
-        <text x="434" y="79" class="d-text">список покупок: зависимости, Java</text>
+        <text x="434" y="79" class="d-text">список зависимостей, версия Java</text>
         <path d="M270 104 H420" class="d-dash"/>
         <rect x="420" y="100" width="300" height="36" rx="8" class="d-soft"/>
         <text x="434" y="123" class="d-text">имя проекта</text>
@@ -129,10 +126,6 @@
 
     <h3>Wrapper: почему <code>./gradlew</code>, а не просто <code>gradle</code></h3>
     <p>Build-файл, написанный под одну версию Gradle, может не заработать на другой. Чтобы у тебя, у коллеги и у сервера CI сборка шла <b>одной версией</b>, в проект кладут <b>wrapper</b> («обёртку»): скрипты <code>gradlew</code> и <code>gradlew.bat</code> и папку <code>gradle/wrapper</code>, где записано, какая версия нужна. При первом запуске wrapper сам скачает эту версию — устанавливать Gradle не надо. Эти файлы <b>коммитят в Git</b>.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: шкаф из IKEA</span>
-      <p>В коробке со шкафом лежит свой шестигранник ровно нужного размера. Wrapper — такой же «ключ в коробке»: Gradle нужной версии едет вместе с проектом.</p>
-    </div>
   </section>
 
   <!-- ШАГ 4 -->
@@ -168,8 +161,8 @@ tasks.test {
       <div class="annot-row"><code>plugins { java }</code><div><p>Плагин <b>java</b> учит Gradle собирать Java: появляются задачи <code>compileJava</code>, <code>test</code>, <code>build</code> и папки <code>src/main/java</code>, <code>src/test/java</code>.</p></div></div>
       <div class="annot-row"><code>group / version</code><div><p>«Адрес» самого проекта: <code>group</code> — организация (перевёрнутый домен, как пакеты), <code>version</code> — версия. <b>SNAPSHOT</b> — «версия в работе», готовые релизы пишут без него: <code>1.0</code>.</p></div></div>
       <div class="annot-row"><code>java { toolchain { … } }</code><div><p>Собирать и запускать тесты на <b>Java 21</b>.</p></div></div>
-      <div class="annot-row"><code>repositories { mavenCentral() }</code><div><p>Откуда брать библиотеки: склад <b>Maven Central</b>. Он общий для Gradle и Maven.</p></div></div>
-      <div class="annot-row"><code>testImplementation("…")</code><div><p>Список покупок. Каждая строка — <b>зависимость</b>: <b>координаты</b> библиотеки <code>группа:имя:версия</code> через двоеточие (<code>org.assertj</code> — группа, <code>assertj-core</code> — имя, <code>3.27.3</code> — версия). Слово перед скобками — <b>конфигурация</b>: кому и когда нужна библиотека (таблица ниже).</p></div></div>
+      <div class="annot-row"><code>repositories { mavenCentral() }</code><div><p>Откуда брать библиотеки: репозиторий <b>Maven Central</b>. Он общий для Gradle и Maven.</p></div></div>
+      <div class="annot-row"><code>testImplementation("…")</code><div><p>Список зависимостей. Каждая строка — <b>зависимость</b>: <b>координаты</b> библиотеки <code>группа:имя:версия</code> через двоеточие (<code>org.assertj</code> — группа, <code>assertj-core</code> — имя, <code>3.27.3</code> — версия). Слово перед скобками — <b>конфигурация</b>: кому и когда нужна библиотека (таблица ниже).</p></div></div>
       <div class="annot-row"><code>testRuntimeOnly(launcher)</code><div><p>«Пусковой механизм» JUnit: нужен только при запуске тестов. Версию подскажет сам JUnit. Без этой строки новые версии Gradle тесты не запускают.</p></div></div>
       <div class="annot-row"><code>tasks.test { useJUnitPlatform() }</code><div><p><b>Обязательно!</b> Говорит задаче <code>test</code>: «тесты на JUnit 5». Без этой строки Gradle ищет тесты старого JUnit 4, не видит твои <code>@Test</code> и пишет <b>0 тестов</b>.</p></div></div>
     </div>
@@ -206,19 +199,19 @@ tasks.test {
         <path d="M394 70 H446" class="d-arrow"/>
         <rect x="450" y="20" width="280" height="100" rx="14" class="d-violet"/>
         <text x="590" y="52" text-anchor="middle" class="d-title">🌍 Maven Central</text>
-        <text x="590" y="78" text-anchor="middle" class="d-small">огромный общий склад библиотек:</text>
+        <text x="590" y="78" text-anchor="middle" class="d-small">общий репозиторий библиотек:</text>
         <text x="590" y="98" text-anchor="middle" class="d-small">миллионы версий</text>
         <path d="M590 124 V170 H400" class="d-arrow"/>
         <text x="600" y="152" class="d-small">скачать один раз</text>
         <rect x="150" y="150" width="246" height="86" rx="14" class="d-green"/>
-        <text x="273" y="180" text-anchor="middle" class="d-title">🧊 ~/.gradle/caches</text>
+        <text x="273" y="180" text-anchor="middle" class="d-title">📁 ~/.gradle/caches</text>
         <text x="273" y="204" text-anchor="middle" class="d-small">assertj-core-3.27.3.jar</text>
         <text x="273" y="224" text-anchor="middle" class="d-small">+ byte-buddy (зависимость)</text>
       </svg>
       <figcaption>Второй раз Gradle возьмёт библиотеку из локального кэша — без интернета и мгновенно.</figcaption>
     </figure>
     <dl class="terms">
-      <dt>Maven Central</dt><dd>Главный общий склад Java-библиотек. Искать удобно на <b>mvnrepository.com</b>: выбираешь библиотеку и версию, на вкладке <b>Gradle (Kotlin)</b> — готовая строка для build-файла.</dd>
+      <dt>Maven Central</dt><dd>Главный общий репозиторий Java-библиотек. Искать удобно на <b>mvnrepository.com</b>: выбираешь библиотеку и версию, на вкладке <b>Gradle (Kotlin)</b> — готовая строка для build-файла.</dd>
       <dt>Транзитивные зависимости</dt><dd>«Зависимости зависимостей». AssertJ использует byte-buddy — Gradle скачает её сам, писать её в build-файл не нужно.</dd>
     </dl>
     <p>Как это выглядит в IDEA:</p>
@@ -246,7 +239,7 @@ tasks.test {
                   { "name": "Gradle: org.opentest4j:opentest4j:1.3.0", "type": "lib", "depth": 1 } ],
         "file": "build.gradle.kts",
         "code": "plugins {\n    java\n}\n\ngroup = \"ru.shop\"\nversion = \"1.0-SNAPSHOT\"\n\njava {\n    toolchain {\n        languageVersion = JavaLanguageVersion.of(21)\n    }\n}\n\nrepositories {\n    mavenCentral()\n}\n\ndependencies {\n    testImplementation(\"org.junit.jupiter:junit-jupiter:5.11.4\")\n    testImplementation(\"org.assertj:assertj-core:3.27.3\")\n    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher\")\n}\n\ntasks.test {\n    useJUnitPlatform()\n}",
-        "marks": [ { "n": 1, "target": "tree-build.gradle.kts", "text": "<b>build.gradle.kts</b> в корне проекта — «список покупок». Открыт справа в редакторе" },
+        "marks": [ { "n": 1, "target": "tree-build.gradle.kts", "text": "<b>build.gradle.kts</b> в корне проекта — описание сборки и список зависимостей. Открыт справа в редакторе" },
                    { "n": 2, "target": "tree-gradlew", "text": "<b>gradlew</b>, <b>gradlew.bat</b> и папка <b>gradle/wrapper</b> — wrapper, «Gradle с собой». Их коммитят в Git" },
                    { "n": 3, "target": "tree-test", "text": "<b>src/main/java</b> — код программы, <b>src/test/java</b> — тесты. IDEA сама помечает эти папки (папку с тестами — зелёным)" },
                    { "n": 4, "target": "tree-build", "text": "<b>build</b> — сюда Gradle складывает собранное. Удаляется задачей <code>clean</code>, поэтому вместе с <b>.gradle</b> — в <code>.gitignore</code>" },
@@ -397,7 +390,7 @@ tasks.test {
         "code": "plugins {\n    java\n}\n\ngroup = \"ru.shop\"\nversion = \"1.0-SNAPSHOT\"\n\njava {\n    toolchain {\n        languageVersion = JavaLanguageVersion.of(21)\n    }\n}\n\nrepositories {\n    mavenCentral()\n}\n\ndependencies {\n    testImplementation(\"org.junit.jupiter:junit-jupiter:5.11.4\")\n    testImplementation(\"org.assertj:assertj-core:3.27.3\")\n    testRuntimeOnly(\"org.junit.platform:junit-platform-launcher\")\n}\n\ntasks.test {\n    useJUnitPlatform()\n}",
         "selLines": [20], "caretLine": 20,
         "marks": [ { "n": 1, "target": "line-20", "text": "Одна библиотека — одна строка. Удаляем её целиком (<kbd>Ctrl</kbd>+<kbd>Y</kbd>), иначе build-файл станет «битым»" },
-                   { "n": 2, "target": "line-22", "text": "Закрывающую скобку <code>}</code> блока <code>dependencies</code> не трогаем — это конец всего списка покупок" },
+                   { "n": 2, "target": "line-22", "text": "Закрывающую скобку <code>}</code> блока <code>dependencies</code> не трогаем — это конец всего списка зависимостей" },
                    { "n": 3, "target": "tab", "text": "После правки — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (Load Gradle Changes)" } ],
         "caption": "Убираем AssertJ из build.gradle.kts" }
       </script>
@@ -551,7 +544,7 @@ assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }</code
   <!-- ШАГ 9 -->
   <section class="step">
     <h2>Встретишь и такое: Maven</h2>
-    <p><b>Maven</b> — второй популярный сборщик, старший брат Gradle; во многих компаниях собирают им. Идея та же: тот же склад Maven Central, те же папки <code>src/main/java</code> и <code>src/test/java</code>. Отличается форма: файл <code>pom.xml</code> на <b>XML</b> — данные внутри парных тегов <code>&lt;тег&gt;значение&lt;/тег&gt;</code>, как коробки в коробках.</p>
+    <p><b>Maven</b> — второй популярный сборщик, он появился раньше Gradle; во многих компаниях собирают им. Идея та же: тот же репозиторий Maven Central, те же папки <code>src/main/java</code> и <code>src/test/java</code>. Отличается форма: файл <code>pom.xml</code> на <b>XML</b> — данные внутри парных тегов <code>&lt;тег&gt;значение&lt;/тег&gt;</code>, теги вложены друг в друга.</p>
 <pre data-file="pom.xml"><code>&lt;dependencies&gt;
     &lt;dependency&gt;
         &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
@@ -569,7 +562,7 @@ assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }</code
         <tr><td>Результаты сборки</td><td><code>build/</code></td><td><code>target/</code></td></tr>
         <tr><td>Запустить тесты</td><td><code>gradle test</code> (<code>./gradlew test</code>)</td><td><code>mvn test</code></td></tr>
         <tr><td>Загрузить изменения в IDEA</td><td>Load Gradle Changes</td><td>Load Maven Changes</td></tr>
-        <tr><td>Локальный «холодильник»</td><td><code>~/.gradle/caches</code></td><td><code>~/.m2/repository</code></td></tr>
+        <tr><td>Локальный кэш библиотек</td><td><code>~/.gradle/caches</code></td><td><code>~/.m2/repository</code></td></tr>
       </table>
     </div>
     <h3>Жизненный цикл Maven</h3>
@@ -582,7 +575,7 @@ assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }</code
         <tr><td><code>test</code></td><td>компилирует и запускает тесты из <code>src/test/java</code></td></tr>
         <tr><td><code>package</code></td><td>упаковывает классы в <code>.jar</code> (у веб-приложений бывает <code>.war</code>) в папку <code>target/</code></td></tr>
         <tr><td><code>verify</code></td><td>дополнительные проверки готовой сборки</td></tr>
-        <tr><td><code>install</code></td><td>кладёт jar в локальный склад <code>~/.m2/repository</code> — для других твоих проектов</td></tr>
+        <tr><td><code>install</code></td><td>кладёт jar в локальный репозиторий <code>~/.m2/repository</code> — для других твоих проектов</td></tr>
         <tr><td><code>deploy</code></td><td>отправляет jar в удалённое хранилище компании — для коллег</td></tr>
       </table>
     </div>
@@ -607,7 +600,7 @@ assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }</code
           { "type": "match", "q": "Соедини папку или файл с тем, что в нём лежит",
             "left": ["src/main/java", "src/test/java", "build", "~/.gradle/caches", "gradle/wrapper"],
             "right": ["Код программы", "Тесты", "Результаты сборки", "Скачанные библиотеки", "Какая версия Gradle нужна проекту"],
-            "why": "Код и тесты — раздельно; build можно удалить в любой момент (clean); кэш — общий «холодильник» библиотек; wrapper гарантирует всем одну версию Gradle." },
+            "why": "Код и тесты — раздельно; build можно удалить в любой момент (clean); кэш — скачанные библиотеки, общие для всех проектов; wrapper гарантирует всем одну версию Gradle." },
           { "type": "bug", "q": "Load Gradle Changes завершился ошибкой: Gradle не может найти одну из библиотек. В какой строке ошибка?",
             "code": "repositories {\n    mavenCentral()\n}\n\ndependencies {\n    testImplementation(\"org.junit.jupiter:junit-jupiter:5.11.4\")\n    testImplementation(\"org.assertj:assertj-core\")\n}",
             "answer": [7],

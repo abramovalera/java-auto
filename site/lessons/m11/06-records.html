@@ -143,10 +143,7 @@ tea.setPrice(100);        // ✗ error: cannot find symbol — сеттеров 
 <pre data-file="Shop.java"><code class="java">Product sale = new Product(tea.name(), tea.price() - 20);
 System.out.println(tea);    // Product[name=Чай, price=120] — старый не тронут
 System.out.println(sale);   // Product[name=Чай, price=100]</code></pre>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: чек из магазина</span>
-      <p>Напечатанный чек не исправляют ручкой. Если ошиблись, пробивают <b>новый</b> чек. Зато любой, у кого в руках старый чек, может быть уверен: цифры в нём никто тайком не поменял. Так и record: передавай ссылку на него аргументом в любые методы — объект не изменится у тебя за спиной.</p>
-    </div>
+    <p>Зачем это нужно: ссылку на record можно передавать аргументом в любые методы и хранить в нескольких местах — никакой код не изменит объект незаметно для остальных.</p>
     <details class="curious">
       <summary>🔎 Для любопытных: неизменяемость «неглубокая»</summary>
       <p>Если компонент record — массив, то ссылку на массив поменять нельзя, а вот <b>содержимое</b> массива — можно: <code>record Team(String[] names)</code> → <code>team.names()[0] = "Хакер"</code> сработает. Поэтому компонентами record делают неизменяемые типы: числа, строки, enum, другие record. А ещё у record с массивом <code>equals</code> сравнивает массивы по ссылкам, а не по содержимому.</p>

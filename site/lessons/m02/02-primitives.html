@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="think">
     <div class="kicker">Модуль 2 · Урок 2</div>
     <h1>Примитивные типы: числа, «да/нет» и символы</h1>
-    <p class="lead">Целое число, дробное, «да или нет», одна буква — для каждого вида данных в Java своя коробка. Разберёмся, какие они бывают, сколько вмещают и что случается, когда коробка переполняется.</p>
+    <p class="lead">Целое число, дробное, «да или нет», одна буква — для каждого вида данных в Java свой тип. Разберёмся, какие они бывают, какие значения вмещают и что случается, когда значение в тип не помещается.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>🔢 8 типов</span><span>🎮 1 мини-игра</span></div>
   </header>
 
@@ -54,8 +54,8 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>Разные данные — разные коробки</h2>
-    <p>На кухне соль хранят в солонке, молоко — в бутылке, а яйца — в лотке. Можно было бы всё сложить в одно ведро, но тогда неудобно и легко всё испортить. В Java так же: для каждого вида данных — своя «тара», свой <b>тип</b>.</p>
+    <h2>Разные данные — разные типы</h2>
+    <p>Для каждого вида данных в Java есть свой <b>тип</b>. Тип определяет, какие значения можно хранить в переменной и сколько памяти она занимает.</p>
     <p>Память компьютера состоит из <b>битов</b> — крошечных ячеек, в каждой 0 или 1. Восемь битов — это <b>байт</b>. Чем больше байтов у типа, тем больше разных значений в нём помещается. Например, <code>int</code> занимает 4 байта (32 бита), и в нём помещаются числа от −2 147 483 648 до 2 147 483 647 — примерно ±2 миллиарда.</p>
     <p>В Java есть восемь встроенных типов. Их называют <b>примитивными</b> (простыми): они хранят одно простое значение, и пишутся они с маленькой буквы.</p>
     <div class="table-wrap">
@@ -72,7 +72,7 @@
       </table>
     </div>
     <div class="say" data-mood="cool"><p>Каждый день тебе понадобятся пять типов со звёздочкой ⭐. <code>byte</code>, <code>short</code> и <code>float</code> встречаются редко: знай, что они есть, и не пугайся, если увидишь в чужом коде.</p></div>
-    <p>Тип у переменной задаётся один раз, при объявлении, и дальше не меняется: в коробку <code>int</code> нельзя положить текст, а компилятор проверит это ещё <b>до запуска</b>. Такой подход называют <b>статической</b> (и <b>строгой</b>) <b>типизацией</b>. В языках с динамической типизацией, например в Python и JavaScript, одна переменная может хранить то число, то строку, а ошибки типов вылезают только во время работы программы.</p>
+    <p>Тип у переменной задаётся один раз, при объявлении, и дальше не меняется: в переменную <code>int</code> нельзя записать текст, а компилятор проверит это ещё <b>до запуска</b>. Такой подход называют <b>статической</b> (и <b>строгой</b>) <b>типизацией</b>. В языках с динамической типизацией, например в Python и JavaScript, одна переменная может хранить то число, то строку, а ошибки типов вылезают только во время работы программы.</p>
     <div class="callout fact">
       <span class="callout-title">Спросят на собеседовании</span>
       <p><b>Сколько места занимает <code>boolean</code>?</b> Спецификация Java размер не задаёт: для значения хватило бы одного бита, но на практике JVM обычно тратит на него байт. Поэтому в таблице у boolean прочерк.</p>
@@ -96,7 +96,7 @@ long millis = 1_700_000_000_000L;     // миллисекунды — их вс�
     </ul>
     <details class="predict">
       <summary>Скомпилируется ли строка <code>long big = 3000000000;</code>?</summary>
-      <p><b>Нет!</b> Ошибка <code>integer number too large</code>. Коробка <code>long</code> большая, но сам литерал <code>3000000000</code> без <code>L</code> считается <code>int</code>, а для int он слишком велик. Починка: <code>3000000000L</code>.</p>
+      <p><b>Нет!</b> Ошибка <code>integer number too large</code>. Тип <code>long</code> такое число вмещает, но сам литерал <code>3000000000</code> без <code>L</code> считается <code>int</code>, а для int он слишком велик. Починка: <code>3000000000L</code>.</p>
       <div data-widget="ide" id="shot-int-too-large">
         <script type="application/json">
         { "tree": false, "file": "Numbers.java", "gutterRun": [1, 2],
@@ -194,7 +194,7 @@ char space = ' ';      // пробел — тоже символ</code></pre>
 
   <!-- ШАГ 7 -->
   <section class="step">
-    <h2>Переполнение: когда коробка мала</h2>
+    <h2>Переполнение: когда значение не помещается в тип</h2>
     <p>Самое большое число, которое влезает в <code>int</code>, хранится в готовой константе <code>Integer.MAX_VALUE</code> (<code>Integer</code> — класс-помощник для типа <code>int</code>, о нём в уроке 2.3). Что будет, если прибавить к нему единицу?</p>
 <pre data-file="Overflow.java"><code class="java">int max = Integer.MAX_VALUE;
 System.out.println(max);
@@ -216,12 +216,9 @@ System.out.println(max + 1);</code></pre>
       </script>
     </div>
     <p>Никакой ошибки, никакого предупреждения — просто самое большое число превратилось в самое маленькое. Это <b>переполнение</b> (англ. <i>overflow</i>).</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: счётчик пробега</span>
-      <p>У старой машины счётчик пробега на шесть цифр. Проехал 999 999 км, ещё километр — и на счётчике 000 000. Цифр больше нет, счёт пошёл по кругу. У <code>int</code> то же самое, только круг замыкается не на нуле, а на самом маленьком отрицательном числе.</p>
-    </div>
+    <p>У <code>int</code> фиксированное число битов, и значения идут по кругу: после самого большого числа сразу идёт самое маленькое отрицательное.</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="Числа int идут по кругу: после 2147483647 сразу идёт -2147483648; справа счётчик пробега 999999 переходит в 000000">
+      <svg class="wide" viewBox="0 0 720 270" role="img" aria-label="Числа int идут по кругу: после 2147483647 сразу идёт -2147483648; справа Integer.MAX_VALUE плюс 1 превращается в Integer.MIN_VALUE">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
         <circle cx="190" cy="140" r="95" class="d-soft"/>
         <circle cx="190" cy="140" r="4" class="d-head"/>
@@ -240,11 +237,13 @@ System.out.println(max + 1);</code></pre>
         <defs><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head-accent"/></marker></defs>
 
         <rect x="440" y="60" width="240" height="60" rx="10" class="d-code"/>
-        <text x="560" y="98" text-anchor="middle" class="d-mono" style="font-size:24px">999 999 км</text>
+        <text x="560" y="98" text-anchor="middle" class="d-mono" style="font-size:22px">2 147 483 647</text>
+        <text x="560" y="52" text-anchor="middle" class="d-small">Integer.MAX_VALUE</text>
         <path d="M560 128 V160" class="d-arrow"/>
-        <text x="580" y="150" class="d-small">+1 км</text>
+        <text x="580" y="150" class="d-small">+1</text>
         <rect x="440" y="168" width="240" height="60" rx="10" class="d-code"/>
-        <text x="560" y="206" text-anchor="middle" class="d-mono" style="font-size:24px">000 000 км</text>
+        <text x="560" y="206" text-anchor="middle" class="d-mono" style="font-size:22px">−2 147 483 648</text>
+        <text x="560" y="250" text-anchor="middle" class="d-small">Integer.MIN_VALUE</text>
       </svg>
       <figcaption>Значения int идут по кругу: за самым большим сразу следует самое маленькое.</figcaption>
     </figure>

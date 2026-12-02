@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="wow">
     <div class="kicker">Модуль 13 · Урок 5 · Мастерская алгоритмов</div>
     <h1>Map: словарь «ключ → значение»</h1>
-    <p class="lead">Телефонная книга, гардероб с номерками, таблица «товар → цена». Map — самая полезная коллекция после списка. А в Мастерской решим классику собеседований: посчитать, сколько раз встречается каждое слово.</p>
+    <p class="lead">Map хранит пары «ключ → значение»: «имя → телефон», «товар → цена». Это самая полезная коллекция после списка. А в Мастерской решим классику собеседований: посчитать, сколько раз встречается каждое слово.</p>
     <div class="meta"><span>⏱ 30 минут</span><span>🛠 Мастерская</span><span>🔍 трассировка</span></div>
   </header>
 
@@ -51,10 +51,7 @@ System.out.println(phones.size());        // 2</code></pre>
       <div class="annot-row"><code>phones.put("Аня", …)</code><div><p>Положить пару. Если ключ «Аня» уже есть, старое значение <b>заменится</b> новым.</p></div></div>
       <div class="annot-row"><code>phones.get("Аня")</code><div><p>Найти значение по ключу. Быстро, без перебора — HashMap использует те же корзины, что и HashSet, только хеш считается от <b>ключа</b>.</p></div></div>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: гардероб</span>
-      <p>Сдаёшь пальто — получаешь номерок. Номерок — <b>ключ</b>, пальто — <b>значение</b>. Номерки не повторяются (два одинаковых номерка — путаница), а вот пальто могут быть одинаковые. По номерку гардеробщик находит пальто сразу, не перебирая вешалки.</p>
-    </div>
+    <p><b>Ключи</b> в Map не повторяются: по одному ключу хранится одно значение. <b>Значения</b> повторяться могут: у двух товаров может быть одинаковая цена.</p>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 720 230" role="img" aria-label="Map: уникальные ключи указывают на значения, значения могут повторяться">
         <defs>
@@ -152,7 +149,7 @@ for (Map.Entry&lt;String, Integer&gt; entry : prices.entrySet()) {
     <dl class="terms">
       <dt>keySet()</dt><dd>множество ключей (<code>Set</code> — ведь ключи уникальны).</dd>
       <dt>values()</dt><dd>все значения (могут повторяться).</dd>
-      <dt>entrySet()</dt><dd>множество пар. Каждая пара — объект <code>Map.Entry&lt;K, V&gt;</code> с методами <code>getKey()</code> и <code>getValue()</code>. Entry — «запись», строчка в телефонной книге.</dd>
+      <dt>entrySet()</dt><dd>множество пар. Каждая пара — объект <code>Map.Entry&lt;K, V&gt;</code> с методами <code>getKey()</code> и <code>getValue()</code>. Entry — «запись»: одна пара ключ–значение.</dd>
     </dl>
     <div class="callout tip">
       <span class="callout-title">keySet + get или entrySet?</span>
@@ -175,7 +172,7 @@ while (it.hasNext()) {
     }
 }
 System.out.println(stock);    // {молоко=5, хлеб=12}</code></pre>
-    <p>Читаем: у множества пар <code>entrySet()</code> вызываем метод <code>iterator()</code>; <code>it.next()</code> возвращает очередную пару, а <code>it.remove()</code> удаляет её — и из вида, и из самого словаря, ведь вид — это «окно» в словарь, а не копия.</p>
+    <p>Читаем: у множества пар <code>entrySet()</code> вызываем метод <code>iterator()</code>; <code>it.next()</code> возвращает очередную пару, а <code>it.remove()</code> удаляет её — и из вида, и из самого словаря, ведь вид связан с самим словарём, а не является его копией.</p>
     <details class="predict">
       <summary>Что будет, если в том же цикле написать stock.remove(entry.getKey()) вместо it.remove()?</summary>
       <p><b>ConcurrentModificationException</b> на следующем <code>it.next()</code>: словарь изменили «в обход» итератора, и он это заметил — ровно как со списком в уроке 3. (В модуле 14 то же самое уместится в одну строку: <code>stock.values().removeIf(v -&gt; v == 0)</code>.)</p>
@@ -185,7 +182,13 @@ System.out.println(stock);    // {молоко=5, хлеб=12}</code></pre>
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>HashMap, LinkedHashMap, TreeMap: порядок</h2>
-    <p>Тот же расклад, что у множеств, — и даже имена похожи:</p>
+    <p>Тот же расклад, что у множеств, — и даже имена похожи. По одному:</p>
+    <dl class="terms">
+      <dt>HashMap</dt><dd>Раскладывает пары по корзинам по <code>hashCode</code> ключа. Порядок пар при переборе и печати не гарантирован.</dd>
+      <dt>LinkedHashMap</dt><dd>Работает как HashMap, но помнит порядок добавления ключей.</dd>
+      <dt>TreeMap</dt><dd>Хранит пары отсортированными по ключам. Умеет отдавать самый «маленький» ключ — <code>firstKey()</code>.</dd>
+    </dl>
+    <p>Чем отличаются:</p>
     <div class="table-wrap">
       <table>
         <tr><th>Класс</th><th>Порядок пар при переборе и печати</th><th>Похож на</th></tr>

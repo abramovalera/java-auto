@@ -48,12 +48,12 @@
 a.speak();</code></pre>
     <p>Тут легко запутаться, поэтому разделим два понятия:</p>
     <dl class="terms">
-      <dt>Тип переменной (Animal)</dt><dd>Что написано <b>слева</b>. Это «ярлык на коробке». Компилятор смотрит только на него и решает, какие методы вообще можно вызвать.</dd>
-      <dt>Тип объекта (Cat)</dt><dd>Класс объекта, который создан оператором <code>new</code> <b>справа</b>; переменная хранит <b>ссылку</b> на этот объект. Это то, что реально лежит в коробке. Во время работы программы JVM смотрит на него и решает, <b>чья версия</b> метода выполнится.</dd>
+      <dt>Тип переменной (Animal)</dt><dd>Что написано <b>слева</b>, в объявлении переменной. Компилятор смотрит только на него и решает, какие методы вообще можно вызвать.</dd>
+      <dt>Тип объекта (Cat)</dt><dd>Класс объекта, который создан оператором <code>new</code> <b>справа</b>; переменная хранит <b>ссылку</b> на этот объект. Во время работы программы JVM смотрит на него и решает, <b>чья версия</b> метода выполнится.</dd>
     </dl>
     <details class="predict">
       <summary>Предскажи: что напечатает <code>a.speak()</code> — «...» от Animal или «Мяу» от Cat?</summary>
-      <p><b>«Мяу».</b> Ярлык на коробке — «животное», но внутри кот, и голос подаёт кот. Java выбирает версию метода по <b>реальному объекту</b>, а не по типу переменной.</p>
+      <p><b>«Мяу».</b> Тип переменной — Animal, но объект — Cat, и голос подаёт кот. Java выбирает версию метода по <b>реальному объекту</b>, а не по типу переменной.</p>
     </details>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 720 260" role="img" aria-label="Переменная a типа Animal в стеке ссылается на объект Cat в куче. Компилятор смотрит на тип переменной, JVM при вызове — на объект">
@@ -61,27 +61,34 @@ a.speak();</code></pre>
         <text x="150" y="30" text-anchor="middle" class="d-title">Стек</text>
         <text x="540" y="30" text-anchor="middle" class="d-title">Куча</text>
         <rect x="40" y="60" width="220" height="80" rx="12" class="d-yellow"/>
-        <text x="150" y="92" text-anchor="middle" class="d-small">ярлык: Animal</text>
+        <text x="150" y="92" text-anchor="middle" class="d-small">тип переменной: Animal</text>
         <text x="150" y="120" text-anchor="middle" class="d-mono-ink">Animal a ●</text>
         <rect x="430" y="50" width="220" height="100" rx="14" class="d-blue"/>
         <text x="540" y="82" text-anchor="middle" class="d-title">объект Cat</text>
         <text x="540" y="110" text-anchor="middle" class="d-mono-ink">speak() → "Мяу"</text>
-        <text x="540" y="134" text-anchor="middle" class="d-small">внутри — кот</text>
+        <text x="540" y="134" text-anchor="middle" class="d-small">тип объекта: Cat</text>
         <path d="M232 112 C 320 112, 340 100, 426 100" class="d-arrow"/>
         <rect x="40" y="180" width="300" height="64" rx="12" class="d-soft"/>
         <text x="190" y="206" text-anchor="middle" class="d-text">🧑‍⚖️ Компилятор: «что можно?»</text>
-        <text x="190" y="230" text-anchor="middle" class="d-small">смотрит на ярлык Animal</text>
+        <text x="190" y="230" text-anchor="middle" class="d-small">смотрит на тип переменной Animal</text>
         <rect x="380" y="180" width="300" height="64" rx="12" class="d-accent"/>
         <text x="530" y="206" text-anchor="middle" class="d-text">⚙️ JVM: «чей метод?»</text>
         <text x="530" y="230" text-anchor="middle" class="d-small">смотрит на объект Cat</text>
       </svg>
-      <figcaption>Ярлык решает, <b>что</b> можно вызвать. Объект решает, <b>как</b> это выполнится.</figcaption>
+      <figcaption>Тип переменной решает, <b>что</b> можно вызвать. Тип объекта решает, <b>как</b> это выполнится.</figcaption>
     </figure>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Тип переменной</th><th>Тип объекта</th></tr>
+      <tr><td>Что это</td><td>Тип слева в объявлении: <code>Animal a</code></td><td>Класс после <code>new</code>: <code>new Cat()</code></td></tr>
+      <tr><td>Кто на него смотрит</td><td>Компилятор, до запуска</td><td>JVM, во время работы</td></tr>
+      <tr><td>Что решает</td><td>Какие методы вообще можно вызвать</td><td>Чья версия переопределённого метода выполнится</td></tr>
+      <tr><td>Может ли поменяться</td><td>Нет, задан при объявлении</td><td>Да: переменной можно присвоить ссылку на другой объект</td></tr>
+    </table></div>
   </section>
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>Компилятор смотрит на ярлык</h2>
+    <h2>Компилятор смотрит на тип переменной</h2>
     <p>Обратная сторона: через переменную типа <code>Animal</code> можно вызвать только то, что есть у <b>любого</b> животного.</p>
 <pre data-file="Poly.java"><code class="java">Animal a = new Cat();
 a.speak();      // ✔ speak есть у Animal
@@ -91,17 +98,14 @@ a.meow();       // ✗ cannot find symbol: method meow() — у Animal тако�
       { "tree": false, "file": "Poly.java", "statusPath": "module-10", "gutterRun": [1, 2],
         "code": "public class Poly {\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        a.speak();\n        a.meow();\n    }\n}",
         "errors": [ { "line": 5, "text": "meow", "msg": "Cannot resolve method 'meow' in 'Animal'", "tip": true, "fix": "Create method 'meow' in 'Animal'" } ],
-        "marks": [ { "n": 1, "target": "line-3", "text": "Ярлык — <code>Animal</code>, объект — <code>Cat</code>" },
-                   { "n": 2, "target": "err-5", "side": "top", "text": "<code>meow</code> красный: компилятор ищет метод в классе <b>ярлыка</b>, а у Animal его нет" },
+        "marks": [ { "n": 1, "target": "line-3", "text": "Тип переменной — <code>Animal</code>, объект — <code>Cat</code>" },
+                   { "n": 2, "target": "err-5", "side": "top", "text": "<code>meow</code> красный: компилятор ищет метод в классе <b>типа переменной</b>, а у Animal его нет" },
                    { "n": 3, "target": "tip", "text": "<b>Cannot resolve method 'meow' in 'Animal'</b> — «не нахожу метод meow в Animal». Обрати внимание: IDEA пишет именно <b>Animal</b>, а не Cat. А подсказку «создать метод в Animal» тут не принимай — мяукать умеют не все животные" } ],
         "caption": "Через переменную родительского типа видно только то, что есть у родителя" }
       </script>
     </div>
-    <p>Почему так строго? Компилятор не запускает программу и не знает, что <code>a</code> будет ссылаться именно на кота: строчкой ниже переменной могут присвоить ссылку на собаку (<code>a = new Dog();</code>). Он гарантирует только то, что верно для <b>всех</b> возможных животных. Как «достать кота из коробки» и вызвать <code>meow()</code>, разберём в уроке 6.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: оркестр</span>
-      <p>Дирижёр не знает, кто как играет. Он поднимает палочку и показывает всем одно: «играй!». Скрипка играет свою партию, барабан — свою, флейта — свою. Команда одна, исполнение — у каждого своё. Дирижёру (коду) достаточно знать, что перед ним «музыкант» (родительский тип). Так работает <b>полиморфизм</b> — «много форм» по-гречески: вызов метода один, а выполняется версия того объекта, на который указывает ссылка.</p>
-    </div>
+    <p>Почему так строго? Компилятор не запускает программу и не знает, что <code>a</code> будет ссылаться именно на кота: строчкой ниже переменной могут присвоить ссылку на собаку (<code>a = new Dog();</code>). Он гарантирует только то, что верно для <b>всех</b> возможных животных. Как всё-таки вызвать <code>meow()</code> через такую переменную, разберём в уроке 6.</p>
+    <p><b>Полиморфизм</b> («много форм» по-гречески) — вызов метода в коде один, а выполняется версия того объекта, на который указывает ссылка. Коду, который делает вызов, достаточно знать родительский тип.</p>
   </section>
 
   <!-- ШАГ 4 -->
@@ -198,11 +202,11 @@ class Parrot extends Animal {
         <text x="634" y="116" text-anchor="middle" class="d-small">способа</text>
         <text x="634" y="138" text-anchor="middle" class="d-small">своя</text>
       </svg>
-      <figcaption>Параметр родительского типа — «розетка», в которую подходит вилка любого наследника.</figcaption>
+      <figcaption>В параметр родительского типа можно передать объект любого наследника.</figcaption>
     </figure>
     <div data-widget="check" id="check-m10-04-mid">
       <script type="application/json">
-      { "title": "Ярлык и объект",
+      { "title": "Тип переменной и тип объекта",
         "items": [
           { "type": "tf", "q": "<code>Animal a = new Dog();</code> Верно или нет?",
             "statements": [
@@ -228,7 +232,7 @@ class Parrot extends Animal {
       <div class="card"><span class="emoji">🔒</span><h4>private-методы</h4><p>Наследник их не видит, поэтому его метод с тем же именем — просто другой метод. Родитель внутри себя по-прежнему вызывает свой private-метод.</p></div>
     </div>
     <details class="curious">
-      <summary>🔎 Для любопытных: перегрузка выбирается по ярлыку, переопределение — по объекту</summary>
+      <summary>🔎 Для любопытных: перегрузка выбирается по типу переменной, переопределение — по объекту</summary>
       <p>Есть два метода: <code>static void feed(Animal a)</code> и <code>static void feed(Cat c)</code>. Вызов <code>Animal a = new Cat(); feed(a);</code> выберет <b>feed(Animal)</b>! Перегрузку компилятор выбирает заранее, по типу переменной. А вот внутри, если вызвать <code>a.speak()</code>, выполнится кошачья версия — переопределение решается при запуске. Две разные системы выбора в одной строчке — классика собеседований.</p>
     </details>
   </section>

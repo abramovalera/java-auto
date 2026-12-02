@@ -102,7 +102,11 @@
         <div class="result"></div>
       </div>`;
     const head = el.querySelector(".task-head");
-    const toggle = () => { el.classList.toggle("open"); head.setAttribute("aria-expanded", el.classList.contains("open")); };
+    // открыл задачу — сервер кладёт её заготовку (задачи «почини ошибку» появляются только так: их файл нарочно не компилируется)
+    const toggle = () => {
+      el.classList.toggle("open"); head.setAttribute("aria-expanded", el.classList.contains("open"));
+      if (el.classList.contains("open") && !t.exists) fetch("/api/starter/" + encodeURIComponent(t.id)).then((r) => r.json()).then((r) => { if (r.status === "created") t.exists = true; }).catch(() => {});
+    };
     head.addEventListener("click", toggle);
     head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     el.querySelector(".check-btn").addEventListener("click", () => runCheck(t, el));

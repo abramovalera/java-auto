@@ -54,11 +54,7 @@
   <!-- ШАГ 2 -->
   <section class="step">
     <h2>Программа, которая слушает</h2>
-    <p>Ты уже знаешь <code>System.out</code> — это выход программы, экран. У него есть пара: <code>System.in</code> — вход, клавиатура. Но <code>System.in</code> умеет отдавать только «сырые» символы, один за другим. Разбирать их вручную — мучение. Поэтому в Java есть готовый помощник — класс <code>Scanner</code>.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: официант</span>
-      <p>Ты говоришь официанту длинную фразу: «Мне, пожалуйста, два капучино и чизкейк». Официант записывает в блокнот уже разобранный заказ: «капучино — 2, чизкейк — 1». <code>Scanner</code> — такой официант: слушает поток символов с клавиатуры и выдаёт программе готовые числа, слова и строки.</p>
-    </div>
+    <p>Ты уже знаешь <code>System.out</code> — это выход программы, экран. У него есть пара: <code>System.in</code> — вход, клавиатура. Но <code>System.in</code> умеет отдавать только «сырые» символы, один за другим. Разбирать их вручную — мучение. Поэтому в Java есть готовый класс <code>Scanner</code>: он читает поток символов с клавиатуры, разбирает его и возвращает программе готовые значения — числа, слова и строки.</p>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 720 170" role="img" aria-label="Клавиатура передаёт символы в System.in, Scanner разбирает их и отдаёт число или строку в переменную">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
@@ -97,8 +93,8 @@ public class AskName {
     }
 }</code></pre>
     <div class="annot">
-      <div class="annot-row"><code>import java.util.Scanner;</code><div><p>«Возьми класс Scanner с полки <code>java.util</code>». Вместе с Java приходит огромная библиотека готовых классов, и они разложены по <b>пакетам</b> — как книги по отделам библиотеки: <code>java.util</code> — «полезные инструменты», <code>java.lang</code> — самое основное. <code>import</code> говорит, с какой полки взять нужный класс. Пишется в самом верху файла, над классом. <code>String</code> и <code>System</code> лежат в пакете <code>java.lang</code> — его Java подключает сама, поэтому для них import не нужен.</p></div></div>
-      <div class="annot-row"><code>Scanner scanner = new Scanner(System.in);</code><div><p>Объявляем переменную <code>scanner</code> типа <code>Scanner</code> и инициализируем её: <code>new</code> (англ. «новый») — оператор, который <b>создаёт новый объект</b> по классу-чертежу; здесь — объект Scanner. Он появляется в <b>куче</b>, а переменная <code>scanner</code> хранит ссылку на него — так же, как переменная со строкой «Аня» в уроке 2.4. Строку из кавычек Java создаёт сама, без <code>new</code>; для большинства других объектов пишут <code>new</code>. В скобках — <b>аргумент</b>, значение, которое мы передаём: откуда читать — <code>System.in</code>, с клавиатуры. Сканер создаём один раз в начале программы.</p></div></div>
+      <div class="annot-row"><code>import java.util.Scanner;</code><div><p>«Подключи класс Scanner из пакета <code>java.util</code>». Вместе с Java приходит огромная библиотека готовых классов, и они разложены по <b>пакетам</b> — группам классов по назначению: <code>java.util</code> — полезные инструменты, <code>java.lang</code> — самое основное. <code>import</code> говорит, из какого пакета взять нужный класс. Пишется в самом верху файла, над классом. <code>String</code> и <code>System</code> лежат в пакете <code>java.lang</code> — его Java подключает сама, поэтому для них import не нужен.</p></div></div>
+      <div class="annot-row"><code>Scanner scanner = new Scanner(System.in);</code><div><p>Объявляем переменную <code>scanner</code> типа <code>Scanner</code> и инициализируем её: <code>new</code> (англ. «новый») — оператор, который <b>создаёт новый объект</b> указанного класса; здесь — объект Scanner. Он появляется в <b>куче</b>, а переменная <code>scanner</code> хранит ссылку на него — так же, как переменная со строкой «Аня» в уроке 2.4. Строку из кавычек Java создаёт сама, без <code>new</code>; для большинства других объектов пишут <code>new</code>. В скобках — <b>аргумент</b>, значение, которое мы передаём: откуда читать — <code>System.in</code>, с клавиатуры. Сканер создаём один раз в начале программы.</p></div></div>
       <div class="annot-row"><code>scanner.nextLine()</code><div><p><b>Вызов метода</b> <code>nextLine()</code> у объекта <code>scanner</code>. Программа <b>останавливается и ждёт</b>, пока ты что-нибудь напечатаешь и нажмёшь <kbd>Enter</kbd>. Потом метод <b>возвращает</b> введённую строку — ею инициализируется переменная <code>name</code>.</p></div></div>
     </div>
     <div class="callout tip">
@@ -114,7 +110,7 @@ public class AskName {
                     { "line": 3, "col": 31, "len": 7, "msg": "Cannot resolve symbol 'Scanner'" } ],
         "marks": [ { "n": 1, "target": "line-1", "side": "top", "text": "Наверху нет строки <code>import java.util.Scanner;</code>" },
                    { "n": 2, "target": "err-3", "side": "left", "text": "Поэтому слово <code>Scanner</code> красное — и здесь…" },
-                   { "n": 3, "target": "err-3-2", "side": "top", "text": "…и здесь: IDEA не знает, с какой «полки» его брать" },
+                   { "n": 3, "target": "err-3-2", "side": "top", "text": "…и здесь: IDEA не знает, из какого пакета его брать" },
                    { "n": 4, "target": "tip", "text": "<b>Cannot resolve symbol 'Scanner'</b> — «не знаю такого имени». Ниже — готовое исправление <b>Import class</b>: <kbd>Alt</kbd>+<kbd>Enter</kbd>, и import появится наверху сам" } ],
         "caption": "Scanner без import" }
       </script>
@@ -277,9 +273,9 @@ System.out.println(age + " лет, город " + city);</code></pre>
         <text x="316" y="202" class="d-text">а ⏎ оставляет на ленте.</text>
         <text x="316" y="224" class="d-text">nextLine() читает до ближайшего ⏎.</text>
       </svg>
-      <figcaption><code>nextInt()</code> «не доедает» Enter, и <code>nextLine()</code> натыкается на него сразу же.</figcaption>
+      <figcaption><code>nextInt()</code> не забирает Enter, и <code>nextLine()</code> натыкается на него сразу же.</figcaption>
     </figure>
-    <p><b>Починка:</b> после <code>nextInt()</code> вызови лишний <code>scanner.nextLine();</code> — он «доест» оставшийся Enter. Посмотри по шагам — переменная <code>(ввод)</code> показывает, что осталось на ленте:</p>
+    <p><b>Починка:</b> после <code>nextInt()</code> вызови лишний <code>scanner.nextLine();</code> — он прочитает оставшийся Enter. Посмотри по шагам — переменная <code>(ввод)</code> показывает, что осталось на ленте:</p>
     <div data-widget="trace" id="trace-scanner">
       <script type="application/json">
       { "title": "Лента ввода по шагам",
@@ -287,7 +283,7 @@ System.out.println(age + " лет, город " + city);</code></pre>
         "code": "int age = scanner.nextInt();\nscanner.nextLine();\nString city = scanner.nextLine();\nSystem.out.println(age + \" лет, город \" + city);",
         "steps": [
           { "line": 1, "vars": { "(ввод)": "⏎Москва⏎", "age": "25" }, "ask": ["age"], "note": "nextInt() пропускает пробелы, забирает цифры и останавливается перед ⏎. Метод возвращает число 25 — им инициализируется age, а ⏎ остался на ленте." },
-          { "line": 2, "vars": { "(ввод)": "Москва⏎", "age": "25" }, "note": "Лишний nextLine() читает до ближайшего ⏎ — там пусто. Возвращённую пустую строку мы никуда не присваиваем, нам важно, что ⏎ съеден." },
+          { "line": 2, "vars": { "(ввод)": "Москва⏎", "age": "25" }, "note": "Лишний nextLine() читает до ближайшего ⏎ — там пусто. Возвращённую пустую строку мы никуда не присваиваем, нам важно, что ⏎ прочитан." },
           { "line": 3, "vars": { "(ввод)": "(пусто)", "age": "25", "city": "\"Москва\"" }, "ask": ["city"], "note": "Теперь nextLine() читает настоящую строку до ⏎ и возвращает «Москва» — ею инициализируется city. Сам ⏎ в строку не попадает." },
           { "line": 4, "vars": { "(ввод)": "(пусто)", "age": "25", "city": "\"Москва\"" }, "out": "25 лет, город Москва\n", "note": "Всё прочитано правильно." }
         ] }
@@ -370,7 +366,7 @@ public class Coffee {
           {
            "s": "nextLine() возвращает строку вместе с символом Enter на конце",
            "a": false,
-           "why": "Enter съедается, но в строку не попадает."
+           "why": "Enter читается из ввода, но в строку не попадает."
           },
           {
            "s": "В русской Windows nextDouble() ждёт дробное число через запятую",

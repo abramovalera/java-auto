@@ -92,7 +92,7 @@ window.COURSE = {
       "lessons": [
         {
           "id": "m02-01",
-          "title": "Переменные: коробки с ярлыками",
+          "title": "Переменные",
           "url": "/lessons/m02/01-variables.html"
         },
         {
@@ -499,7 +499,7 @@ window.COURSE = {
       "lessons": [
         {
           "id": "m09-01",
-          "title": "От чертежа к коду: класс и объект",
+          "title": "Класс и объект",
           "url": "/lessons/m09/01-class-object.html"
         },
         {
@@ -763,12 +763,12 @@ window.COURSE = {
         },
         {
           "id": "m13-08",
-          "title": "Свои generics: класс-коробка",
+          "title": "Свои generics: обобщённый класс",
           "url": "/lessons/m13/08-own-generics.html"
         },
         {
           "id": "m13-12",
-          "title": "Сравниваем близнецов: какой класс выбрать",
+          "title": "Реализации коллекций: какой класс выбрать",
           "url": "/lessons/m13/12-twins.html"
         },
         {
@@ -967,7 +967,7 @@ window.COURSE = {
         },
         {
           "id": "m17-02",
-          "title": "Git: машина времени для кода",
+          "title": "Git: репозиторий, коммиты, ветки",
           "url": "/lessons/m17/02-git-basics.html"
         },
         {

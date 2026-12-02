@@ -31,7 +31,6 @@
       { "project": "workspace", "statusPath": "module-01",
         "tree": [ { "name": "workspace", "type": "folder", "depth": 0, "open": true },
                   { "name": "module-01", "type": "src", "depth": 1, "open": true, "note": "задачи модуля 1" },
-                  { "name": "FixMe", "type": "class", "depth": 2 },
                   { "name": "module-02", "type": "src", "depth": 1, "note": "задачи модуля 2" },
                   { "name": "…", "type": "file", "depth": 1 },
                   { "name": "module-18", "type": "src", "depth": 1 },
@@ -54,32 +53,27 @@
       { "project": "workspace", "statusPath": "module-01",
         "tree": [ { "name": "workspace", "type": "folder", "depth": 0, "open": true },
                   { "name": "module-01", "type": "folder", "depth": 1, "open": true, "selected": true },
-                  { "name": "FixMe.java", "type": "file", "depth": 2 },
                   { "name": "README.md", "type": "file", "depth": 1 } ],
         "menu": { "at": "tree-module-01", "items": ["New ›", "-", "Cut\tCtrl+X", "Copy\tCtrl+C", "Paste\tCtrl+V", "-", "Find in Files…\tCtrl+Shift+F", "-", "Mark Directory as ›"], "hl": "Mark Directory as",
                   "sub": { "items": ["Sources Root", "Test Sources Root", "Resources Root", "Test Resources Root", "Excluded", "Generated Sources Root"], "hl": "Sources Root" } },
-        "marks": [ { "n": 1, "target": "tree-module-01", "text": "Правый клик по серой папке. Пока она обычная, не синяя, а <code>FixMe.java</code> внутри — просто файл, а не класс" },
+        "marks": [ { "n": 1, "target": "tree-module-01", "text": "Правый клик по серой папке. Пока она обычная, не синяя, IDEA не считает Java-файлы в ней классами и не запускает их" },
                    { "n": 2, "target": "menu", "side": "left", "text": "В самом низу меню — <b>Mark Directory as</b> («пометить папку как»). Наведи на него" },
                    { "n": 3, "target": "submenu", "text": "Выбери <b>Sources Root</b> — «корень исходного кода». Остальные пункты пригодятся позже, например <b>Test Sources Root</b> — папка для тестов, они будут в модуле 17" } ],
         "caption": "Если папка серая: Mark Directory as → Sources Root" }
       </script>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Зачем это</span>
-      <p>Это как сказать библиотекарю: «книги — вот на этой полке». В проекте бывают картинки, заметки, настройки, а компилировать нужно только код. Синяя папка — значит «здесь код, его надо собирать».</p>
-    </div>
+    <p>Зачем это нужно: в проекте бывают картинки, заметки, настройки, а компилировать нужно только код. Пометка Sources Root сообщает IDEA, в какой папке лежит код. Синяя папка — значит «здесь код, его надо компилировать».</p>
     <div class="callout warn">
       <span class="callout-title">Код не запускается?</span>
       <p>Первым делом проверь две вещи: папка синяя? SDK выбран (урок 0.3, шаг 6)?</p>
     </div>
     <h3>Как устроено окно IDEA</h3>
-    <p>Мастерская готова. Запомни четыре главных места в окне IDEA — дальше в уроках мы будем постоянно на них ссылаться. Вот как окно будет выглядеть уже в следующем уроке, когда ты напишешь и запустишь первую программу:</p>
+    <p>Проект готов. Запомни четыре главных места в окне IDEA — дальше в уроках мы будем постоянно на них ссылаться. Вот как окно будет выглядеть уже в следующем уроке, когда ты напишешь и запустишь первую программу:</p>
     <div data-widget="ide" id="shot-idea-overview">
       <script type="application/json">
       { "project": "workspace", "runConfig": "HelloWorld",
         "tree": [ { "name": "workspace", "type": "folder", "depth": 0, "open": true },
                   { "name": "module-01", "type": "src", "depth": 1, "open": true },
-                  { "name": "FixMe", "type": "class", "depth": 2 },
                   { "name": "HelloWorld", "type": "class", "depth": 2, "selected": true },
                   { "name": "README.md", "type": "file", "depth": 1 } ],
         "file": "HelloWorld.java", "gutterRun": [1, 2],
@@ -145,7 +139,7 @@
       </div>
       <div class="callout fact">
         <span class="callout-title">А JVM настраивать надо?</span>
-        <p>Нет. JVM лежит внутри JDK (помнишь матрёшку JDK ⊃ JRE ⊃ JVM?). Выбрал JDK 21 — у проекта есть и компилятор, и JVM. Больше ничего настраивать не нужно.</p>
+        <p>Нет. JVM входит в состав JDK: JDK содержит JRE, а JRE содержит JVM (урок 1.2). Выбрал JDK 21 — у проекта есть и компилятор, и JVM. Больше ничего настраивать не нужно.</p>
         <p>Позже, в больших программах, иногда передают <b>параметры JVM</b> — например, сколько памяти можно взять программе. Они задаются в <b>Run → Edit Configurations… → Modify options → Add VM options</b>. Сейчас туда заходить не нужно — просто знай, где это.</p>
       </div>
 

@@ -51,10 +51,6 @@
       <div class="card"><span class="emoji">📝</span><h4>Способ 1: println</h4><p>Вставить <code>System.out.println("total = " + total)</code> в десять мест, запустить, прочитать простыню вывода, потом не забыть всё удалить.</p></div>
       <div class="card"><span class="emoji">⏸️</span><h4>Способ 2: отладчик</h4><p>Поставить <b>точку остановки</b>, запустить программу в режиме отладки и выполнять её <b>по одной строке</b>, видя все переменные сразу. Код не меняется вообще.</p></div>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: видеоповтор в футболе</span>
-      <p>Обычный запуск — матч в прямом эфире: всё пролетает за секунду, и ты видишь только счёт. Отладчик — видеоповтор: можно поставить на паузу, прокрутить по кадру, приблизить любого игрока. Спорный момент сразу виден.</p>
-    </div>
     <dl class="terms">
       <dt>Отладчик (debugger)</dt><dd>Инструмент IDEA, который запускает программу под присмотром: останавливает её в нужном месте и показывает, что лежит в переменных.</dd>
       <dt>Отладка (debugging)</dt><dd>Поиск и исправление ошибок. Слово «баг» (bug, жук) — с тех времён, когда в огромный компьютер залетела настоящая моль и сломала реле.</dd>
@@ -178,15 +174,11 @@
         <tr><td><b>Run to Cursor</b></td><td><kbd>Alt</kbd>+<kbd>F9</kbd></td><td>Бежать до строки, где стоит курсор, — как одноразовый брейкпоинт.</td></tr>
       </table>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: рецепт со ссылкой</span>
-      <p>В рецепте пирога написано: «приготовь крем (см. стр. 40)». <b>Step Over</b> — веришь, что крем получится, делаешь его и идёшь к следующему пункту. <b>Step Into</b> — открываешь страницу 40 и выполняешь крем по пунктам. <b>Step Out</b> — дочитал страницу 40 до конца, вернулся к пирогу.</p>
-    </div>
     <p>Пройди программу так, как прошёл бы её отладчик. Справа — то же, что в панелях <b>Frames</b> (стек вызовов) и <b>Variables</b>.</p>
     <div data-widget="trace" id="trace-debug-steps">
       <script type="application/json">
       { "title": "GameScore под отладчиком", "icon": "🐞", "kind": "Отладчик по шагам",
-        "intro": "Брейкпоинт стоит на строке 4. Жми «Шаг ▶» — это как нажимать F8 и F7 в IDEA. Следи за стеком: каждый вызов метода кладёт сверху новый фрейм.",
+        "intro": "Брейкпоинт стоит на строке 4. Жми «Шаг ▶» — это то же, что F8 и F7 в IDEA. Следи за стеком: каждый вызов метода кладёт сверху новый фрейм.",
         "code": "public class GameScore {\n    public static void main(String[] args) {\n        int[] hits = {3, 5, 2};\n        int score = 0;\n        for (int i = 0; i < hits.length; i++) {\n            score += points(hits[i]);\n        }\n        System.out.println(\"Очки: \" + score);\n    }\n\n    static int points(int hitCount) {\n        int base = hitCount * 10;\n        return base + bonus(hitCount);\n    }\n\n    static int bonus(int hitCount) {\n        return hitCount >= 5 ? 50 : 0;\n    }\n}",
         "steps": [
           { "line": 4, "stack": [ { "frame": "main", "vars": { "hits": "[3, 5, 2]" } } ], "note": "Остановились на брейкпоинте. Строка 4 ещё не выполнена — score в Variables пока нет." },
@@ -358,7 +350,7 @@
         <text x="422" y="180" class="d-mono">  at GameScore.main</text>
         <text x="422" y="212" class="d-small">читаем снизу вверх</text>
       </svg>
-      <figcaption>Stack trace — это «фотография» панели Frames в момент, когда вылетело исключение. Отладчик показывает тот же стек, но живой.</figcaption>
+      <figcaption>Stack trace — это содержимое панели Frames, записанное в момент, когда вылетело исключение. Отладчик показывает тот же стек, но живой.</figcaption>
     </figure>
     <div class="say" data-mood="wow"><p>Вот он, «под капотом println», только теперь не на картинке, а в настоящем исходнике JDK! Можешь дойти до самого низа, где Java передаёт байты операционной системе. Вернуться к себе — <kbd>Shift</kbd>+<kbd>F8</kbd> несколько раз или F9.</p></div>
   </section>

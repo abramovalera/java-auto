@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 15 · Урок 3</div>
     <h1>Запись в файл</h1>
-    <p class="lead">Программа научилась читать. Теперь пусть оставляет следы: отчёт за день, журнал, результат расчёта. Главное — не стереть случайно то, что уже было в файле.</p>
+    <p class="lead">Программа научилась читать. Теперь научимся записывать в файл: отчёт за день, журнал, результат расчёта. Главное — не стереть случайно то, что уже было в файле.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>✍️ writeString / write / APPEND / BufferedWriter</span><span>🧩 сборка кода</span></div>
   </header>
 
@@ -44,7 +44,7 @@
   <!-- ШАГ 2 -->
   <section class="step">
     <h2>writeString и write</h2>
-    <p>Запись — зеркало чтения. Тот же класс <code>Files</code>, два главных статических метода:</p>
+    <p>Запись устроена так же, как чтение. Тот же класс <code>Files</code>, два главных статических метода:</p>
 <pre data-file="SaveReport.java"><code class="java">import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -103,7 +103,7 @@ public class SaveReport {
 <pre data-file="LogTwice.java"><code class="java">Path log = Path.of("log.txt");
 Files.writeString(log, "заказ 1: оплачен\n");
 Files.writeString(log, "заказ 2: отменён\n");</code></pre>
-    <p>Одна: <code>заказ 2: отменён</code>. Каждый <code>writeString</code> по умолчанию <b>начинает файл с чистого листа</b>. Первая запись стёрта второй.</p>
+    <p>Одна: <code>заказ 2: отменён</code>. Каждый <code>writeString</code> по умолчанию <b>стирает старое содержимое файла</b> и пишет заново. Это режим <b>перезаписи</b>. Первая запись стёрта второй.</p>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Слева: обычная запись стирает старые строки. Справа: запись с APPEND добавляет новую строку в конец">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
@@ -129,11 +129,7 @@ Files.writeString(log, "заказ 2: отменён\n");</code></pre>
       </svg>
       <figcaption>Слева — перезапись (по умолчанию), справа — дописывание.</figcaption>
     </figure>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: доска и тетрадь</span>
-      <p>Обычная запись — <b>школьная доска</b>: перед новой темой её вытирают целиком. <code>APPEND</code> — <b>тетрадь</b>: каждая новая запись идёт на следующую строку, старое остаётся.</p>
-    </div>
-    <p>Чтобы дописывать, передай методу дополнительными аргументами <b>опции открытия</b> — константы из <code>StandardOpenOption</code>:</p>
+    <p>Второй режим — <b>дописывание</b>: новый текст добавляется в конец файла, старое содержимое остаётся. Чтобы дописывать, передай методу дополнительными аргументами <b>опции открытия</b> — константы из <code>StandardOpenOption</code>:</p>
 <pre data-file="AppendLog.java"><code class="java">import java.nio.file.StandardOpenOption;
 …
 Path log = Path.of("log.txt");
@@ -150,7 +146,16 @@ Files.writeString(log, "заказ 2: отменён\n",
         <tr><td><code>CREATE_NEW</code></td><td>создать новый, а если файл уже есть — ошибка <code>FileAlreadyExistsException</code>. Защита от случайной перезаписи</td></tr>
       </table>
     </div>
-    <p>Без опций Java подставляет <code>CREATE, TRUNCATE_EXISTING, WRITE</code> — отсюда и «доска».</p>
+    <p>Без опций Java подставляет <code>CREATE, TRUNCATE_EXISTING, WRITE</code> — поэтому по умолчанию файл перезаписывается.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Перезапись</th><th>Дописывание</th></tr>
+        <tr><td>Что со старым содержимым</td><td>стирается</td><td>остаётся</td></tr>
+        <tr><td>Куда идёт новый текст</td><td>в пустой файл</td><td>в конец файла</td></tr>
+        <tr><td>Как включить</td><td>без опций (по умолчанию)</td><td><code>CREATE, APPEND</code></td></tr>
+        <tr><td>Когда нужен</td><td>отчёт или результат, который каждый раз новый</td><td>журнал, который копится между записями</td></tr>
+      </table>
+    </div>
     <details class="predict">
       <summary>Предскажи: файла <code>log.txt</code> нет, пишем с одной опцией <code>APPEND</code> (без <code>CREATE</code>). Что будет?</summary>
       <p>Метод выбросит исключение <code>NoSuchFileException</code>. Как только ты передал опции сам, Java больше ничего не подставляет — а <code>APPEND</code> умеет только дописывать в существующий файл. Поэтому пара <code>CREATE, APPEND</code> — устойчивое выражение.</p>
@@ -237,7 +242,7 @@ System.out.println("Записано: " + report.toAbsolutePath());</code></pre>
     Files.writeString(log, order + "\n",
             StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 }</code></pre>
-    <p>Работает, но каждый вызов <code>writeString</code> заново <b>открывает</b> файл, пишет одну строчку и <b>закрывает</b> его. 10 000 строк — 10 000 открытий. Это как ходить на почту отдельно с каждым письмом. Правильно — открыть файл <b>один раз</b>, записать всё и закрыть один раз. Для этого есть объект-«писатель» <code>BufferedWriter</code>:</p>
+    <p>Работает, но каждый вызов <code>writeString</code> заново <b>открывает</b> файл, пишет одну строчку и <b>закрывает</b> его. 10 000 строк — 10 000 открытий и закрытий, а это долго. Правильно — открыть файл <b>один раз</b>, записать всё и закрыть один раз. Для этого есть объект-«писатель» <code>BufferedWriter</code>:</p>
 <pre data-file="OrdersJournal.java"><code class="java">import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;

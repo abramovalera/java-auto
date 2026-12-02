@@ -107,10 +107,10 @@ System.out.println(cart.get(0).name());   // хлеб — самый дешёв�
         <text x="595" y="110" text-anchor="middle" class="d-small">a встанет позже b</text>
         <text x="360" y="160" text-anchor="middle" class="d-small">Важен только знак числа: −1 и −500 означают одно и то же.</text>
       </svg>
-      <figcaption>compareTo — судья, который смотрит на двух участников и говорит, кто идёт первым.</figcaption>
+      <figcaption>compareTo сравнивает два объекта и знаком результата сообщает, какой из них идёт первым.</figcaption>
     </figure>
     <div class="callout tip">
-      <span class="callout-title">Integer.compare и compareTo — готовые судьи</span>
+      <span class="callout-title">Integer.compare и compareTo — готовые сравнения</span>
       <p>Для чисел — <code>Integer.compare(x, y)</code> (и <code>Double.compare</code>), для строк — <code>s1.compareTo(s2)</code>. Не изобретай сравнение через <code>if</code>: готовые методы короче и без ошибок.</p>
     </div>
     <details class="curious">
@@ -122,11 +122,8 @@ System.out.println(cart.get(0).name());   // хлеб — самый дешёв�
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>Comparator: сколько угодно порядков</h2>
-    <p>Естественный порядок у класса один. А товары хочется сортировать то по цене, то по названию, то по убыванию цены. Тут нужен <b>Comparator</b> — отдельный объект-судья, который сравнивает двух других: метод <code>compare(a, b)</code> с тем же правилом знаков.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: Comparable — рост, Comparator — жюри конкурса</span>
-      <p>У спортсменов есть «естественный» порядок для построения на физкультуре — по росту (Comparable). А на конкурсе жюри может расставить их по скорости, по прыжкам, по артистизму — каждое жюри со своими правилами (Comparator). Жюри не меняет самих спортсменов, оно просто сравнивает.</p>
-    </div>
+    <p>Естественный порядок у класса один. А товары хочется сортировать то по цене, то по названию, то по убыванию цены. Тут нужен <b>Comparator</b> — отдельный объект, который сравнивает два других объекта: метод <code>compare(a, b)</code> с тем же правилом знаков.</p>
+    <p>Comparator не меняет сам класс: правило сравнения лежит отдельно от него, и таких правил можно написать сколько угодно.</p>
     <p>Способ 1 — <b>отдельный класс</b>:</p>
 <pre data-file="ByNameComparator.java"><code class="java">class ByNameComparator implements Comparator&lt;Product&gt; {
     @Override
@@ -138,7 +135,7 @@ System.out.println(cart.get(0).name());   // хлеб — самый дешёв�
 cart.sort(new ByNameComparator());  // [молоко, сыр, хлеб] — по алфавиту
 // то же самое, старая запись:
 Collections.sort(cart, new ByNameComparator());</code></pre>
-    <p>Способ 2 — <b>анонимный класс</b> (модуль 11): класс без имени, объявленный прямо там, где нужен. Удобно для «одноразового» судьи:</p>
+    <p>Способ 2 — <b>анонимный класс</b> (модуль 11): класс без имени, объявленный прямо там, где нужен. Удобно для компаратора, который нужен в одном месте:</p>
 <pre data-file="AnonymousComparator.java"><code class="java">cart.sort(new Comparator&lt;Product&gt;() {
     @Override
     public int compare(Product a, Product b) {
@@ -148,15 +145,25 @@ Collections.sort(cart, new ByNameComparator());</code></pre>
 });</code></pre>
     <details class="predict">
       <summary>Почему Integer.compare(b.price(), a.price()) сортирует по убыванию?</summary>
-      <p>Поменяв аргументы местами, мы переворачиваем знак ответа. Там, где «по возрастанию» судья сказал бы «a раньше» (отрицательное), теперь он говорит «a позже» (положительное). Альтернатива — обернуть готового судью: <code>Collections.reverseOrder(new ByNameComparator())</code>.</p>
+      <p>Поменяв аргументы местами, мы переворачиваем знак ответа. Там, где при сортировке по возрастанию компаратор вернул бы «a раньше» (отрицательное), теперь он возвращает «a позже» (положительное). Альтернатива — обернуть готовый компаратор: <code>Collections.reverseOrder(new ByNameComparator())</code>.</p>
     </details>
     <p>Comparator принимают и другие коллекции: <code>new TreeSet&lt;&gt;(new ByNameComparator())</code>, <code>new TreeMap&lt;&gt;(…)</code>, <code>new PriorityQueue&lt;&gt;(…)</code> — тогда они упорядочивают элементы по твоему правилу. Так в TreeSet можно положить и класс без Comparable.</p>
+    <p>Comparable и Comparator рядом:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th><code>Comparable&lt;T&gt;</code></th><th><code>Comparator&lt;T&gt;</code></th></tr>
+        <tr><td>Где правило</td><td>внутри самого класса</td><td>в отдельном объекте: класс или анонимный класс</td></tr>
+        <tr><td>Метод</td><td><code>compareTo(other)</code></td><td><code>compare(a, b)</code></td></tr>
+        <tr><td>Сколько порядков</td><td>один — естественный</td><td>сколько угодно</td></tr>
+        <tr><td>Как использовать</td><td><code>Collections.sort(list)</code></td><td><code>Collections.sort(list, comparator)</code>, <code>list.sort(comparator)</code>, TreeSet, TreeMap, PriorityQueue</td></tr>
+      </table>
+    </div>
   </section>
 
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>Сортировка по нескольким полям</h2>
-    <p>Частая задача: «по цене, а при одинаковой цене — по названию». Идея — <b>сравнивать по очереди</b>, как словарь сравнивает слова по буквам: первое поле решает, если отличается; если равно — слово за вторым полем.</p>
+    <p>Частая задача: «по цене, а при одинаковой цене — по названию». Идея — <b>сравнивать по очереди</b>, как строки сравниваются по буквам: первое поле решает, если отличается; если равно — решает второе поле.</p>
 <pre data-file="ByPriceThenName.java"><code class="java">class ByPriceThenName implements Comparator&lt;Product&gt; {
     @Override
     public int compare(Product a, Product b) {
@@ -191,7 +198,7 @@ Collections.sort(cart, new ByNameComparator());</code></pre>
 
   <!-- ШАГ 6 -->
   <section class="step">
-    <h2>Рецепт: словарь по значению и топ-N</h2>
+    <h2>Словарь по значению и топ-N</h2>
     <p>Посчитали частоту слов (урок 5) — и сразу вопрос: «какие три слова встречаются <b>чаще всего</b>?» TreeMap тут не поможет: он сортирует только по <b>ключам</b>. Сам словарь по значениям не отсортировать — зато можно отсортировать <b>список его пар</b>:</p>
     <ol class="steps">
       <li>Сложить пары словаря в список: <code>new ArrayList&lt;&gt;(counts.entrySet())</code>.</li>
@@ -230,7 +237,7 @@ for (int i = 0; i &lt; Math.min(n, entries.size()); i++) {
     </details>
     <div class="callout tip">
       <span class="callout-title">Нужен сам словарь в порядке значений?</span>
-      <p>Переложи отсортированные пары в <code>LinkedHashMap</code> — он запомнит порядок добавления: <code>for (Map.Entry&lt;String, Integer&gt; e : entries) sorted.put(e.getKey(), e.getValue());</code>. В модуле 14 весь этот рецепт уместится в короткую цепочку стримов — но устроена она внутри так же.</p>
+      <p>Переложи отсортированные пары в <code>LinkedHashMap</code> — он запомнит порядок добавления: <code>for (Map.Entry&lt;String, Integer&gt; e : entries) sorted.put(e.getKey(), e.getValue());</code>. В модуле 14 весь этот алгоритм уместится в короткую цепочку стримов — но устроена она внутри так же.</p>
     </div>
   </section>
 
@@ -253,9 +260,9 @@ for (int i = 0; i &lt; Math.min(n, entries.size()); i++) {
          ],
          "right": [
           "Класс сам умеет сравниваться: метод compareTo",
-          "Отдельный судья: метод compare(a, b)",
+          "Отдельный объект: метод compare(a, b)",
           "Сортирует список по естественному порядку",
-          "Судья «наоборот» для естественного порядка"
+          "Компаратор «наоборот» для естественного порядка"
          ],
          "why": "Comparable — внутри класса, один порядок. Comparator — снаружи, сколько угодно порядков."
         },
@@ -288,7 +295,7 @@ for (int i = 0; i &lt; Math.min(n, entries.size()); i++) {
         },
         {
          "type": "order",
-         "q": "Расставь шаги рецепта «топ-3 самых частых слов»",
+         "q": "Расставь шаги алгоритма «топ-3 самых частых слов»",
          "lines": [
           "Посчитать частоту: Map<String, Integer> counts",
           "Сложить пары в список: new ArrayList<>(counts.entrySet())",
@@ -329,7 +336,7 @@ for (int i = 0; i &lt; Math.min(n, entries.size()); i++) {
       <ul>
         <li><code>Collections.sort(list)</code> — естественный порядок; <code>Collections.reverseOrder()</code> — наоборот; сортировка меняет сам список.</li>
         <li><code>Comparable&lt;T&gt;</code> + <code>compareTo</code> — «класс сам умеет сравниваться», порядок один.</li>
-        <li><code>Comparator&lt;T&gt;</code> + <code>compare(a, b)</code> — отдельный судья: классом или анонимным классом. Передаётся в <code>sort</code>, TreeSet, TreeMap, PriorityQueue.</li>
+        <li><code>Comparator&lt;T&gt;</code> + <code>compare(a, b)</code> — отдельный объект-компаратор: классом или анонимным классом. Передаётся в <code>sort</code>, TreeSet, TreeMap, PriorityQueue.</li>
         <li>Знак ответа: минус — a раньше, ноль — равны, плюс — a позже. Для чисел — <code>Integer.compare</code>.</li>
         <li>Несколько полей: сравни по первому; если не 0 — верни, иначе сравнивай по второму.</li>
         <li>Словарь по значению / топ-N: пары в список <code>new ArrayList&lt;&gt;(map.entrySet())</code> → сортировка по <code>getValue()</code> → первые <code>min(n, size)</code>.</li>

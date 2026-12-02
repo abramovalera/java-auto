@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 11 · Урок 7</div>
     <h1>Как выбрать: class, abstract class, interface, enum или record</h1>
-    <p class="lead">Пять инструментов в одном ящике. Сведём всё в одну схему выбора и соберём из них маленькую игру с заданиями, где каждый на своём месте.</p>
+    <p class="lead">Пять способов описать тип: class, abstract class, interface, enum и record. Сведём всё в одну схему выбора и соберём из них маленькую игру с заданиями, где каждый на своём месте.</p>
     <div class="meta"><span>⏱ 15 минут</span><span>🧭 схема выбора</span><span>⚡ 2 проверки</span></div>
   </header>
 
@@ -43,7 +43,7 @@
     <h2>Пять инструментов</h2>
     <div class="cards">
       <div class="card"><span class="emoji">🧱</span><h4>class</h4><p>Обычный класс: состояние + поведение. Корзина, игровой персонаж, счёт. Инструмент по умолчанию.</p></div>
-      <div class="card"><span class="emoji">🍕</span><h4>abstract class</h4><p>Заготовка для родственников: общие поля и код, а деталь — у каждого своя. Delivery, Shape.</p></div>
+      <div class="card"><span class="emoji">🧩</span><h4>abstract class</h4><p>Общий родитель для родственников: общие поля и код, а деталь — у каждого своя. Delivery, Shape.</p></div>
       <div class="card"><span class="emoji">🔌</span><h4>interface</h4><p>Контракт «умеет делать» для кого угодно; класс может реализовать много интерфейсов. Payment, Comparator, Runnable.</p></div>
       <div class="card"><span class="emoji">🚦</span><h4>enum</h4><p>Фиксированный список вариантов, возможно с данными. Статусы, роли, языки.</p></div>
       <div class="card"><span class="emoji">🧾</span><h4>record</h4><p>Неизменяемые данные с готовыми equals/toString. Товар, точка, пользователь форума.</p></div>
@@ -83,7 +83,7 @@
         <rect x="20" y="280" width="420" height="58" rx="12" class="d-soft"/>
         <text x="230" y="315" text-anchor="middle" class="d-text">Общие поля и код, а деталь у каждого своя?</text>
         <rect x="510" y="280" width="190" height="58" rx="12" class="d-violet"/>
-        <text x="605" y="315" text-anchor="middle" class="d-title">🍕 abstract</text>
+        <text x="605" y="315" text-anchor="middle" class="d-title">🧩 abstract</text>
         <path d="M442 309 H506" class="d-arrow"/>
         <text x="474" y="301" text-anchor="middle" class="d-small">да</text>
 
@@ -118,7 +118,7 @@
         <tr><td>Можно наследовать от него</td><td>✓ (если не final)</td><td>✓ для того и нужен</td><td>✓ реализовать (implements), много</td><td>✗</td><td>✗</td></tr>
         <tr><td>Сам может extends</td><td>✓ один класс</td><td>✓ один класс</td><td>✓ интерфейсы</td><td>✗</td><td>✗</td></tr>
         <tr><td>implements</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><td>equals по данным «из коробки»</td><td>✗</td><td>✗</td><td>—</td><td>не нужен: <code>==</code></td><td>✓</td></tr>
+        <tr><td>Готовый equals по данным</td><td>✗</td><td>✗</td><td>—</td><td>не нужен: <code>==</code></td><td>✓</td></tr>
       </table>
     </div>
     <div class="say" data-mood="think"><p>Не зубри таблицу построчно. Каждая клетка выводится из смысла: enum — «список готовых объектов», значит, <code>new</code> нельзя. record — «неизменяемые данные», значит, поля final и наследников нет. Спроси себя «зачем этот инструмент» — и клетка заполнится сама.</p></div>
@@ -127,7 +127,7 @@
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>Все вместе: игрушечная игра с заданиями</h2>
-    <p>Настоящие игры устроены сложнее, но кирпичики у них те же. Найди в коде каждый из пяти инструментов:</p>
+    <p>Настоящие игры устроены сложнее, но составные части у них те же. Найди в коде каждый из пяти инструментов:</p>
 <pre data-file="MiniQuests.java"><code class="java">enum Status { DONE, FAILED }
 
 record Result(String quest, Status status) { }
@@ -190,7 +190,7 @@ for (Quest q : quests) {
             "why": "Новый класс, реализующий интерфейс, — и всё. Задания и цикл не знают, куда идёт отчёт." },
           { "type": "single", "q": "Можно ли в main написать <code>new Quest()</code>?",
             "options": ["Да", "Нет — Quest абстрактный", "Да, если не вызывать play()"], "answer": 1,
-            "why": "Абстрактный класс — заготовка. Создаём объекты только конкретных классов-заданий." }
+            "why": "Объект абстрактного класса создать нельзя. Создаём объекты только конкретных классов-заданий." }
         ] }
       </script>
     </div>
@@ -223,7 +223,7 @@ record Square(double side) implements Shape { }
             "why": "Общее состояние (поле) + общий код + своя деталь — абстрактный класс. В интерфейсе поле объекта не объявишь — только константы." },
           { "type": "multi", "q": "Из чего нельзя создать объект через <code>new</code>? Отметь все",
             "options": ["abstract class", "interface", "enum", "record", "обычный class"], "answer": [0, 1, 2],
-            "why": "Абстрактный класс и интерфейс — заготовки, а объекты enum создаёт сама Java — по одному на константу. record и class создаются через new." },
+            "why": "Абстрактный класс и интерфейс через new не создаются, а объекты enum создаёт сама Java — по одному на константу. record и class создаются через new." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
               { "s": "Класс может одновременно наследовать абстрактный класс и реализовать несколько интерфейсов", "a": true },

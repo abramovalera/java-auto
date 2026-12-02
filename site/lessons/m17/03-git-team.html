@@ -71,7 +71,7 @@
         <tr><td><code>git push -u origin ветка</code></td><td>Первый push новой ветки: создать её на сервере и запомнить связь</td><td>Тот же <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> — IDEA сделает сама</td></tr>
         <tr><td><code>git rebase origin/main</code></td><td>Переставить свои коммиты поверх свежего main: история без лишних merge-коммитов</td><td>Список веток → <b>origin/main</b> → <b>Rebase 'твоя' onto 'origin/main'</b></td></tr>
         <tr><td><code>git push --force-with-lease</code></td><td>Перезаписать свою ветку на сервере после rebase (и только свою!)</td><td>Окно Push → стрелка у кнопки Push → <b>Force Push</b></td></tr>
-        <tr><td><code>git stash</code> / <code>git stash pop</code></td><td>Спрятать незакоммиченные правки «в карман» и потом вернуть</td><td>☰ → <b>Git → Uncommitted Changes → Stash Changes… / Unstash Changes…</b></td></tr>
+        <tr><td><code>git stash</code> / <code>git stash pop</code></td><td>Временно убрать незакоммиченные правки и потом вернуть</td><td>☰ → <b>Git → Uncommitted Changes → Stash Changes… / Unstash Changes…</b></td></tr>
         <tr><td>конфликт</td><td>Двое правили одни строки — решаешь сам, какой вариант оставить</td><td>Окно <b>Conflicts</b> → <b>Merge…</b> (снова открыть: ☰ → Git → Resolve Conflicts…)</td></tr>
       </table></div>
     </div>
@@ -119,10 +119,6 @@
       <dt>pull</dt><dd>Забрать с сервера чужие новые коммиты и влить их в свою ветку. Это <code>fetch</code> (скачать) + <code>merge</code> (влить).</dd>
       <dt>origin</dt><dd>Обычное имя удалённого репозитория, откуда ты сделал clone.</dd>
     </dl>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: общий фотоальбом в облаке</span>
-      <p>У каждого на телефоне копия альбома. Сделал фото — оно у тебя (commit). Загрузил в облако — увидели все (push). Открыл альбом — подтянулись фото друзей (pull).</p>
-    </div>
   </section>
 
   <!-- ШАГ 3 -->
@@ -274,10 +270,6 @@
   <section class="step">
     <h2>Конфликт: двое правили одно место</h2>
     <p>Обычно Git сливает ветки сам: ты менял один файл, коллега — другой, или вы правили разные места одного файла. Но если двое поменяли <b>одни и те же строки</b> по-разному, Git не может решить, кто прав, и останавливается: <b>конфликт слияния</b> (merge conflict).</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: общий документ</span>
-      <p>Вы с другом редактируете один договор оффлайн. Ты пишешь в пункте 3 «срок — 10 дней», он — «срок — 15 дней». Когда соединяете версии, кто-то должен посмотреть на оба варианта и решить. Компьютер за людей это решать не должен — и Git не решает.</p>
-    </div>
     <p>Пример: в файле <code>ShopConfig.java</code> ветки <code>main</code> была строка <code>static int deliveryDays = 4;</code> — срок доставки в днях, объявление поля с инициализацией значением 4. Аня в своей ветке поменяла инициализирующее значение на 10, Боря в своей ветке <code>feature/delivery</code> — на 6. Ветку Ани уже слили в <code>main</code> <b>на сервере</b> через merge request.</p>
     <p>Боря хочет подтянуть свежий <code>main</code> в свою ветку. Ловушка: его <b>локальный</b> <code>main</code> ничего не знает о слиянии на сервере. Напиши он сразу <code>git merge main</code> — Git ответит <em>Already up to date</em>, «всё и так свежее». Поэтому сначала обновляем <code>main</code> через pull, и только потом вливаем:</p>
 <pre class="terminal"><span class="cmd">git switch main</span>
@@ -383,12 +375,9 @@ Automatic merge failed; fix conflicts and then commit the result.</span></pre>
     <dl class="terms">
       <dt>fetch</dt><dd>«Сходить на сервер и посмотреть, что нового» — скачать чужие коммиты и ветки, <b>ничего не вливая</b> в твои файлы. <code>pull</code> = <code>fetch</code> + слияние. В IDEA: ☰ → <b>Git → Fetch</b>, после него в списке веток видны свежие <code>origin/…</code>.</dd>
       <dt>rebase</dt><dd>Другой способ подтянуть свежий <code>main</code> в свою ветку. Merge добавляет коммит «слил main в ветку», а rebase <b>переставляет твои коммиты</b> так, будто ты начал работу только что, от свежего main. История получается прямой линией — многие команды требуют именно так.</dd>
-      <dt>stash</dt><dd>«Карман». Ты на середине задачи, коммитить рано, а нужно срочно переключиться в другую ветку чинить баг. Stash прячет незакоммиченные правки и возвращает файлы к последнему коммиту; потом <b>Unstash</b> достаёт их обратно.</dd>
+      <dt>stash</dt><dd>Временное хранилище незакоммиченных правок. Ты на середине задачи, коммитить рано, а нужно срочно переключиться в другую ветку чинить баг. Stash прячет незакоммиченные правки и возвращает файлы к последнему коммиту; потом <b>Unstash</b> достаёт их обратно.</dd>
     </dl>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: очередь в магазине</span>
-      <p>Ты встал в очередь (ответвился от main), отошёл за молоком — а за это время прошли пять человек (чужие коммиты в main). <b>Merge</b> — вернуться на своё старое место и сказать «я тут стоял». <b>Rebase</b> — честно встать в конец обновлённой очереди: твои покупки те же, но стоишь ты уже после всех.</p>
-    </div>
+    <p><b>Merge и rebase: чем отличаются.</b> Оба подтягивают в твою ветку свежие коммиты из <code>main</code>. Merge оставляет твою ветку там, где она отошла от <code>main</code>, и добавляет коммит слияния. Rebase переносит твои коммиты в конец свежего <code>main</code>: изменения в них те же, но в истории они идут после всех чужих коммитов.</p>
     <p>Rebase в IDEA — из того же списка веток. Ты в своей ветке <code>feature/login</code>; сначала Fetch, потом:</p>
     <div data-widget="ide" id="shot-git-rebase">
       <script type="application/json">
@@ -424,13 +413,13 @@ Automatic merge failed; fix conflicts and then commit the result.</span></pre>
                     "buttons": ["Create Stash", "Cancel"], "primary": "Create Stash" },
         "marks": [ { "n": 1, "target": "field-Current branch", "text": "Ветка, в которой ты сейчас и чьи незакоммиченные правки спрячутся" },
                    { "n": 2, "target": "field-Message", "text": "Подпиши, что прячешь, — через неделю иначе не вспомнишь" },
-                   { "n": 3, "target": "btn-Create Stash", "side": "bottom", "text": "Правки уйдут «в карман», файлы вернутся к последнему коммиту — можно спокойно переключать ветку. Вернуть: Git → Uncommitted Changes → <b>Unstash Changes…</b> (это <code>git stash pop</code>)" } ],
+                   { "n": 3, "target": "btn-Create Stash", "side": "bottom", "text": "Правки будут убраны во временное хранилище, файлы вернутся к последнему коммиту — можно спокойно переключать ветку. Вернуть: Git → Uncommitted Changes → <b>Unstash Changes…</b> (это <code>git stash pop</code>)" } ],
         "caption": "Stash: спрятать незаконченную работу" }
       </script>
     </div>
     <details class="curious">
-      <summary>🔎 Для любопытных: Shelve — «полка» IDEA</summary>
-      <p>В окне Commit есть похожее действие <b>Shelve Changes</b>. Это собственный «карман» IDEA, не Git: работает так же, но хранится только в твоей IDEA. Коллеги чаще говорят «застешь», так что запомни stash.</p>
+      <summary>🔎 Для любопытных: Shelve — stash самой IDEA</summary>
+      <p>В окне Commit есть похожее действие <b>Shelve Changes</b>. Это собственное временное хранилище IDEA, не Git: работает так же, но хранится только в твоей IDEA. Коллеги чаще говорят «застешь», так что запомни stash.</p>
     </details>
   </section>
 

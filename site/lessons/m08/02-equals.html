@@ -78,12 +78,8 @@ public class AskUser {
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>== сравнивает номерки, equals — содержимое</h2>
+    <h2>== сравнивает ссылки, equals — содержимое</h2>
     <p>Для объектов оператор <code>==</code> — это <b>сравнение по ссылке</b>: «<b>это один и тот же объект?</b>» — то есть смотрят ли две стрелки в одно место. Вызов метода <code>equals</code> — <b>сравнение по содержимому</b>, ответ на другой вопрос: «<b>одинаковое ли у них содержимое?</b>» — те же ли символы в том же порядке.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: две одинаковые книги</span>
-      <p>У тебя и у друга по экземпляру «Гарри Поттера». Это <b>одна и та же</b> книга? Нет: два разных экземпляра на разных полках (<code>==</code> → false). А текст в них <b>одинаковый</b>? Да (<code>equals</code> → true). Если же друг держит в руках <b>твой</b> экземпляр — тогда и <code>==</code> → true.</p>
-    </div>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 720 260" role="img" aria-label="Переменная literal ссылается на объект #1 «да» в пуле строк. Переменная answer ссылается на другой объект #2 «да», созданный Scanner. Стрелки ведут в разные объекты">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
@@ -109,14 +105,14 @@ public class AskUser {
         <path d="M216 98 C260 98 280 100 316 100" class="d-arrow"/>
         <path d="M216 188 C260 188 280 200 316 200" class="d-arrow"/>
         <text x="540" y="100" class="d-text">== → false</text>
-        <text x="540" y="124" class="d-small">номерки #1 и #2</text>
+        <text x="540" y="124" class="d-small">ссылки #1 и #2</text>
         <text x="540" y="190" class="d-text">equals → true</text>
         <text x="540" y="214" class="d-small">буквы одинаковые</text>
       </svg>
-      <figcaption>Вызов <code>nextLine()</code> прочитал ввод и вернул <b>новый</b> объект «да». Литерал «да» в коде — другой объект. Разные номерки — <code>==</code> говорит false.</figcaption>
+      <figcaption>Вызов <code>nextLine()</code> прочитал ввод и вернул <b>новый</b> объект «да». Литерал «да» в коде — другой объект. Разные ссылки — <code>==</code> говорит false.</figcaption>
     </figure>
     <p>Исправление — одно слово: вызываем метод <code>equals</code> у объекта <code>answer</code> и передаём аргументом литерал <code>"да"</code>:</p>
-<pre data-file="AskUser.java"><code class="java">if (answer.equals("да")) {         // сравниваем буквы, а не номерки
+<pre data-file="AskUser.java"><code class="java">if (answer.equals("да")) {         // сравниваем буквы, а не ссылки
     System.out.println("Продолжаем!");
 }</code></pre>
     <div class="callout warn">
@@ -132,11 +128,7 @@ public class AskUser {
 <pre data-file="Pool.java"><code class="java">String a = "Java";
 String b = "Java";
 System.out.println(a == b);   // true (?!)</code></pre>
-    <p>Дело в <b>пуле строк</b> (string pool). Все строки-литералы — то, что написано в коде в кавычках, — JVM кладёт в особое место кучи и хранит <b>по одному экземпляру</b>. Встретила <code>"Java"</code> второй раз — не создаёт новый объект, а отдаёт ссылку (номерок) на уже существующий. Это безопасно, потому что строки неизменяемы: никто не испортит общую строку.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: доска объявлений</span>
-      <p>В подъезде висит одно объявление «Не курить». Жильцам не печатают по личной копии — все смотрят на одну бумажку. Пул строк — такая доска для литералов. А <code>new String("Не курить")</code> — это кто-то отксерил объявление себе домой: текст тот же, бумажка другая.</p>
-    </div>
+    <p>Дело в <b>пуле строк</b> (string pool). Все строки-литералы — то, что написано в коде в кавычках, — JVM кладёт в особое место кучи и хранит <b>по одному экземпляру</b>. Встретила <code>"Java"</code> второй раз — не создаёт новый объект, а отдаёт ссылку на уже существующий. Это безопасно, потому что строки неизменяемы: никто не испортит общую строку.</p>
     <p>Строки, которые появились <b>во время работы</b> программы — ввод через Scanner, склейка переменных, строки, которые вернули вызовы <code>substring</code>, <code>toUpperCase</code> и т. п., — в пул не попадают. Это новые объекты в обычной части кучи. Пройди по шагам:</p>
     <div data-widget="trace" id="trace-m08-02-pool">
       <script type="application/json">
@@ -148,7 +140,7 @@ System.out.println(a == b);   // true (?!)</code></pre>
           { "line": 2, "vars": { "s1": "→#1", "s2": "→#1" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } } ], "note": "Такой литерал в пуле уже есть — s2 инициализируется той же ссылкой #1. Нового объекта нет." },
           { "line": 3, "vars": { "s1": "→#1", "s2": "→#1", "s3": "→#2" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } }, { "id": "#2", "label": "String · new", "fields": { "текст": "\"Java\"" } } ], "note": "Оператор <code>new</code> всегда создаёт новый объект — даже если такой текст уже есть. Это #2 с теми же буквами." },
           { "line": 4, "vars": { "s1": "→#1", "s2": "→#1", "s3": "→#2", "r1": "true" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } }, { "id": "#2", "label": "String · new", "fields": { "текст": "\"Java\"" } } ], "ask": ["r1"], "note": "Посмотри, куда ведут стрелки s1 и s2. Обе — в #1, это один объект, поэтому сравнение по ссылке <code>==</code> даёт true. Повезло, а не «строки равны»." },
-          { "line": 5, "vars": { "s1": "→#1", "s2": "→#1", "s3": "→#2", "r1": "true", "r2": "false" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } }, { "id": "#2", "label": "String · new", "fields": { "текст": "\"Java\"" } } ], "ask": ["r2"], "note": "Сравни номерки у s1 и s3. #1 и #2 разные. Буквы одинаковые, но <code>==</code> на буквы не смотрит: false." },
+          { "line": 5, "vars": { "s1": "→#1", "s2": "→#1", "s3": "→#2", "r1": "true", "r2": "false" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } }, { "id": "#2", "label": "String · new", "fields": { "текст": "\"Java\"" } } ], "ask": ["r2"], "note": "Сравни ссылки у s1 и s3. #1 и #2 разные. Буквы одинаковые, но <code>==</code> на буквы не смотрит: false." },
           { "line": 6, "vars": { "s1": "→#1", "s2": "→#1", "s3": "→#2", "r1": "true", "r2": "false", "r3": "true" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } }, { "id": "#2", "label": "String · new", "fields": { "текст": "\"Java\"" } } ], "ask": ["r3"], "note": "Вызов s1.equals(s3) сравнивает по содержимому, а не по ссылке: символы по одному — J=J, a=a, v=v, a=a. Все совпали, метод возвращает true." },
           { "line": 7, "vars": { "s1": "→#1", "s2": "→#1", "s3": "→#2", "r1": "true", "r2": "false", "r3": "true" }, "heap": [ { "id": "#1", "label": "String · пул", "fields": { "текст": "\"Java\"" } }, { "id": "#2", "label": "String · new", "fields": { "текст": "\"Java\"" } } ], "out": "true false true\n", "note": "Вывод: <code>==</code> ответил по-разному на одинаковый текст. Надёжен только <code>equals</code>." }
         ] }
@@ -182,11 +174,11 @@ System.out.println("да".equals(answer));   // false — спокойно
 System.out.println(answer.equals("да"));   // 💥 NullPointerException</code></pre>
     <div class="annot">
       <div class="annot-row"><code>"да".equals(answer)</code><div><p>Метод вызываем у строкового литерала — он точно существует, а <code>answer</code> передаём аргументом. Если <code>answer</code> окажется <code>null</code>, метод просто вернёт false. Такой порядок иногда называют «условия Йоды»: «да равно ли ответу?» — звучит странно, зато безопасно.</p></div></div>
-      <div class="annot-row"><code>answer.equals("да")</code><div><p>Если <code>answer</code> — null, вызвать метод не у кого — это всё равно что прийти в гардероб без номерка и требовать пальто: NullPointerException.</p></div></div>
+      <div class="annot-row"><code>answer.equals("да")</code><div><p>Если <code>answer</code> — null, вызвать метод не у кого: NullPointerException.</p></div></div>
     </div>
     <details class="predict">
       <summary>Что будет: String s = null; System.out.println(s == null); ?</summary>
-      <p><b>true</b>, и никакого исключения. Проверять «есть ли объект» как раз нужно сравнением по ссылке <code>==</code>: <code>null</code> — это не объект, у него нет «содержимого», есть только «номерка нет». Так что правило «строки — через equals» не мешает писать <code>if (s == null)</code>.</p>
+      <p><b>true</b>, и никакого исключения. Проверять «есть ли объект» как раз нужно сравнением по ссылке <code>==</code>: <code>null</code> — это не объект, у него нет «содержимого», есть только отсутствие ссылки. Так что правило «строки — через equals» не мешает писать <code>if (s == null)</code>.</p>
     </details>
   </section>
 

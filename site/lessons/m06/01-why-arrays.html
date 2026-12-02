@@ -62,11 +62,7 @@ System.out.println("Среднее: " + sum / 5.0);</code></pre>
   <section class="step">
     <h2>Идея: ряд пронумерованных ячеек</h2>
     <p><b>Массив</b> (array) — это набор ячеек <b>одного типа</b>, стоящих подряд, под <b>одним именем</b>. Каждая ячейка называется <b>элементом</b>, а её номер — <b>индексом</b>. Чтобы достать элемент, пишешь имя массива и индекс в квадратных скобках: <code>grades[2]</code> — это <b>обращение к элементу по индексу</b> 2.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: камера хранения на вокзале</span>
-      <p>Длинный ряд одинаковых ячеек. У ряда есть название — «Ряд Б», а у каждой ячейки номер на дверце. Ты не придумываешь каждой ячейке своё имя: говоришь «ряд Б, ячейка 3» — и знаешь, куда идти. Количество ячеек в ряду фиксировано: его определили, когда ставили шкаф.</p>
-      <p>Только у Java есть причуда: <b>нумерация начинается с нуля</b>. Первая ячейка — нулевая.</p>
-    </div>
+    <p>Отдельного имени у каждой ячейки нет: к ней обращаются по имени массива и индексу. Количество ячеек задаётся один раз — при создании массива. <b>Нумерация начинается с нуля</b>: первая ячейка — <code>grades[0]</code>.</p>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 680 210" role="img" aria-label="Массив grades из пяти ячеек с индексами от 0 до 4">
         <text x="20" y="38" class="d-title">grades</text>
@@ -120,7 +116,7 @@ int[] grades = new int[n];       // ровно n ячеек</code></pre>
     </div>
     <details class="predict">
       <summary>Новичок написал int[] grades; и сразу grades[0] = 5; — что скажет Java?</summary>
-      <p><b>Ошибка компиляции</b>: <code>variable grades might not have been initialized</code> — «переменная grades может быть не инициализирована». Строка <code>int[] grades;</code> только <b>объявляет</b> переменную-ссылку, а сам массив не создан: <code>new</code> не было — шкафа с ячейками нет, класть пятёрку некуда. Чинится так: <code>int[] grades = new int[5];</code> (или литералом <code>{…}</code>, о нём — через шаг).</p>
+      <p><b>Ошибка компиляции</b>: <code>variable grades might not have been initialized</code> — «переменная grades может быть не инициализирована». Строка <code>int[] grades;</code> только <b>объявляет</b> переменную-ссылку, а сам массив не создан: <code>new</code> не было — ячеек нет, записать пятёрку некуда. Чинится так: <code>int[] grades = new int[5];</code> (или литералом <code>{…}</code>, о нём — через шаг).</p>
     </details>
     <details class="curious">
       <summary>🔎 Для любопытных: можно ли написать int grades[]?</summary>
@@ -139,7 +135,7 @@ int[] grades = new int[n];       // ровно n ячеек</code></pre>
         <tr><td><code>double[]</code>, <code>float[]</code></td><td><code>0.0</code></td></tr>
         <tr><td><code>boolean[]</code></td><td><code>false</code></td></tr>
         <tr><td><code>char[]</code></td><td>символ с кодом 0 (<code>'\u0000'</code>) — невидимый</td></tr>
-        <tr><td><code>String[]</code> и другие объекты</td><td><code>null</code> — «ссылки нет, коробка пустая»</td></tr>
+        <tr><td><code>String[]</code> и другие объекты</td><td><code>null</code> — «ссылки нет»</td></tr>
       </table>
     </div>
     <details class="predict">
@@ -189,7 +185,7 @@ grades[2] = 4;                     // исправили третью оценк
 grades[0]++;                       // была 5, стала 6 (ну, бывает)
 System.out.println(grades[0]);     // 6
 System.out.println(grades.length); // 5 — сколько ячеек</code></pre>
-    <p><code>grades.length</code> — <b>длина</b> массива, то есть число элементов. Пишется <b>без скобок</b>: это не вызов метода, а <b>поле</b> массива, как надпись «5 ячеек» на шкафу. Последний элемент всегда <code>grades[grades.length - 1]</code>.</p>
+    <p><code>grades.length</code> — <b>длина</b> массива, то есть число элементов. Пишется <b>без скобок</b>: это не вызов метода, а <b>поле</b> массива: число ячеек хранится в самом массиве. Последний элемент всегда <code>grades[grades.length - 1]</code>.</p>
     <div class="say" data-mood="think"><p>Почему с нуля? Индекс — это не «номер по счёту», а <b>сколько шагов отступить от начала</b>. Первая ячейка стоит в самом начале — до неё 0 шагов. Третья — в двух шагах. Поэтому <code>grades[2]</code> — третья.</p></div>
     <div data-widget="trace" id="trace-m06-01">
       <script type="application/json">

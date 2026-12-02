@@ -76,10 +76,7 @@
       </svg>
       <figcaption>Полное имя класса = пакет + имя: <code>java.util.Scanner</code>, <code>java.lang.String</code>, <code>java.io.PrintStream</code>.</figcaption>
     </figure>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: контакты в телефоне</span>
-      <p>Знакомых Саш у тебя пятеро. В телефоне они записаны как «Саша Петров (работа)», «Саша из спортзала». Полное имя снимает путаницу. В Java так же: классов <code>List</code> два — <code>java.util.List</code> (список) и <code>java.awt.List</code> (элемент окна). По полному имени не перепутаешь.</p>
-    </div>
+    <p>Полное имя нужно, чтобы различать классы с одинаковыми именами. Например, классов <code>List</code> в JDK два — <code>java.util.List</code> (список) и <code>java.awt.List</code> (элемент окна). По полному имени их не перепутаешь.</p>
     <p>У твоих классов в <code>module-09</code> строки <code>package</code> нет — они лежат в так называемом <b>пакете по умолчанию</b> (безымянном). Для учебных задач это нормально. В рабочем проекте первой строкой файла всегда идёт пакет, а папки повторяют его имя:</p>
 <pre data-file="src/main/java/ru/shop/cart/Cart.java"><code class="java">package ru.shop.cart;     // файл лежит в папке ru/shop/cart
 
@@ -134,11 +131,11 @@ public class Input { … }</code></pre>
     <p>Перед объявлением класса, поля, метода или конструктора можно поставить модификатор доступа — слово, которое говорит, <b>кому он виден</b>. Таких уровней четыре:</p>
     <div class="table-wrap">
       <table>
-        <tr><th>Модификатор</th><th>Кому виден</th><th>Аналогия: дом</th></tr>
-        <tr><td><code>private</code></td><td>только внутри своего класса</td><td>личный дневник в ящике стола</td></tr>
-        <tr><td><i>(ничего не писать)</i></td><td>всем классам своего пакета</td><td>кухня — для всей семьи в доме</td></tr>
-        <tr><td><code>protected</code></td><td>своему пакету + классам-наследникам в других пакетах</td><td>семья + дети, которые переехали (наследование — модуль 10)</td></tr>
-        <tr><td><code>public</code></td><td>всем</td><td>почтовый ящик на улице</td></tr>
+        <tr><th>Модификатор</th><th>Кому виден</th></tr>
+        <tr><td><code>private</code></td><td>только внутри своего класса</td></tr>
+        <tr><td><i>(ничего не писать)</i></td><td>всем классам своего пакета</td></tr>
+        <tr><td><code>protected</code></td><td>своему пакету + классам-наследникам в других пакетах (наследование — модуль 10)</td></tr>
+        <tr><td><code>public</code></td><td>всем</td></tr>
       </table>
     </div>
     <p>Уровень «ничего не писать» называют <b>package-private</b> (доступ в пределах пакета). До сих пор у полей котов не было модификатора — поэтому <code>CatDemo</code> из того же пакета и мог обращаться к полю напрямую: <code>murzik.name</code>.</p>
@@ -156,7 +153,7 @@ public class Input { … }</code></pre>
 // где-то в программе:
 Account acc = new Account();
 acc.balance = -1_000_000;     // и никто не помешал</code></pre>
-    <p>Закроем поле модификатором <code>private</code> и дадим «окошки» — методы объекта, которые сами проверяют, можно ли так делать:</p>
+    <p>Закроем поле модификатором <code>private</code> и дадим методы объекта, которые сами проверяют, можно ли так делать:</p>
 <pre data-file="Bank.java"><code class="java">class Account {
     private int balance;                 // снаружи не видно
 
@@ -188,16 +185,12 @@ acc.balance = -1_000_000;     // и никто не помешал</code></pre>
         "code": "public class Bank {\n    public static void main(String[] args) {\n        Account acc = new Account();\n        acc.deposit(500);\n        acc.balance = -1_000_000;\n        System.out.println(acc.getBalance());\n    }\n}",
         "errors": [ { "line": 5, "text": "balance", "msg": "'balance' has private access in 'Account'", "tip": true, "fix": false } ],
         "marks": [ { "n": 1, "target": "line-4", "side": "top", "text": "Через метод — можно: <code>deposit</code> не <code>private</code>" },
-                   { "n": 2, "target": "err-5", "side": "left", "text": "Напрямую к полю — красное. Компилятор не пустит в «сейф»" },
+                   { "n": 2, "target": "err-5", "side": "left", "text": "Напрямую к private-полю — красное: снаружи класса компилятор доступ не даст" },
                    { "n": 3, "target": "tip", "text": "<b>'balance' has private access in 'Account'</b> — «поле balance закрыто (private) в классе Account». Не лечи это, убирая <code>private</code>: для того его и ставили" } ],
         "caption": "Обращение к private-полю снаружи класса" }
       </script>
     </div>
     <p>Теперь <code>acc.balance = …</code> снаружи — <b>ошибка компиляции</b>. Изменить баланс можно только вызовом методов <code>deposit</code> и <code>withdraw</code> у объекта, а они не пустят отрицательную сумму. Объект сам отвечает за то, чтобы его данные были правильными. Эта идея называется <b>инкапсуляция</b> — первый из «трёх китов» ООП, о них весь модуль 10.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: банкомат</span>
-      <p>Ты не открываешь сейф банкомата отвёрткой и не пересчитываешь купюры руками. У банкомата есть кнопки — «снять», «пополнить», «баланс». Внутри он проверяет ПИН и лимиты. Поля <code>private</code> — сейф, публичные методы — кнопки.</p>
-    </div>
   </section>
 
   <!-- ШАГ 6 -->

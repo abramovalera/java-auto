@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>От чертежа к коду: класс и объект · Java с нуля</title>
+  <title>Класс и объект · Java с нуля</title>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/course.js"></script>
   <script src="/js/app.js" defer></script>
@@ -13,8 +13,8 @@
 
   <header class="lesson-head" data-mood="happy">
     <div class="kicker">Модуль 9 · Урок 1</div>
-    <h1>От чертежа к коду: класс и объект</h1>
-    <p class="lead">Помнишь чертёж «Кот» из самого первого урока? Пора написать его по-настоящему: свой класс, свои объекты в куче и ссылки на них.</p>
+    <h1>Класс и объект</h1>
+    <p class="lead">Помнишь класс «Кот» из самого первого урока? Пора написать его по-настоящему: свой класс, свои объекты в куче и ссылки на них.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>🧠 память по шагам</span><span>💥 NullPointerException</span></div>
   </header>
 
@@ -29,7 +29,7 @@ double[] weights = {4.2, 5.8, 2.1};
 // возраст Барсика — ages[1], вес — weights[1], имя — names[1]
 // удалил кота из одного массива и забыл про другой — всё поехало</code></pre>
     <p>Имя, возраст и вес одного кота живут в трёх разных местах, а связывает их только одинаковый номер. Ошибёшься в номере — и возраст Барсика достанется Пушку.</p>
-    <p>Хочется, чтобы <b>всё про одного кота лежало вместе</b>, в одной «вещи». Для этого в Java есть <b>классы</b>. Ты описываешь новый тип данных — «Кот» — и дальше работаешь с котами целиком, а не с кусочками.</p>
+    <p>Хочется, чтобы <b>всё про одного кота лежало вместе</b>, в одном месте. Для этого в Java есть <b>классы</b>. Ты описываешь новый тип данных — «Кот» — и дальше работаешь с котами целиком, а не с кусочками.</p>
     <div class="say" data-mood="happy">
       <p>Ты уже знаешь типы <code>int</code>, <code>double</code>, <code>String</code>. Сегодня ты научишься придумывать <b>свои</b> типы. Это главная идея Java — недаром её называют объектно-ориентированным языком.</p>
     </div>
@@ -53,7 +53,7 @@ double[] weights = {4.2, 5.8, 2.1};
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>Класс — это чертёж</h2>
+    <h2>Класс</h2>
     <p>Опишем кота. Создай в папке <code>module-09</code> новый класс: правый клик → <b>New → Java Class</b> → имя <code>Cat</code>. И напиши:</p>
 <pre data-file="Cat.java"><code class="java">public class Cat {
     String name;
@@ -66,14 +66,10 @@ double[] weights = {4.2, 5.8, 2.1};
       <div class="annot-row"><code>int age;</code><div><p>Ещё одно поле — возраст. Полей может быть сколько угодно, любых типов.</p></div></div>
       <div class="annot-row"><code>}</code><div><p>Метода <code>main</code> тут нет — и не нужно. Класс <code>Cat</code> — не программа, а <b>описание</b>: какие данные есть у любого кота.</p></div></div>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: бланк анкеты</span>
-      <p>Класс — это <b>пустой бланк</b> с графами «Имя», «Возраст», «Вес». Сам по себе бланк — не кот. <b>Объект</b> — заполненная анкета конкретного кота. Бланк один, анкет — сколько угодно, и в каждой свои данные.</p>
-    </div>
+    <p>Класс сам по себе не хранит данных конкретного кота. Он только задаёт, из каких полей состоит <b>любой</b> кот. Конкретные значения — «Мурзик», 3 года — появятся у объектов (следующий шаг).</p>
     <dl class="terms">
       <dt>Класс</dt><dd>Описание нового типа: какие данные (поля) и какие действия (методы) будут у его объектов.</dd>
       <dt>Поле</dt><dd>Переменная внутри класса. Своя копия поля есть у каждого объекта.</dd>
-      <dt>Объект (экземпляр)</dt><dd>Конкретная «вещь», созданная по классу. Мурзик и Барсик — два объекта класса <code>Cat</code>.</dd>
     </dl>
     <div class="callout tip">
       <span class="callout-title">Имена классов</span>
@@ -91,8 +87,9 @@ double[] weights = {4.2, 5.8, 2.1};
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>new: строим объект по чертежу</h2>
-    <p>Теперь создадим объекты — котов. Рядом с <code>Cat.java</code> создай класс <code>CatDemo</code> — в нём будет <code>main</code>:</p>
+    <h2>Объект и оператор new</h2>
+    <p><b>Объект</b> (экземпляр класса) — конкретный кот в памяти: набор полей класса со своими значениями. Создаёт объект оператор <code>new</code>. Класс описан один раз, а объектов по нему можно создать сколько угодно, и у каждого свои значения полей. Мурзик и Барсик — два объекта класса <code>Cat</code>.</p>
+    <p>Создадим объекты — котов. Рядом с <code>Cat.java</code> создай класс <code>CatDemo</code> — в нём будет <code>main</code>:</p>
 <pre data-file="CatDemo.java"><code class="java">public class CatDemo {
     public static void main(String[] args) {
         Cat murzik = new Cat();
@@ -114,7 +111,7 @@ double[] weights = {4.2, 5.8, 2.1};
           { "t": "cmd", "s": "C:\\Users\\Misha\\.jdks\\temurin-21\\bin\\java.exe -javaagent:… CatDemo" },
           { "t": "out", "s": "Мурзик, 3 года" },
           { "t": "exit", "s": "Process finished with exit code 0" } ] },
-        "marks": [ { "n": 1, "target": "tree-Cat", "text": "Два класса в одной папке: <b>Cat</b> — чертёж, <b>CatDemo</b> — программа" },
+        "marks": [ { "n": 1, "target": "tree-Cat", "text": "Два класса в одной папке: <b>Cat</b> — описание кота, <b>CatDemo</b> — программа" },
                    { "n": 2, "target": "tab", "text": "Открыты оба файла — переключайся вкладками или <kbd>Ctrl</kbd>+<kbd>E</kbd>" },
                    { "n": 3, "target": "gutter-2", "side": "left", "text": "Зелёный ▶ есть только у <code>CatDemo</code>: у него есть <code>main</code>. У <code>Cat</code> запускать нечего" },
                    { "n": 4, "target": "output", "text": "Программа прочитала поля объекта и напечатала их", "box": true } ],
@@ -122,9 +119,9 @@ double[] weights = {4.2, 5.8, 2.1};
       </script>
     </div>
     <div class="annot">
-      <div class="annot-row"><code>Cat murzik</code><div><p><b>Объявляем</b> переменную <code>murzik</code> типа <code>Cat</code>. Как <code>String s</code>, только тип наш. Переменная будет хранить не сам объект-кот, а <b>ссылку</b> на него — помнишь номерок из гардероба (урок 2.4)?</p></div></div>
-      <div class="annot-row"><code>new Cat()</code><div><p><b>Создание объекта</b> (<b>экземпляра</b>) класса <code>Cat</code> оператором <code>new</code>; скобки <code>()</code> — <b>вызов конструктора</b> (о нём — в уроке 9.3). Java выделяет место в куче, раскладывает там поля и возвращает ссылку — номерок. Этой ссылкой и инициализируется <code>murzik</code>.</p></div></div>
-      <div class="annot-row"><code>murzik.name = "Мурзик";</code><div><p><b>Точка</b> — обращение к полю объекта, «зайти внутрь»: по ссылке из <code>murzik</code> дойти до объекта и <b>присвоить</b> значение <b>его</b> полю <code>name</code>.</p></div></div>
+      <div class="annot-row"><code>Cat murzik</code><div><p><b>Объявляем</b> переменную <code>murzik</code> типа <code>Cat</code>. Как <code>String s</code>, только тип наш. Переменная будет хранить не сам объект-кот, а <b>ссылку</b> на него — адрес объекта в куче (урок 2.4).</p></div></div>
+      <div class="annot-row"><code>new Cat()</code><div><p><b>Создание объекта</b> (<b>экземпляра</b>) класса <code>Cat</code> оператором <code>new</code>; скобки <code>()</code> — <b>вызов конструктора</b> (о нём — в уроке 9.3). Java выделяет место в куче, раскладывает там поля и возвращает ссылку на объект. Этой ссылкой и инициализируется <code>murzik</code>.</p></div></div>
+      <div class="annot-row"><code>murzik.name = "Мурзик";</code><div><p><b>Точка</b> — обращение к полю объекта: по ссылке из <code>murzik</code> дойти до объекта и <b>присвоить</b> значение <b>его</b> полю <code>name</code>.</p></div></div>
       <div class="annot-row"><code>murzik.age</code><div><p>Так же читаем значение поля: «поле <code>age</code> того объекта, на который указывает ссылка в <code>murzik</code>».</p></div></div>
     </div>
     <p>Классы <code>Cat</code> и <code>CatDemo</code> лежат в одной папке, поэтому <code>CatDemo</code> видит <code>Cat</code> без всяких подключений. Запускать нужно <code>CatDemo</code> — у него есть <code>main</code>.</p>
@@ -157,12 +154,12 @@ System.out.println(lives);        // ❌ ошибка компиляции</code
     <h2>Где живут объекты</h2>
     <p>Вспомни модуль 2: в памяти есть <b>стек</b> — там лежат переменные методов — и <b>куча</b>, где живут объекты. С котами всё точно так же, как с массивами и строками:</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Класс Cat — чертёж; в куче два объекта; переменные murzik и same в стеке указывают на один объект, barsik — на другой">
+      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Класс Cat — описание; в куче два объекта; переменные murzik и same в стеке указывают на один объект, barsik — на другой">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
         </defs>
         <rect x="270" y="10" width="220" height="92" rx="12" class="d-code"/>
-        <text x="380" y="34" text-anchor="middle" class="d-small">чертёж (класс)</text>
+        <text x="380" y="34" text-anchor="middle" class="d-small">класс (описание)</text>
         <text x="290" y="58" class="d-mono">class Cat {</text>
         <text x="290" y="78" class="d-mono">  String name; int age;</text>
         <text x="290" y="96" class="d-mono">}</text>
@@ -191,10 +188,17 @@ System.out.println(lives);        // ❌ ошибка компиляции</code
         <path d="M226 280 C 360 280, 380 214, 496 210" class="d-arrow"/>
         <path d="M226 234 C 360 234, 380 270, 496 270" class="d-arrow"/>
         <path d="M440 102 L 480 132" class="d-dash"/>
-        <text x="470" y="118" class="d-small">по чертежу</text>
+        <text x="470" y="118" class="d-small">new</text>
       </svg>
-      <figcaption>Чертёж один, объектов два. В переменных лежат не коты, а ссылки на них. Две переменные могут указывать на один объект.</figcaption>
+      <figcaption>Класс один, объектов два. В переменных лежат не коты, а ссылки на них. Две переменные могут указывать на один объект.</figcaption>
     </figure>
+    <p>Три понятия, которые легко спутать, — рядом:</p>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Что это</th><th>Зачем</th><th>Чем отличается</th></tr>
+      <tr><td><b>Класс</b> <code>Cat</code></td><td>Описание типа: поля и методы</td><td>Задать, из чего состоит каждый кот</td><td>Один на программу. Значений полей конкретного кота в нём нет</td></tr>
+      <tr><td><b>Объект</b> (экземпляр)</td><td>Кот в куче со своими значениями полей</td><td>Хранить данные одного конкретного кота</td><td>Их сколько угодно. Появляется только при <code>new</code></td></tr>
+      <tr><td><b>Ссылка</b> (переменная <code>Cat murzik</code>)</td><td>Переменная в стеке с адресом объекта</td><td>Добраться до объекта через точку</td><td>Сама не объект: копия ссылки не создаёт нового кота. Может быть <code>null</code></td></tr>
+    </table></div>
     <p>Пройди программу по шагам и следи за стрелками. Самое интересное — строки 8 и 9.</p>
     <div data-widget="trace" id="trace-m09-01-cats">
       <script type="application/json">
@@ -207,12 +211,12 @@ System.out.println(lives);        // ❌ ошибка компиляции</code
           { "line": 5, "stack": [ { "frame": "main", "vars": { "murzik": "→#1" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "3" } } ], "note": "Возраст — 3." },
           { "line": 6, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "3" } }, { "id": "#2", "label": "Cat", "fields": { "name": "null", "age": "0" } } ], "note": "Второй <code>new</code> — второй объект (экземпляр), со своими полями. Коты друг про друга ничего не знают." },
           { "line": 7, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "3" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "Имя Барсика присвоено полю <code>name</code> объекта #2. Полю <code>age</code> ничего не присвоили — осталось 0." },
-          { "line": 8, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2", "same": "→#1" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "3" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "Внимание! <code>new</code> здесь нет — значит, нового кота нет. Переменную <code>same</code> инициализировали копией <b>ссылки</b>: теперь <code>same</code> и <code>murzik</code> — два номерка от одного пальто." },
+          { "line": 8, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2", "same": "→#1" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "3" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "Внимание! <code>new</code> здесь нет — значит, нового кота нет. Переменную <code>same</code> инициализировали копией <b>ссылки</b>: теперь <code>same</code> и <code>murzik</code> — две ссылки на один объект." },
           { "line": 9, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2", "same": "→#1" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "Меняем возраст «через same». Но same указывает на объект #1 — значит, поменялся Мурзик." },
           { "line": 10, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2", "same": "→#1", "years": "10" } } ], "vars": { "years": "10" }, "ask": ["years"], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "Возраст Мурзика — это поле объекта #1, а его только что поменяли через same. years = 10." },
           { "line": 11, "stack": [ { "frame": "main", "vars": { "murzik": "→#1", "barsik": "→#2", "same": "→#1", "years": "10" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "out": "10\n", "note": "Печатаем 10. Кто ждал 3 — попался в главную ловушку объектов." },
-          { "line": 12, "stack": [ { "frame": "main", "vars": { "murzik": "null", "barsik": "→#2", "same": "→#1", "years": "10" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "<code>murzik = null</code> — переменной <code>murzik</code> присвоили <code>null</code>, отпустили одну ниточку. Сам объект не тронут: его всё ещё держит <code>same</code>." },
-          { "line": 13, "stack": [ { "frame": "main", "vars": { "murzik": "null", "barsik": "→#2", "same": "→#1", "years": "10" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "out": "Мурзик\n", "note": "Через <code>same</code> до кота по-прежнему можно дотянуться. Сборщик мусора уберёт объект, только когда на него не останется ни одной ссылки." }
+          { "line": 12, "stack": [ { "frame": "main", "vars": { "murzik": "null", "barsik": "→#2", "same": "→#1", "years": "10" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "note": "<code>murzik = null</code> — переменной <code>murzik</code> присвоили <code>null</code>, ссылок на объект #1 стало на одну меньше. Сам объект не тронут: его всё ещё держит <code>same</code>." },
+          { "line": 13, "stack": [ { "frame": "main", "vars": { "murzik": "null", "barsik": "→#2", "same": "→#1", "years": "10" } } ], "heap": [ { "id": "#1", "label": "Cat", "fields": { "name": "\"Мурзик\"", "age": "10" } }, { "id": "#2", "label": "Cat", "fields": { "name": "\"Барсик\"", "age": "0" } } ], "out": "Мурзик\n", "note": "Через <code>same</code> до кота по-прежнему можно добраться. Сборщик мусора уберёт объект, только когда на него не останется ни одной ссылки." }
         ] }
       </script>
     </div>
@@ -221,12 +225,9 @@ System.out.println(lives);        // ❌ ошибка компиляции</code
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>Две ссылки — один кот</h2>
-    <p>Строка <code>Cat same = murzik;</code> — самое важное место урока. Здесь <b>не</b> создаётся новый объект: переменная <code>same</code> инициализируется копией ссылки из <code>murzik</code>. Копируется только номерок. Новый объект появляется <b>только</b> там, где написано <code>new</code>.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: ключи от квартиры</span>
-      <p>У тебя есть ключ от квартиры. Ты сделал дубликат и отдал другу. Квартира от этого не удвоилась! Если друг переставит диван, ты, придя домой, увидишь диван на новом месте. Переменные-ссылки — это ключи, объект — квартира.</p>
-    </div>
-    <p>А как проверить, один это кот или два одинаковых? Оператор <code>==</code> для объектов сравнивает <b>ссылки</b>: «ведут ли номерки к одному и тому же пальто». Ты уже встречал это со строками в модуле 8.</p>
+    <p>Строка <code>Cat same = murzik;</code> — самое важное место урока. Здесь <b>не</b> создаётся новый объект: переменная <code>same</code> инициализируется копией ссылки из <code>murzik</code>. Копируется только ссылка. Новый объект появляется <b>только</b> там, где написано <code>new</code>.</p>
+    <p>Поэтому изменение, сделанное через одну ссылку, видно через другую: объект один.</p>
+    <p>А как проверить, один это кот или два одинаковых? Оператор <code>==</code> для объектов сравнивает <b>ссылки</b>: «указывают ли обе переменные на один и тот же объект». Ты уже встречал это со строками в модуле 8.</p>
 <pre data-file="CatDemo.java"><code class="java">Cat a = new Cat();
 a.name = "Пушок";
 Cat b = new Cat();
@@ -266,7 +267,7 @@ System.out.println(a == c);   // true: одна и та же ссылка</code>
   <!-- ШАГ 6 -->
   <section class="step">
     <h2>null и NullPointerException</h2>
-    <p>Переменная типа <code>Cat</code> может не указывать ни на какого кота — тогда в ней <code>null</code>, «пустой номерок». Читать поле по пустому номерку нельзя: идти некуда.</p>
+    <p>Переменная типа <code>Cat</code> может не указывать ни на какого кота — тогда в ней <code>null</code> — ссылка, которая ни на что не указывает. Читать поле по такой ссылке нельзя: объекта нет.</p>
 <pre data-file="Ghost.java"><code class="java">public class Ghost {
     public static void main(String[] args) {
         Cat ghost = null;
@@ -328,12 +329,12 @@ System.out.println(a == c);   // true: одна и та же ссылка</code>
           "new"
          ],
          "right": [
-          "Чертёж нового типа данных",
-          "Конкретная вещь в куче, построенная по чертежу",
+          "Описание нового типа данных",
+          "Конкретный экземпляр в куче, созданный по классу",
           "Переменная внутри класса, своя у каждого объекта",
           "Создаёт объект и возвращает ссылку на него"
          ],
-         "why": "Класс Cat — бланк анкеты, объект — заполненная анкета, поле — графа, new — «заполнить новую анкету»."
+         "why": "Класс описывает тип, объект — конкретный экземпляр со своими значениями полей, поле — переменная внутри класса, new создаёт объект и возвращает ссылку."
         },
         {
          "type": "predict",
@@ -394,7 +395,7 @@ System.out.println(a == c);   // true: одна и та же ссылка</code>
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li>Класс — чертёж нового типа: <code>class Cat { String name; int age; }</code>. Переменные внутри класса — поля.</li>
+        <li>Класс — описание нового типа: <code>class Cat { String name; int age; }</code>. Переменные внутри класса — поля.</li>
         <li><code>new Cat()</code> создаёт объект (экземпляр) в куче, вызывая конструктор, и возвращает ссылку. Поля нового объекта: 0, 0.0, false, null. А локальную переменную без значения читать нельзя — ошибка компиляции.</li>
         <li>Точка — обращение к полю объекта по ссылке («пройти по ссылке к объекту»): <code>murzik.name</code>.</li>
         <li><code>Cat b = a;</code> копирует ссылку, а не объект: дальше a и b — один и тот же кот. <code>==</code> сравнивает ссылки.</li>

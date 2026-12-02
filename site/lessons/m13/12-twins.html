@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сравниваем близнецов: какой класс выбрать · Java с нуля</title>
+  <title>Реализации коллекций: какой класс выбрать · Java с нуля</title>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/course.js"></script>
   <script src="/js/app.js" defer></script>
@@ -13,30 +13,34 @@
 
   <header class="lesson-head" data-mood="think">
     <div class="kicker">Модуль 13 · Урок 9</div>
-    <h1>Сравниваем близнецов: какой класс выбрать</h1>
+    <h1>Реализации коллекций: какой класс выбрать</h1>
     <p class="lead">ArrayList и LinkedList, HashSet и TreeSet, HashMap и LinkedHashMap — снаружи одинаковые методы, внутри совсем разное устройство. Разбираемся, чем они отличаются, почему это важно и как ответить на самый частый вопрос собеседования про коллекции.</p>
     <div class="meta"><span>⏱ 30 минут</span><span>⚖️ сравнение реализаций</span><span>⏱ скорость O(…)</span><span>🎤 вопросы собеседований</span></div>
   </header>
 
   <!-- ШАГ 1 -->
   <section class="step">
-    <h2>Близнецы: одна семья — разное устройство</h2>
+    <h2>Один интерфейс — разное устройство</h2>
     <p>Ты уже знаешь интерфейсы <code>List</code>, <code>Set</code>, <code>Map</code> и <code>Deque</code>. У каждого несколько <b>реализаций</b> — классов, которые выполняют один и тот же контракт. Методы у них одинаковые: <code>add</code>, <code>contains</code>, <code>get</code>. А внутри они устроены по-разному — поэтому одна быстрее в одном, другая в другом, и хранят элементы в разном порядке.</p>
     <div class="table-wrap">
       <table>
-        <tr><th>Интерфейс</th><th>Близнецы</th><th>Чем отличаются</th></tr>
+        <tr><th>Интерфейс</th><th>Реализации</th><th>Чем отличаются</th></tr>
         <tr><td><code>List</code></td><td><code>ArrayList</code> · <code>LinkedList</code></td><td>массив внутри или цепочка узлов</td></tr>
         <tr><td><code>Set</code></td><td><code>HashSet</code> · <code>LinkedHashSet</code> · <code>TreeSet</code></td><td>порядок: никакой · как добавляли · отсортировано</td></tr>
         <tr><td><code>Map</code></td><td><code>HashMap</code> · <code>LinkedHashMap</code> · <code>TreeMap</code></td><td>тот же порядок, что у Set, — но по ключам</td></tr>
         <tr><td><code>Deque</code> / стек</td><td><code>ArrayDeque</code> · <code>LinkedList</code> · старый <code>Stack</code></td><td>скорость и наследство старой Java</td></tr>
       </table>
     </div>
-    <div class="say" data-mood="happy"><p>Правило запоминания для Set и Map: <b>Hash</b> — быстро и без порядка, <b>LinkedHash</b> — помнит порядок добавления, <b>Tree</b> — всегда отсортировано. Всю семью целиком смотри на <a href="/lessons/m13/09-choose-collection.html#collections-map">карте коллекций</a>.</p></div>
+    <div class="say" data-mood="happy"><p>Правило запоминания для Set и Map: <b>Hash</b> — быстро и без порядка, <b>LinkedHash</b> — помнит порядок добавления, <b>Tree</b> — всегда отсортировано. Все коллекции целиком смотри на <a href="/lessons/m13/09-choose-collection.html#collections-map">карте коллекций</a>.</p></div>
   </section>
 
   <!-- ШАГ 2 -->
   <section class="step">
     <h2>ArrayList против LinkedList: как они устроены</h2>
+    <dl class="terms">
+      <dt>ArrayList</dt><dd>Хранит элементы в массиве: ячейки идут подряд и пронумерованы. Поэтому элемент по индексу берётся мгновенно, а вставка в начало сдвигает все остальные элементы.</dd>
+      <dt>LinkedList</dt><dd>Хранит элементы в цепочке узлов: каждый узел содержит значение и ссылки на соседей в обе стороны. Поэтому добавлять и удалять с краёв быстро, а чтобы взять элемент по индексу, нужно пройти по цепочке.</dd>
+    </dl>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 740 250" role="img" aria-label="ArrayList — ячейки массива подряд с номерами; LinkedList — узлы, связанные стрелками в обе стороны">
         <text x="20" y="28" class="d-title">ArrayList — массив внутри</text>
@@ -116,9 +120,9 @@ get(i): ArrayList 0 мс, LinkedList 876 мс</span></pre>
     <h2>Скорость словами и буквой O</h2>
     <p>На собеседовании скорость называют <b>«О большое»</b> — как растёт время работы, когда элементов становится больше. Три значения, которых хватит:</p>
     <div class="cards">
-      <div class="card"><span class="emoji">⚡</span><h4>O(1) — мгновенно</h4><p>Время не зависит от размера. Как открыть квартиру по номеру: 10 квартир в доме или 1000 — один шаг. <code>get(i)</code> у ArrayList, <code>contains</code> у HashSet.</p></div>
-      <div class="card"><span class="emoji">🎯</span><h4>O(log n) — быстро</h4><p>Каждый шаг отбрасывает половину. Как угадать число от 1 до 1000 за 10 вопросов «больше или меньше». TreeSet, TreeMap.</p></div>
-      <div class="card"><span class="emoji">🐢</span><h4>O(n) — медленно на больших данных</h4><p>Время растёт вместе с размером: в 10 раз больше элементов — в 10 раз дольше. Как искать человека, обходя все квартиры. <code>contains</code> у List.</p></div>
+      <div class="card"><span class="emoji">⚡</span><h4>O(1) — мгновенно</h4><p>Время не зависит от размера: 10 элементов или 1000 — один шаг. <code>get(i)</code> у ArrayList, <code>contains</code> у HashSet.</p></div>
+      <div class="card"><span class="emoji">🎯</span><h4>O(log n) — быстро</h4><p>Каждый шаг отбрасывает половину оставшихся элементов: среди 1000 элементов хватает около 10 шагов. TreeSet, TreeMap.</p></div>
+      <div class="card"><span class="emoji">🐢</span><h4>O(n) — медленно на больших данных</h4><p>Время растёт вместе с размером: в 10 раз больше элементов — в 10 раз дольше: элементы перебираются по одному. <code>contains</code> у List.</p></div>
     </div>
     <div class="callout tip">
       <span class="callout-title">Частая ловушка</span>
@@ -129,7 +133,7 @@ get(i): ArrayList 0 мс, LinkedList 876 мс</span></pre>
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>Hash, LinkedHash, Tree — коротко</h2>
-    <p>Set и Map ты подробно разобрал в уроках <a href="/lessons/m13/04-set.html">4</a> и <a href="/lessons/m13/05-map.html">5</a>. Для сравнения близнецов хватит одного примера — один и тот же словарь в трёх реализациях:</p>
+    <p>Set и Map ты подробно разобрал в уроках <a href="/lessons/m13/04-set.html">4</a> и <a href="/lessons/m13/05-map.html">5</a>. Для сравнения реализаций хватит одного примера — один и тот же словарь в трёх реализациях:</p>
 <pre class="code" data-file="Playground.java · внутри main"><code>Map&lt;String, Integer&gt; ages = new HashMap&lt;&gt;(); // потом — Linked, Tree
 ages.put("Оля", 25);
 ages.put("Артём", 19);
@@ -210,7 +214,7 @@ System.out.println("сняли " + top + ", осталось " + stack);</code><
     <h2>Проверь себя</h2>
     <div data-widget="check" id="check-m13-twins">
       <script type="application/json">
-      { "title": "Близнецы: кто есть кто", "icon": "⚖️",
+      { "title": "Реализации: кто есть кто", "icon": "⚖️",
         "items": [
           { "type": "predict", "q": "Что напечатает программа?", "code": "Set<String> s = new LinkedHashSet<>();\ns.add(\"кот\");\ns.add(\"ёж\");\ns.add(\"кот\");\ns.add(\"бобр\");\nSystem.out.println(s);",
             "answer": "[кот, ёж, бобр]", "why": "LinkedHashSet помнит порядок добавления, а повтор «кот» просто не добавился." },
@@ -241,7 +245,7 @@ System.out.println("сняли " + top + ", осталось " + stack);</code><
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li>Близнецы выполняют один интерфейс, но устроены по-разному — отсюда разные скорость и порядок.</li>
+        <li>Реализации одного интерфейса устроены по-разному — отсюда разные скорость и порядок.</li>
         <li><b>ArrayList</b> — массив: <code>get(i)</code> мгновенно, вставка в начало медленно. <b>LinkedList</b> — цепочка: края мгновенно, <code>get(i)</code> медленно. На практике — почти всегда ArrayList.</li>
         <li>Set и Map: <b>Hash</b> — без порядка и быстро, <b>LinkedHash</b> — порядок добавления, <b>Tree</b> — отсортировано, O(log n), без <code>null</code>.</li>
         <li>Скорость: O(1) — мгновенно, O(log n) — быстро, O(n) — растёт вместе с размером.</li>

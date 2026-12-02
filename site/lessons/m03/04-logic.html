@@ -27,8 +27,8 @@
         "items": [
           { "type": "predict", "q": "Что выведет программа?", "code": "int a = 10;\nSystem.out.println(a >= 10);\nSystem.out.println(a != 10);", "answer": "true\nfalse",
             "why": "10 >= 10 — верно (равно тоже подходит). 10 != 10 — неверно." },
-          { "type": "single", "q": "Какая запись спрашивает «в x лежит 5?»", "options": ["<code>x = 5</code>", "<code>x == 5</code>", "<code>x := 5</code>"], "answer": 1,
-            "why": "Одно = — оператор присваивания, он кладёт значение. Два == — оператор сравнения, он спрашивает." },
+          { "type": "single", "q": "Какая запись спрашивает «в x хранится 5?»", "options": ["<code>x = 5</code>", "<code>x == 5</code>", "<code>x := 5</code>"], "answer": 1,
+            "why": "Одно = — оператор присваивания, он записывает значение. Два == — оператор сравнения, он спрашивает." },
           { "type": "tf", "q": "Верно или нет?",
             "statements": [
               { "s": "<code>0.1 + 0.2 == 0.3</code> в Java даёт false", "a": true },
@@ -55,39 +55,6 @@ boolean blocked = false;
 
 boolean canEnter = loginOk &amp;&amp; passwordOk &amp;&amp; !blocked;
 System.out.println(canEnter);     // false — пароль неверный</code></pre>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: лампочка и выключатели</span>
-      <p>Представь электрическую цепь. Если два выключателя стоят <b>друг за другом</b>, лампа горит, только когда замкнуты оба — это <code>&amp;&amp;</code>. Если они стоят <b>параллельно</b>, хватит любого — это <code>||</code>.</p>
-    </div>
-    <figure class="fig">
-      <svg class="wide" viewBox="0 0 720 250" role="img" aria-label="Последовательные выключатели — это И, параллельные — это ИЛИ">
-        <text x="185" y="30" text-anchor="middle" class="d-title">A &amp;&amp; B — последовательно</text>
-        <path d="M40 70 H330 V190 H40 Z" class="d-line"/>
-        <rect x="95" y="56" width="56" height="28" rx="8" class="d-accent"/>
-        <text x="123" y="76" text-anchor="middle" class="d-text">A</text>
-        <rect x="205" y="56" width="56" height="28" rx="8" class="d-accent"/>
-        <text x="233" y="76" text-anchor="middle" class="d-text">B</text>
-        <circle cx="330" cy="130" r="22" class="d-yellow"/>
-        <text x="330" y="138" text-anchor="middle" font-size="22">💡</text>
-        <rect x="28" y="112" width="24" height="40" rx="5" class="d-blue"/>
-        <text x="40" y="138" text-anchor="middle" class="d-small">+</text>
-        <text x="185" y="225" text-anchor="middle" class="d-small">свет, только если замкнуты ОБА</text>
-
-        <text x="545" y="30" text-anchor="middle" class="d-title">A || B — параллельно</text>
-        <path d="M400 70 H690 V190 H400 Z" class="d-line"/>
-        <path d="M450 70 V125 H640 V70" class="d-line"/>
-        <rect x="517" y="56" width="56" height="28" rx="8" class="d-accent"/>
-        <text x="545" y="76" text-anchor="middle" class="d-text">A</text>
-        <rect x="517" y="111" width="56" height="28" rx="8" class="d-accent"/>
-        <text x="545" y="131" text-anchor="middle" class="d-text">B</text>
-        <circle cx="690" cy="160" r="22" class="d-yellow"/>
-        <text x="690" y="168" text-anchor="middle" font-size="22">💡</text>
-        <rect x="388" y="122" width="24" height="40" rx="5" class="d-blue"/>
-        <text x="400" y="148" text-anchor="middle" class="d-small">+</text>
-        <text x="545" y="225" text-anchor="middle" class="d-small">свет, если замкнут ХОТЯ БЫ ОДИН</text>
-      </svg>
-      <figcaption>Замкнутый выключатель — <code>true</code>, разомкнутый — <code>false</code>, горящая лампа — результат <code>true</code>.</figcaption>
-    </figure>
   </section>
 
   <!-- ШАГ 3 -->

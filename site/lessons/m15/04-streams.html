@@ -14,8 +14,8 @@
   <header class="lesson-head" data-mood="think">
     <div class="kicker">Модуль 15 · Урок 4</div>
     <h1>Потоки ввода-вывода: как это устроено</h1>
-    <p class="lead"><code>Files.readString</code> — удобная кнопка. Заглянем под неё: там трубы, по которым текут байты, вёдра-буферы и краны, которые надо закрывать. Это нужно, чтобы читать чужой код и не терять данные.</p>
-    <div class="meta"><span>⏱ 25 минут</span><span>🚰 InputStream, Reader, BufferedReader</span><span>🔍 трассировка</span></div>
+    <p class="lead"><code>Files.readString</code> прячет от нас, как устроено чтение. Разберём, что внутри: потоки байтов и символов, буферы и почему потоки надо закрывать. Это нужно, чтобы читать чужой код и не терять данные.</p>
+    <div class="meta"><span>⏱ 25 минут</span><span>💾 InputStream, Reader, BufferedReader</span><span>🔍 трассировка</span></div>
   </header>
 
   <!-- ШАГ 1 -->
@@ -44,30 +44,30 @@
   <!-- ШАГ 2 -->
   <section class="step">
     <h2>Не путай: три разных «потока»</h2>
-    <p>Слово «поток» в Java означает три совсем разные вещи. По-английски у двух из них одно и то же слово <i>stream</i>, а третье — <i>thread</i>, но по-русски все три часто зовут «потоком». Разведём их сразу, иначе дальше будет каша:</p>
+    <p>Слово «поток» в Java означает три совсем разные вещи. По-английски у двух из них одно и то же слово <i>stream</i>, а третье — <i>thread</i>, но по-русски все три часто зовут «потоком». Разберём их по одному.</p>
+    <p><b>1. Стрим</b> (Stream API) — цепочка операций над элементами: <code>filter</code>, <code>map</code>, <code>count</code>. Нужен, чтобы обработать коллекцию или строки файла (<code>Files.lines</code>). Это модуль 14.</p>
+    <p><b>2. Поток ввода-вывода</b> (I/O stream) — последовательность байтов или символов, которая идёт между программой и файлом, сетью, клавиатурой. Нужен, чтобы читать данные в программу и записывать их наружу. Классы: <code>InputStream</code>, <code>OutputStream</code>, <code>Reader</code>, <code>Writer</code>. Это тема этого урока.</p>
+    <p><b>3. Поток выполнения</b> (thread) — отдельная линия выполнения команд внутри программы. Нужен, чтобы несколько задач выполнялись одновременно. Класс <code>Thread</code>, модуль 16.</p>
+    <p>Чем они отличаются: стрим <b>обрабатывает</b> элементы, поток ввода-вывода <b>передаёт</b> данные между программой и файлом, сетью, клавиатурой, поток выполнения <b>выполняет</b> код одновременно с другими. Сводка:</p>
     <div class="table-wrap">
       <table>
         <tr><th>Что</th><th>Как выглядит в коде</th><th>Где в курсе</th><th>Что это</th></tr>
         <tr><td><b>Стрим</b> (Stream API)</td><td><code>list.stream()</code>, <code>Stream&lt;String&gt;</code>, <code>Files.lines(p)</code></td><td>модуль 14, урок 15.2</td><td><b>конвейер обработки</b> элементов: <code>filter</code>, <code>map</code>, <code>count</code></td></tr>
-        <tr><td><b>Поток ввода-вывода</b> (I/O stream)</td><td><code>InputStream</code>, <code>OutputStream</code>, <code>Reader</code>, <code>Writer</code></td><td><b>этот урок</b></td><td><b>труба</b>, по которой байты или символы текут между программой и файлом, сетью, клавиатурой</td></tr>
-        <tr><td><b>Поток выполнения</b> (thread)</td><td><code>Thread</code></td><td>модуль 16</td><td><b>исполнитель</b>: отдельная «линия работы» внутри программы; несколько потоков выполнения работают одновременно</td></tr>
+        <tr><td><b>Поток ввода-вывода</b> (I/O stream)</td><td><code>InputStream</code>, <code>OutputStream</code>, <code>Reader</code>, <code>Writer</code></td><td><b>этот урок</b></td><td><b>последовательность</b> байтов или символов между программой и файлом, сетью, клавиатурой</td></tr>
+        <tr><td><b>Поток выполнения</b> (thread)</td><td><code>Thread</code></td><td>модуль 16</td><td><b>отдельная линия выполнения</b> внутри программы; несколько потоков выполнения работают одновременно</td></tr>
       </table>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: кухня ресторана</span>
-      <p><b>Поток ввода-вывода</b> — труба, по которой на кухню поступают продукты. <b>Стрим</b> — конвейер, на котором продукты моют, режут и сортируют. <b>Поток выполнения</b> — повар; когда поваров несколько, они готовят одновременно.</p>
-    </div>
-    <p>В этом уроке «поток» — всегда <b>труба ввода-вывода</b>. Подсказка — имя класса: <code>…InputStream</code>, <code>…OutputStream</code>, <code>…Reader</code>, <code>…Writer</code> из пакета <code>java.io</code>.</p>
+    <p>В этом уроке «поток» — всегда <b>поток ввода-вывода</b>. Подсказка — имя класса: <code>…InputStream</code>, <code>…OutputStream</code>, <code>…Reader</code>, <code>…Writer</code> из пакета <code>java.io</code>.</p>
     <div data-widget="buckets" id="three-streams">
       <script type="application/json">
-      { "title": "Какой это «поток»?", "icon": "🚰",
-        "buckets": [ { "id": "api", "label": "🏭 Стрим (конвейер)", "style": "indigo" }, { "id": "io", "label": "🚰 Ввод-вывод (труба)", "style": "green" }, { "id": "thread", "label": "👨‍🍳 Поток выполнения", "style": "red" } ],
+      { "title": "Какой это «поток»?", "icon": "💾",
+        "buckets": [ { "id": "api", "label": "🔗 Стрим (Stream API)", "style": "indigo" }, { "id": "io", "label": "💾 Поток ввода-вывода", "style": "green" }, { "id": "thread", "label": "🧵 Поток выполнения (Thread)", "style": "red" } ],
         "items": [
           { "emoji": "📋", "text": "names.stream().filter(n -> n.length() > 3)", "bucket": "api", "why": "stream() у коллекции — конвейер из модуля 14." },
           { "emoji": "📄", "text": "Files.lines(Path.of(\"run.log\"))", "bucket": "api", "why": "Возвращает Stream<String> — тот же конвейер, просто строки идут из файла." },
           { "emoji": "⌨️", "text": "System.in", "bucket": "io", "why": "Это InputStream — байты с клавиатуры." },
-          { "emoji": "💾", "text": "Files.newInputStream(Path.of(\"photo.png\"))", "bucket": "io", "why": "InputStream — труба с байтами из файла." },
-          { "emoji": "✍️", "text": "Files.newBufferedWriter(Path.of(\"orders.log\"))", "bucket": "io", "why": "Writer — труба для символов в файл." },
+          { "emoji": "💾", "text": "Files.newInputStream(Path.of(\"photo.png\"))", "bucket": "io", "why": "InputStream — поток байтов из файла." },
+          { "emoji": "✍️", "text": "Files.newBufferedWriter(Path.of(\"orders.log\"))", "bucket": "io", "why": "Writer — поток символов в файл." },
           { "emoji": "🧵", "text": "new Thread(() -> System.out.println(\"hi\"))", "bucket": "thread", "why": "Thread — поток выполнения, модуль 16." }
         ] }
       </script>
@@ -76,10 +76,10 @@
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>Поток ввода-вывода — это труба</h2>
-    <p><b>Поток ввода-вывода</b> (I/O stream) — это <b>последовательность байтов, которая течёт по одному</b>, как вода по трубе. С одной стороны — <b>источник</b> (файл, сеть, клавиатура), с другой — программа. Или наоборот: программа → <b>приёмник</b> (файл, экран).</p>
+    <h2>Что такое поток ввода-вывода</h2>
+    <p><b>Поток ввода-вывода</b> (I/O stream) — это <b>последовательность байтов, которые читаются или записываются по одному</b>. С одной стороны — <b>источник</b> (файл, сеть, клавиатура), с другой — программа. Или наоборот: программа → <b>приёмник</b> (файл, экран).</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Слева источник — файл, по трубе InputStream байты текут в программу. Справа программа по трубе OutputStream отдаёт байты в приёмник — файл">
+      <svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Слева источник — файл, через InputStream байты идут в программу. Справа программа через OutputStream отдаёт байты в приёмник — файл">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
         <rect x="16" y="70" width="120" height="100" rx="14" class="d-teal"/>
         <text x="76" y="112" text-anchor="middle" class="d-title">📄 файл</text>
@@ -106,13 +106,13 @@
         <text x="684" y="112" text-anchor="middle" class="d-title">📄 файл</text>
         <text x="684" y="136" text-anchor="middle" class="d-small">🖥️ консоль</text>
         <text x="684" y="196" text-anchor="middle" class="d-small">приёмник</text>
-        <text x="380" y="232" text-anchor="middle" class="d-small">Программе всё равно, что на том конце трубы — файл, сеть или клавиатура.</text>
+        <text x="380" y="232" text-anchor="middle" class="d-small">Программе всё равно, что на другом конце потока — файл, сеть или клавиатура.</text>
       </svg>
-      <figcaption>InputStream — труба «к программе», OutputStream — «от программы». По ним текут байты.</figcaption>
+      <figcaption>InputStream — поток «к программе», OutputStream — «от программы». По ним идут байты.</figcaption>
     </figure>
     <p>Ты уже пользовался потоками ввода-вывода, не зная этого:</p>
     <ul>
-      <li><code>System.in</code> — это <code>InputStream</code>: байты с клавиатуры. <code>new Scanner(System.in)</code> — создание объекта <code>Scanner</code>: конструктору передаём аргументом <code>System.in</code>, и сканер подключается к трубе как удобный «кран».</li>
+      <li><code>System.in</code> — это <code>InputStream</code>: байты с клавиатуры. <code>new Scanner(System.in)</code> — создание объекта <code>Scanner</code>: конструктору передаём аргументом <code>System.in</code>, и сканер читает байты из этого потока.</li>
       <li><code>System.out</code> — <code>PrintStream</code>, наследник <code>OutputStream</code>: байты в консоль.</li>
     </ul>
     <p>Прочитаем файл <code>hi.txt</code> с текстом <code>Hi!</code> по одному байту:</p>
@@ -123,7 +123,7 @@
     }
 }</code></pre>
 <pre class="terminal"><span class="out">72 105 33</span></pre>
-    <p>Буквы <code>H</code>, <code>i</code>, <code>!</code> на диске — просто числа 72, 105, 33. Метод <code>read()</code> возвращает следующий байт, а когда труба кончилась — <b>−1</b>. Поток <code>in</code> объявлен в скобках после <code>try</code> — это try-с-ресурсами, ниже разберём, зачем.</p>
+    <p>Буквы <code>H</code>, <code>i</code>, <code>!</code> на диске — просто числа 72, 105, 33. Метод <code>read()</code> возвращает следующий байт, а когда байты кончились — <b>−1</b>. Поток <code>in</code> объявлен в скобках после <code>try</code> — это try-с-ресурсами, ниже разберём, зачем.</p>
     <details class="curious">
       <summary>🔎 Для любопытных: почему read() возвращает int, а не byte</summary>
       <p>Байт принимает 256 значений (0…255), и все они могут встретиться в файле. Нужен 257-й сигнал «конец» — поэтому тип шире: <code>int</code>, а конец — <code>-1</code>, которого среди байтов нет. Классический вопрос с собеседования.</p>
@@ -133,7 +133,9 @@
   <!-- ШАГ 4 -->
   <section class="step">
     <h2>Байты и символы</h2>
-    <p>Байты — это хорошо для картинок, фото, архивов. Но текст удобнее читать <b>символами</b>: кириллическая буква в UTF-8 занимает 2 байта, и собирать её из байтов вручную никто не хочет. Поэтому в пакете <code>java.io</code> две пары классов:</p>
+    <p>В пакете <code>java.io</code> две пары классов.</p>
+    <p><b>Байтовые потоки</b> — <code>InputStream</code> и <code>OutputStream</code> — читают и пишут байты. Нужны для картинок, фото, архивов.</p>
+    <p><b>Символьные потоки</b> — <code>Reader</code> и <code>Writer</code> — читают и пишут символы. Нужны для текста: кириллическая буква в UTF-8 занимает 2 байта, и собирать её из байтов вручную никто не хочет.</p>
     <figure class="fig">
       <svg viewBox="0 0 640 260" role="img" aria-label="Таблица два на два: байтовые потоки InputStream и OutputStream, символьные Reader и Writer">
         <rect x="160" y="16" width="230" height="40" rx="10" class="d-soft"/>
@@ -163,19 +165,28 @@
     </figure>
     <p>Запомни одно правило: <b>…Stream — байты, …Reader и …Writer — символы</b>. Для текста почти всегда нужны Reader и Writer — например, <code>BufferedWriter</code> из урока 15.3 и <code>BufferedReader</code> из следующего шага.</p>
     <details class="curious">
-      <summary>🔎 Для любопытных: трубы с насадками (декоратор)</summary>
-      <p>Между семьями есть <b>мост</b>: класс <code>InputStreamReader</code> берёт трубу с байтами и по таблице кодировки собирает из них символы. Например, так <code>Scanner</code> превращает байты клавиатуры в буквы.</p>
-      <p>В старом коде потоки собирают как сантехнику: берут основную трубу и навинчивают на неё насадки:</p>
+      <summary>🔎 Для любопытных: обёртки (декоратор)</summary>
+      <p>Между семьями есть <b>мост</b>: класс <code>InputStreamReader</code> берёт байтовый поток и по таблице кодировки собирает из них символы. Например, так <code>Scanner</code> превращает байты клавиатуры в буквы.</p>
+      <p>В старом коде поток собирают из нескольких объектов: берут основной поток и оборачивают его в другие:</p>
 <pre><code class="java">new BufferedReader(new InputStreamReader(new FileInputStream("a.txt"), StandardCharsets.UTF_8))</code></pre>
-      <p>Объекты создаются изнутри наружу, и каждый передаётся аргументом в конструктор следующего: труба из файла → переходник «байты → символы» → накопительный бак с <code>readLine()</code>. Такой приём называется <b>обёртка</b>, или паттерн <b>декоратор</b>: каждая насадка добавляет одну способность. Тебе писать так не нужно — <code>Files.newBufferedReader(путь)</code> собирает ту же цепочку за тебя.</p>
+      <p>Объекты создаются изнутри наружу, и каждый передаётся аргументом в конструктор следующего: <code>FileInputStream</code> читает байты из файла → <code>InputStreamReader</code> превращает байты в символы → <code>BufferedReader</code> добавляет буфер и <code>readLine()</code>. Такой приём называется <b>обёртка</b>, или паттерн <b>декоратор</b>: каждая обёртка добавляет одну способность. Тебе писать так не нужно — <code>Files.newBufferedReader(путь)</code> собирает ту же цепочку за тебя.</p>
     </details>
   </section>
 
   <!-- ШАГ 5 -->
   <section class="step">
-    <h2>BufferedReader: ведром, а не каплями</h2>
-    <p>Каждое обращение к диску — дорогое: это как сходить к колодцу. Если брать воду по капле, будешь ходить вечность. <b>Буфер</b> — ведро: поток зачерпывает сразу кусок (обычно 8 КБ), а программа берёт из ведра сколько нужно. Ведро кончилось — новый поход к колодцу. <code>BufferedWriter</code> из урока 15.3 работает так же, только в обратную сторону: копит текст в ведре и выливает на диск целиком.</p>
+    <h2>BufferedReader: чтение через буфер</h2>
+    <p>Каждое обращение к диску — медленное. Если читать по одному байту, на каждый байт будет отдельное обращение.</p>
+    <p><b>Буфер</b> — область памяти, куда поток читает с диска сразу большой кусок (обычно 8 КБ). Программа берёт из буфера столько, сколько нужно. Буфер кончился — поток читает с диска следующий кусок. <code>BufferedWriter</code> из урока 15.3 работает так же, только в обратную сторону: копит текст в буфере и записывает на диск крупным куском.</p>
     <p><code>BufferedReader</code> вдобавок умеет читать <b>строку целиком</b> — метод <code>readLine()</code>. Когда строки кончились, он возвращает <code>null</code>.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th></th><th>Без буфера (<code>InputStream</code>)</th><th>С буфером (<code>BufferedReader</code>)</th></tr>
+        <tr><td>Обращения к диску</td><td>на каждый <code>read()</code></td><td>одно на целый кусок (обычно 8 КБ)</td></tr>
+        <tr><td>Скорость</td><td>медленно</td><td>быстро</td></tr>
+        <tr><td>Строка целиком</td><td>нет, только по байту</td><td><code>readLine()</code></td></tr>
+      </table>
+    </div>
 <pre data-file="ReadLines.java"><code class="java">try (BufferedReader br = Files.newBufferedReader(Path.of("users.csv"))) {
     String line;
     int n = 0;
@@ -194,7 +205,7 @@
         "intro": "В файле users.csv две строки: «anna» и «boris». Следи за line и n.",
         "code": "try (BufferedReader br = Files.newBufferedReader(\n        Path.of(\"users.csv\"))) {\n    String line;\n    int n = 0;\n    while ((line = br.readLine()) != null) {\n        n++;\n        System.out.println(n + \": \" + line);\n    }\n}",
         "steps": [
-          { "line": 1, "vars": { "br": "открыт" }, "note": "Объект br создан в скобках try — файл открыт, ведро-буфер пока пустое." },
+          { "line": 1, "vars": { "br": "открыт" }, "note": "Объект br создан в скобках try — файл открыт, буфер пока пустой." },
           { "line": 4, "vars": { "br": "открыт", "line": "—", "n": "0" }, "note": "Переменная line объявлена без инициализации, счётчик n инициализирован нулём." },
           { "line": 5, "vars": { "br": "открыт", "line": "\"anna\"", "n": "0" }, "note": "readLine вернул первую строку, она присвоена line — не null, заходим в цикл." },
           { "line": 6, "vars": { "br": "открыт", "line": "\"anna\"", "n": "1" }, "ask": ["n"], "note": "Счётчик растёт." },
@@ -211,17 +222,13 @@
 
   <!-- ШАГ 6 -->
   <section class="step">
-    <h2>Закрывай кран</h2>
+    <h2>Закрывай поток</h2>
     <p>Открытый поток держит файл: операционная система выделила под него ресурс. Пока поток не закрыт:</p>
     <ul>
       <li>на Windows такой файл нельзя удалить или переименовать — «файл занят другой программой»;</li>
       <li>открытых файлов у программы ограниченное число — в программе, которая работает сутками, незакрытые копятся, и всё падает с <code>Too many open files</code>;</li>
-      <li>при <b>записи</b> через буфер данные лежат в «ведре» и попадают на диск только при <code>flush()</code> или <code>close()</code>. Не закрыл — файл может остаться <b>пустым</b>.</li>
+      <li>при <b>записи</b> через буфер данные лежат в буфере и попадают на диск только при <code>flush()</code> или <code>close()</code>. Не закрыл — файл может остаться <b>пустым</b>.</li>
     </ul>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: кран</span>
-      <p>Открыл кран, набрал воды — закрой. Иначе течёт вода и растёт счёт, а соседи снизу (другие программы) страдают. try-с-ресурсами (try-with-resources) — кран с датчиком: отошёл от раковины — закрылся сам, даже если ты убежал в панике (выброшено исключение).</p>
-    </div>
 <pre data-file="Forgot.java"><code class="java">BufferedWriter w = Files.newBufferedWriter(Path.of("report.txt"));
 w.write("Все заказы оплачены");
 // забыли w.close()</code></pre>
@@ -239,11 +246,11 @@ w.write("Все заказы оплачены");
           { "t": "exit", "s": "Process finished with exit code 0" } ] },
         "marks": [ { "n": 1, "target": "exit", "text": "Программа отработала «успешно»: <b>exit code 0</b>, никаких исключений" },
                    { "n": 2, "target": "tree-report.txt", "text": "Файл <code>report.txt</code> создан — <code>newBufferedWriter</code> создаёт его сразу при открытии…" },
-                   { "n": 3, "target": "line-1", "text": "…но внутри <b>пусто</b>: «Все заказы оплачены» так и осталось в ведре-буфере и на диск не попало" } ],
+                   { "n": 3, "target": "line-1", "text": "…но внутри <b>пусто</b>: «Все заказы оплачены» так и осталось в буфере и на диск не попало" } ],
         "caption": "Забыли close(): файл есть, а текста в нём нет" }
       </script>
     </div>
-    <p>Программа завершится, а <code>report.txt</code> окажется пустым: текст остался в буфере. Правильно — объявить ресурс в круглых скобках после <code>try</code> (try-с-ресурсами): при выходе из блока Java сама вызовет у него <code>close()</code>:</p>
+    <p>Программа завершится, а <code>report.txt</code> окажется пустым: текст остался в буфере. Правильно — объявить ресурс в круглых скобках после <code>try</code> (try-с-ресурсами): при выходе из блока Java сама вызовет у него <code>close()</code>, даже если внутри выброшено исключение:</p>
 <pre data-file="Remembered.java"><code class="java">try (BufferedWriter w = Files.newBufferedWriter(Path.of("report.txt"))) {
     w.write("Все заказы оплачены");
     // на выходе из блока Java сама вызовет w.close():
@@ -252,10 +259,10 @@ w.write("Все заказы оплачены");
     <p>В скобках после <code>try</code> можно объявить любой объект, класс которого реализует интерфейс <code>AutoCloseable</code> — то есть у него есть метод <code>close()</code>. Все потоки, читатели, писатели и <code>Scanner</code> такие, а, например, <code>String</code> — нет. Ресурсов можно объявить несколько через <code>;</code> — тогда запомни два правила, их любят спрашивать на собеседованиях:</p>
     <ol>
       <li>закрываются они <b>в обратном порядке</b>: последний открытый — первым;</li>
-      <li>закрытие происходит <b>до</b> блока <code>catch</code>: когда исключение перехвачено, краны уже закрыты.</li>
+      <li>закрытие происходит <b>до</b> блока <code>catch</code>: когда исключение перехвачено, ресурсы уже закрыты.</li>
     </ol>
     <details class="curious">
-      <summary>🔎 Для любопытных: свой «кран» с AutoCloseable — проверим порядок закрытия</summary>
+      <summary>🔎 Для любопытных: свой ресурс с AutoCloseable — проверим порядок закрытия</summary>
       <p>Сделаем класс, который реализует <code>AutoCloseable</code> и печатает, когда его открыли и закрыли:</p>
 <pre data-file="TapDemo.java"><code class="java">class Tap implements AutoCloseable {
     private final String name;
@@ -280,7 +287,7 @@ public class TapDemo {
 закрыт B
 закрыт A
 поймали: авария</span></pre>
-      <p>Видно оба правила: B закрыт раньше A (как матрёшку: сначала закрываешь внутреннюю), и оба закрыты ещё до <code>catch</code>.</p>
+      <p>Видно оба правила: B закрыт раньше A (последний открытый — первым), и оба закрыты ещё до <code>catch</code>.</p>
     </details>
   </section>
 
@@ -373,7 +380,7 @@ try (Scanner sc = new Scanner(Path.of("steps.txt"))) {
     </details>
     <div class="callout warn">
       <span class="callout-title">А Scanner(System.in) закрывать не надо</span>
-      <p>Вызов <code>close()</code> у Scanner закрывает и трубу под ним. Для файла — то, что нужно. А закроешь <code>Scanner(System.in)</code> — закроется сама клавиатура для программы, и новый Scanner уже ничего не прочитает. Правило: <b>закрывай то, что сам открыл</b>. <code>System.in</code> открывал не ты.</p>
+      <p>Вызов <code>close()</code> у Scanner закрывает и поток, из которого он читает. Для файла — то, что нужно. А закроешь <code>Scanner(System.in)</code> — закроется сам <code>System.in</code>, и новый Scanner уже ничего не прочитает. Правило: <b>закрывай то, что сам открыл</b>. <code>System.in</code> открывал не ты.</p>
     </div>
   </section>
 
@@ -395,7 +402,7 @@ try (Scanner sc = new Scanner(Path.of("steps.txt"))) {
     <details class="curious">
       <summary>🔎 Для любопытных: ресурсы — файлы внутри программы</summary>
       <p><b>Ресурс</b> — это файл с данными (настройки, картинка, список городов), который лежит не где-то на диске, а <b>внутри самого проекта, рядом с кодом</b>, и при сборке упаковывается вместе с программой. В проекте со сборщиком Gradle (модуль 17) для них есть папка <code>src/main/resources</code>.</p>
-      <p>По обычному пути <code>Path.of(…)</code> ресурс не найти: программу могут запустить из любой папки, а файл лежит внутри собранного архива. Поэтому его просят у самой программы: <code>getClass().getResourceAsStream("/users.csv")</code>. Метод возвращает <code>InputStream</code> — трубу с байтами (или <code>null</code>, если ресурса нет). Дальше как обычно: обернуть в <code>BufferedReader</code> через <code>InputStreamReader</code> с UTF-8 и закрыть в try-с-ресурсами.</p>
+      <p>По обычному пути <code>Path.of(…)</code> ресурс не найти: программу могут запустить из любой папки, а файл лежит внутри собранного архива. Поэтому его просят у самой программы: <code>getClass().getResourceAsStream("/users.csv")</code>. Метод возвращает <code>InputStream</code> — поток байтов (или <code>null</code>, если ресурса нет). Дальше как обычно: обернуть в <code>BufferedReader</code> через <code>InputStreamReader</code> с UTF-8 и закрыть в try-с-ресурсами.</p>
     </details>
     <details class="curious">
       <summary>🔎 Для любопытных: сериализация — объект в байты</summary>
@@ -413,8 +420,8 @@ try (Scanner sc = new Scanner(Path.of("steps.txt"))) {
         "items": [
           { "type": "match", "q": "Соедини, что есть что",
             "left": ["InputStream", "Writer", "BufferedReader", "Stream&lt;String&gt; из Files.lines", "Thread"],
-            "right": ["Труба с байтами — в программу", "Труба с символами — из программы", "Символы с буфером, есть readLine()", "Конвейер обработки строк (модуль 14)", "Поток выполнения (модуль 16)"],
-            "why": "…Stream из java.io — байты, …Reader/…Writer — символы, Buffered — с ведром. Stream из Stream API — конвейер, Thread — исполнитель." },
+            "right": ["Поток байтов — в программу", "Поток символов — из программы", "Символы с буфером, есть readLine()", "Конвейер обработки строк (модуль 14)", "Поток выполнения (модуль 16)"],
+            "why": "…Stream из java.io — байты, …Reader/…Writer — символы, Buffered — с буфером. Stream из Stream API — конвейер обработки, Thread — поток выполнения." },
           { "type": "predict", "q": "Файла <code>log.txt</code> сначала нет. Что выведет программа?",
             "code": "for (int run = 1; run <= 2; run++) {\n    try (FileWriter w = new FileWriter(\"log.txt\", true)) {\n        w.write(\"запуск \" + run + \"\\n\");\n    }\n}\nSystem.out.println(Files.readAllLines(Path.of(\"log.txt\")));",
             "answer": "[запуск 1, запуск 2]", "why": "Второй аргумент true — дописывать: вторая запись легла после первой." },
@@ -444,10 +451,10 @@ try (Scanner sc = new Scanner(Path.of("steps.txt"))) {
     <div class="summary">
       <h2>Коротко</h2>
       <ul>
-        <li>«Поток» в Java — три разные вещи: стрим (конвейер из модуля 14), поток ввода-вывода (труба к файлу — этот урок) и поток выполнения (<code>Thread</code>, модуль 16).</li>
-        <li>Поток ввода-вывода — труба с байтами: <code>InputStream</code> в программу, <code>OutputStream</code> из неё. Для текста — <code>Reader</code>/<code>Writer</code>.</li>
+        <li>«Поток» в Java — три разные вещи: стрим (конвейер из модуля 14), поток ввода-вывода (чтение и запись файлов — этот урок) и поток выполнения (<code>Thread</code>, модуль 16).</li>
+        <li>Поток ввода-вывода — последовательность байтов: <code>InputStream</code> в программу, <code>OutputStream</code> из неё. Для текста — <code>Reader</code>/<code>Writer</code>.</li>
         <li><code>read()</code> возвращает −1 в конце, <code>readLine()</code> — <code>null</code>.</li>
-        <li>Буфер — ведро: меньше походов к диску. <code>BufferedReader.readLine()</code> читает строку целиком.</li>
+        <li>Буфер — область памяти: данные читаются и пишутся крупными кусками, обращений к диску меньше. <code>BufferedReader.readLine()</code> читает строку целиком.</li>
         <li>Потоки надо закрывать: try-с-ресурсами закрывает сам, в обратном порядке и до <code>catch</code>. Не закрыл буферизованную запись — файл может остаться пустым.</li>
         <li>Старые классы: <code>new FileWriter(файл, true)</code> дописывает в конец; нет файла — <code>FileNotFoundException</code>.</li>
         <li><code>Scanner</code> разбирает числа и слова (удобно для клавиатуры и маленьких файлов), <code>BufferedReader</code> быстро читает строки (для больших файлов). <code>System.in</code> не закрывай.</li>

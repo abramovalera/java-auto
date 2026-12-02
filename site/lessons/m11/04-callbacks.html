@@ -38,9 +38,9 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>«Перезвоните мне, когда будет готово»</h2>
-    <p>Ты заказываешь пиццу и оставляешь номер телефона. Пиццерия не знает, что ты будешь делать, когда пицца готова: побежишь к двери или попросишь соседа забрать. Она просто <b>позвонит по номеру</b> в нужный момент. Твой номер — это <b>обратный вызов</b> (по-английски <i>callback</i>).</p>
-    <p>В Java «номер телефона» — это объект класса, который реализует интерфейс. Мы передаём его аргументом, метод получает его в свой параметр и в нужный момент вызывает у него метод интерфейса. Та же пиццерия в коде: кухня готовит заказы и сообщает «слушателю» о каждом.</p>
+    <h2>Обратный вызов (callback)</h2>
+    <p><b>Обратный вызов</b> (по-английски <i>callback</i>) — приём, при котором ты передаёшь в чужой метод объект, а этот метод в нужный момент сам вызывает у твоего объекта метод. Чужой код не знает, что именно сделает твой метод: он знает только интерфейс.</p>
+    <p>В Java такой объект — объект класса, который реализует интерфейс. Мы передаём его аргументом, метод получает его в свой параметр и в нужный момент вызывает у него метод интерфейса. Пример — пиццерия в коде: кухня готовит заказы и сообщает «слушателю» о каждом.</p>
 <pre data-file="Pizzeria.java"><code class="java">interface OrderListener {
     // «номер, по которому позвонят»
     void onReady(String order, boolean success);
@@ -83,10 +83,10 @@ Kitchen.cookAll(new String[]{"margherita", "burnt-pepperoni"}, new ConsoleListen
         <path d="M252 80 H466" class="d-arrow"/>
         <text x="360" y="68" text-anchor="middle" class="d-small">① cookAll(orders, слушатель)</text>
         <path d="M468 150 H230" class="d-arrow"/>
-        <text x="350" y="138" text-anchor="middle" class="d-small">② звонит: onReady(…)</text>
+        <text x="350" y="138" text-anchor="middle" class="d-small">② вызывает: onReady(…)</text>
         <text x="350" y="176" text-anchor="middle" class="d-small">для каждого заказа</text>
       </svg>
-      <figcaption>Ты вызываешь чужой метод и передаёшь ему объект аргументом. Чужой код «перезванивает» в твой — вызывает метод твоего объекта. Отсюда «обратный» вызов.</figcaption>
+      <figcaption>Ты вызываешь чужой метод и передаёшь ему объект аргументом. Чужой код в ответ вызывает метод твоего объекта. Отсюда «обратный» вызов.</figcaption>
     </figure>
     <p>Пройди по шагам и посмотри на стек вызовов: в какой момент выполнение «возвращается» в твой класс?</p>
     <div data-widget="trace" id="trace-callback">
@@ -135,7 +135,7 @@ Kitchen.cookAll(new String[]{"margherita", "burnt-pepperoni"}, new ConsoleListen
         <text x="595" y="92" text-anchor="middle" class="d-mono-ink">b  a</text>
         <text x="595" y="124" text-anchor="middle" class="d-small">b встаёт раньше</text>
       </svg>
-      <figcaption>compare(a, b) — судья. Важен только знак результата: минус, ноль или плюс.</figcaption>
+      <figcaption>compare(a, b) решает, кто из двух встанет раньше. Важен только знак результата: минус, ноль или плюс.</figcaption>
     </figure>
 <pre data-file="Ranking.java"><code class="java">import java.util.Arrays;
 import java.util.Comparator;
@@ -165,7 +165,7 @@ public class Ranking {
                 new Player("Боря", 95),
                 new Player("Вика", 80)
         };
-        // передаём «судью» в сортировку
+        // передаём компаратор в сортировку
         Arrays.sort(players, new ByScoreDesc());
         for (Player p : players) {
             System.out.println(p.name + " " + p.score);
@@ -173,8 +173,8 @@ public class Ranking {
     }
 }</code></pre>
     <div class="annot">
-      <div class="annot-row"><code>Comparator&lt;Player&gt;</code><div><p>Читается «компаратор игроков». В угловых скобках — <b>параметр типа</b>: тип объектов, которые этот компаратор сравнивает. Как надпись на коробке «только игроки»: благодаря ей параметры <code>compare</code> сразу имеют тип <code>Player</code>, и внутри можно писать <code>a.score</code>. Такие угловые скобки называются <b>generics</b> (обобщения). Подробно — в модуле 13, а пока правило одно: в скобках пиши класс, объекты которого сортируешь.</p></div></div>
-      <div class="annot-row"><code>Integer.compare(x, y)</code><div><p>Готовый судья для чисел: минус, если <code>x &lt; y</code>, ноль, если равны, плюс, если больше. Для строк — <code>s1.compareTo(s2)</code> (по алфавиту).</p></div></div>
+      <div class="annot-row"><code>Comparator&lt;Player&gt;</code><div><p>Читается «компаратор игроков». В угловых скобках — <b>параметр типа</b>: тип объектов, которые этот компаратор сравнивает. Благодаря ему параметры <code>compare</code> сразу имеют тип <code>Player</code>, и внутри можно писать <code>a.score</code>. Такие угловые скобки называются <b>generics</b> (обобщения). Подробно — в модуле 13, а пока правило одно: в скобках пиши класс, объекты которого сортируешь.</p></div></div>
+      <div class="annot-row"><code>Integer.compare(x, y)</code><div><p>Готовый метод сравнения для чисел: минус, если <code>x &lt; y</code>, ноль, если равны, плюс, если больше. Для строк — <code>s1.compareTo(s2)</code> (по алфавиту).</p></div></div>
       <div class="annot-row"><code>Arrays.sort(players, new ByScoreDesc())</code><div><p>Создаём объект <code>ByScoreDesc</code> и передаём его аргументом. Метод <code>sort</code> сам много раз вызывает у него <code>compare</code> — это и есть обратный вызов.</p></div></div>
     </div>
     <details class="predict">
@@ -197,7 +197,7 @@ public class Ranking {
     </details>
     <div class="callout tip">
       <span class="callout-title">Comparator или Comparable — не перепутай</span>
-      <p>Слова похожи, роли разные. <code>Comparable</code> («сравнимый») — объект <b>сам</b> знает свой порядок: у строк и чисел он встроен, поэтому <code>Arrays.sort(words)</code> работает без судьи. <code>Comparator</code> («сравниватель») — <b>судья со стороны</b>: его передают в <code>sort</code> вторым аргументом, и для одного класса судей можно сделать сколько угодно — по очкам, по имени. У нашего <code>Player</code> встроенного порядка нет, поэтому <code>Arrays.sort(players)</code> без судьи упадёт при запуске с <code>ClassCastException</code>. Свой <code>Comparable</code> научимся писать в уроке 13.7.</p>
+      <p>Слова похожи, роли разные. <code>Comparable</code> («сравнимый») — объект <b>сам</b> знает свой порядок: у строк и чисел он встроен, поэтому <code>Arrays.sort(words)</code> работает без компаратора. <code>Comparator</code> («сравниватель») — <b>отдельный объект</b>, который сравнивает два других: его передают в <code>sort</code> вторым аргументом, и для одного класса компараторов можно сделать сколько угодно — по очкам, по имени. У нашего <code>Player</code> встроенного порядка нет, поэтому <code>Arrays.sort(players)</code> без компаратора упадёт при запуске с <code>ClassCastException</code>. Свой <code>Comparable</code> научимся писать в уроке 13.7.</p>
     </div>
   </section>
 
@@ -363,7 +363,7 @@ Arrays.sort(players, (a, b) -&gt; Integer.compare(b.score, a.score));</code></pr
           {
            "s": "Comparator — это встроенный порядок самого объекта, как у строк",
            "a": false,
-           "why": "встроенный порядок — это Comparable. Comparator — отдельный судья, которого передают в sort."
+           "why": "встроенный порядок — это Comparable. Comparator — отдельный объект-сравниватель, который передают в sort."
           },
           {
            "s": "Передать Runnable в метод — значит сразу выполнить его",
@@ -386,7 +386,7 @@ Arrays.sort(players, (a, b) -&gt; Integer.compare(b.score, a.score));</code></pr
         <li>Обратный вызов: передаёшь в метод аргументом объект класса, реализующего интерфейс, а метод в нужный момент вызывает у него метод интерфейса.</li>
         <li><code>Comparator&lt;T&gt;</code>: <code>int compare(a, b)</code> — минус, ноль или плюс. <code>Arrays.sort(arr, компаратор)</code>.</li>
         <li><code>Integer.compare(x, y)</code> для чисел, <code>s1.compareTo(s2)</code> для строк; переставь аргументы — получишь обратный порядок.</li>
-        <li><code>Comparable</code> — встроенный порядок самого объекта, <code>Comparator</code> — судья со стороны, его передают в <code>sort</code>.</li>
+        <li><code>Comparable</code> — встроенный порядок самого объекта, <code>Comparator</code> — отдельный объект-сравниватель, его передают в <code>sort</code>.</li>
         <li><code>Runnable</code> — «работа на потом»: <code>void run()</code>.</li>
         <li>Анонимный класс <code>new Интерфейс() { … }</code> — объект безымянного класса прямо на месте. Интерфейсы с одним методом — функциональные, в модуле 14 анонимные классы для них заменят лямбды.</li>
       </ul>

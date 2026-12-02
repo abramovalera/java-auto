@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="wow">
     <div class="kicker">Модуль 9 · Урок 6</div>
     <h1>Что под капотом у System.out.println</h1>
-    <p class="lead">С первого дня ты пишешь <code>System.out.println("Hi")</code> как заклинание. Сегодня разберём его по кусочкам: какой класс, какое поле, какой объект, какой метод — и одним глазом посмотрим, что происходит дальше. А потом ты сам заглянешь внутрь JDK в IDEA.</p>
+    <p class="lead">С первого дня ты пишешь <code>System.out.println("Hi")</code>, не разбирая, из чего эта строка состоит. Сегодня разберём её по кусочкам: какой класс, какое поле, какой объект, какой метод — и одним глазом посмотрим, что происходит дальше. А потом ты сам заглянешь внутрь JDK в IDEA.</p>
     <div class="meta"><span>⏱ 25–30 минут</span><span>🔬 разбор по кусочкам</span><span>🐞 отладчик и Ctrl+B</span></div>
   </header>
 
@@ -57,10 +57,10 @@
 
   <!-- ШАГ 2 -->
   <section class="step">
-    <h2>Java — это гора готового кода</h2>
-    <p>Когда ты установил JDK, ты получил не только компилятор <code>javac</code> и JVM. Самая большая часть JDK — <b>стандартная библиотека</b>: тысячи готовых классов, которые за тридцать лет написали программисты Oracle и сообщества. <code>String</code>, <code>Math</code>, <code>Scanner</code>, <code>Arrays</code> — все они оттуда. Твой <code>HelloWorld</code> в пять строк стоит на вершине горы из миллионов строк чужого кода.</p>
+    <h2>Стандартная библиотека JDK</h2>
+    <p>Когда ты установил JDK, ты получил не только компилятор <code>javac</code> и JVM. Самая большая часть JDK — <b>стандартная библиотека</b>: тысячи готовых классов, которые за тридцать лет написали программисты Oracle и сообщества. <code>String</code>, <code>Math</code>, <code>Scanner</code>, <code>Arrays</code> — все они оттуда. Твой <code>HelloWorld</code> в пять строк опирается на миллионы строк готового кода.</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="JDK как библиотека: здание, отделы-пакеты, полки-классы, главы-методы; твой код — записка на вершине">
+      <svg class="wide" viewBox="0 0 760 330" role="img" aria-label="Устройство JDK: модули содержат пакеты, пакеты — классы, классы — методы; твой код опирается на них">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
         </defs>
@@ -68,45 +68,42 @@
         <text x="380" y="33" text-anchor="middle" class="d-title">✍️ твой код</text>
         <path d="M380 48 V64" class="d-arrow"/>
         <rect x="20" y="68" width="720" height="250" rx="16" class="d-soft"/>
-        <text x="380" y="94" text-anchor="middle" class="d-title">🏛️ Библиотека JDK: модуль java.base и ещё ~70 модулей</text>
+        <text x="380" y="94" text-anchor="middle" class="d-title">📚 Стандартная библиотека JDK: модуль java.base и ещё ~70 модулей</text>
 
         <rect x="40" y="110" width="220" height="190" rx="12" class="d-blue"/>
-        <text x="150" y="136" text-anchor="middle" class="d-title">отдел java.lang</text>
-        <text x="56" y="164" class="d-small">полки (классы):</text>
+        <text x="150" y="136" text-anchor="middle" class="d-title">пакет java.lang</text>
+        <text x="56" y="164" class="d-small">классы:</text>
         <text x="56" y="188" class="d-mono-ink">System</text>
         <text x="56" y="210" class="d-mono-ink">String  Math</text>
         <text x="56" y="232" class="d-mono-ink">Integer  Object</text>
-        <text x="56" y="262" class="d-small">главы (методы):</text>
+        <text x="56" y="262" class="d-small">методы:</text>
         <text x="56" y="284" class="d-mono-ink">Math.max, length()…</text>
 
         <rect x="270" y="110" width="220" height="190" rx="12" class="d-teal"/>
-        <text x="380" y="136" text-anchor="middle" class="d-title">отдел java.io</text>
-        <text x="286" y="164" class="d-small">полки (классы):</text>
+        <text x="380" y="136" text-anchor="middle" class="d-title">пакет java.io</text>
+        <text x="286" y="164" class="d-small">классы:</text>
         <text x="286" y="188" class="d-mono-ink">PrintStream</text>
         <text x="286" y="210" class="d-mono-ink">FileOutputStream</text>
         <text x="286" y="232" class="d-mono-ink">BufferedWriter …</text>
-        <text x="286" y="262" class="d-small">главы (методы):</text>
+        <text x="286" y="262" class="d-small">методы:</text>
         <text x="286" y="284" class="d-mono-ink">println, write…</text>
 
         <rect x="500" y="110" width="220" height="190" rx="12" class="d-violet"/>
-        <text x="610" y="136" text-anchor="middle" class="d-title">отдел java.util</text>
-        <text x="516" y="164" class="d-small">полки (классы):</text>
+        <text x="610" y="136" text-anchor="middle" class="d-title">пакет java.util</text>
+        <text x="516" y="164" class="d-small">классы:</text>
         <text x="516" y="188" class="d-mono-ink">Scanner</text>
         <text x="516" y="210" class="d-mono-ink">Arrays  Random</text>
         <text x="516" y="232" class="d-mono-ink">ArrayList …</text>
-        <text x="516" y="262" class="d-small">главы (методы):</text>
+        <text x="516" y="262" class="d-small">методы:</text>
         <text x="516" y="284" class="d-mono-ink">nextInt, sort…</text>
       </svg>
-      <figcaption>Модуль — крыло здания, пакет — отдел, класс — книга на полке, метод — глава в книге.</figcaption>
+      <figcaption>Модуль содержит пакеты, пакет — классы, класс — методы.</figcaption>
     </figure>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: городская библиотека</span>
-      <p>Тебе нужен рецепт пирога — ты не пишешь кулинарную книгу с нуля, а идёшь в отдел «Кулинария», находишь книгу и открываешь нужную главу. Программист так же: нужно напечатать текст — идёт в «отдел» <code>java.io</code>, берёт «книгу» <code>PrintStream</code> и «главу» <code>println</code>. Знать наизусть все книги не нужно, нужно уметь <b>искать</b> и <b>читать</b>.</p>
-    </div>
+    <p>Нужно напечатать текст — берём готовый класс <code>PrintStream</code> из пакета <code>java.io</code> и его метод <code>println</code>, а не пишем вывод с нуля. Знать наизусть все классы не нужно: нужно уметь <b>найти</b> нужный класс и метод и <b>прочитать</b> его код и описание.</p>
     <p>И главное: эта библиотека — не чёрный ящик. Её исходный код лежит у тебя на компьютере, и его можно открыть и прочитать, как свой.</p>
     <ol class="steps">
       <li>В IDEA открой панель <b>Project</b> (<kbd>Alt</kbd>+<kbd>1</kbd>) и прокрути в самый низ — там узел <b>External Libraries</b>.</li>
-      <li>Раскрой <b>&lt; 21 &gt;</b> (твой JDK) → <b>java.base</b> → <b>java</b> → <b>lang</b>. Перед тобой полки отдела java.lang: <code>Math</code>, <code>String</code>, <code>System</code>…</li>
+      <li>Раскрой <b>&lt; 21 &gt;</b> (твой JDK) → <b>java.base</b> → <b>java</b> → <b>lang</b>. Перед тобой классы пакета java.lang: <code>Math</code>, <code>String</code>, <code>System</code>…</li>
       <li>Дважды щёлкни по <code>System</code> — откроется настоящий исходник класса, тот самый, что работает в каждой Java-программе мира.</li>
     </ol>
     <div data-widget="ide" id="shot-external-libs">
@@ -141,7 +138,7 @@
   <!-- ШАГ 3 -->
   <section class="step">
     <h2>Разбираем строку по кусочкам</h2>
-    <p>Теперь ты знаешь всё, чтобы прочитать заклинание. В нём ровно четыре детали, и каждую ты уже проходил в этом модуле:</p>
+    <p>Теперь ты знаешь всё, чтобы прочитать эту строку. В ней ровно четыре детали, и каждую ты уже проходил в этом модуле:</p>
     <figure class="fig">
       <svg class="wide" viewBox="0 0 760 300" role="img" aria-label="System.out.println(&quot;Hi&quot;): System — класс из java.lang; out — static-поле, ссылка на объект PrintStream; println — метод этого объекта; Hi — аргумент">
         <rect x="20" y="20" width="720" height="62" rx="14" class="d-code"/>
@@ -221,7 +218,7 @@ public class LongHand {
       </script>
     </div>
     <div class="annot">
-      <div class="annot-row"><code>PrintStream console = System.out;</code><div><p>Объявляем переменную <code>console</code> типа <code>PrintStream</code> и инициализируем её ссылкой из static-поля <code>System.out</code> — как <code>Cat same = murzik;</code>. Нового объекта не создали: <code>console</code> и <code>System.out</code> — два номерка от одного «пальто».</p></div></div>
+      <div class="annot-row"><code>PrintStream console = System.out;</code><div><p>Объявляем переменную <code>console</code> типа <code>PrintStream</code> и инициализируем её ссылкой из static-поля <code>System.out</code> — как <code>Cat same = murzik;</code>. Нового объекта не создали: <code>console</code> и <code>System.out</code> — две ссылки на один объект.</p></div></div>
       <div class="annot-row"><code>console.println("Hi");</code><div><p>Вызов метода <code>println</code> у объекта, на который ссылается <code>console</code>, с аргументом <code>"Hi"</code>. Внутри <code>println</code> this указывает на тот же объект, что и <code>System.out</code>.</p></div></div>
       <div class="annot-row"><code>java.lang.System</code><div><p>Полное имя класса: пакет + имя. Можно, но никто так не пишет — java.lang подключён сам.</p></div></div>
     </div>
@@ -288,7 +285,7 @@ public final class System {
       <div class="annot-row"><code>public void println(String x)</code><div><p>Обычный метод объекта: <code>public</code>, без <code>static</code>, ничего не возвращает. Ты сам пишешь такие с урока 9.2.</p></div></div>
       <div class="annot-row"><code>print(x); newLine();</code><div><p><b>println = print + перевод строки</b> — отсюда и «ln» в названии (от line, «строка»). Сам println ничего не рисует: он вызывает другие методы этого же объекта.</p></div></div>
     </div>
-    <p>Видишь узор? Каждый метод делает чуть-чуть и <b>вызывает следующий</b>. <code>println</code> → <code>print</code> → <code>write</code> → … Куда ведёт эта лестница — на следующем шаге.</p>
+    <p>Видишь закономерность? Каждый метод делает чуть-чуть и <b>вызывает следующий</b>. <code>println</code> → <code>print</code> → <code>write</code> → … Куда ведёт эта цепочка вызовов — на следующем шаге.</p>
     <details class="curious">
       <summary>🔎 Для любопытных: настоящий код println в JDK 21</summary>
 <pre data-file="PrintStream.java (JDK 21)"><code class="java">public void println(String x) {
@@ -338,20 +335,17 @@ public final class System {
         <rect x="638" y="30" width="112" height="80" rx="12" class="d-green"/>
         <text x="694" y="64" text-anchor="middle" class="d-title">IDEA</text>
         <text x="694" y="88" text-anchor="middle" class="d-small">панель Run</text>
-        <text x="380" y="138" text-anchor="middle" class="d-small">каждый этаж вызывает метод следующего и ждёт, пока тот закончит</text>
+        <text x="380" y="138" text-anchor="middle" class="d-small">каждый уровень вызывает метод следующего и ждёт, пока тот закончит</text>
       </svg>
       <figcaption>Одна строка твоего кода — цепочка вызовов методов разных объектов. Ровно такую цепочку ты сам построишь в уроке 9.7.</figcaption>
     </figure>
-    <p>Почему бы не сделать один метод «напечатай», который сразу зовёт ОС? Потому что у каждого этажа <b>своя работа</b>, и каждый класс делает только её. Это главный принцип хорошего кода: <b>одна ответственность на класс</b>.</p>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: отправка письма</span>
-      <p>Ты пишешь письмо и отдаёшь секретарю (<code>println</code>). Переводчик переводит его на язык адресата (буквы → байты). Письма складывают в мешок, пока он не наполнится, — гонять курьера ради одной открытки дорого. Курьер везёт мешок на почтамт (операционная система), а почтальон кладёт письмо в ящик получателю (IDEA). Ты при этом знаешь только секретаря.</p>
-    </div>
-    <p>Это устройство даёт свободу: поменяй нижний этаж — и тот же <code>println</code> будет писать не в консоль, а в файл. В модуле 15 ты так и сделаешь.</p>
-    <div class="say" data-mood="cool"><p>Запоминать этажи наизусть не нужно. Главное: <code>System.out.println</code> — это обычный вызов метода у объекта, а за ним стоит цепочка других объектов. Если интересно, как именно буквы «Hi» превращаются в байты и доходят до ОС, — загляни в блок «для любопытных».</p></div>
+    <p>Почему бы не сделать один метод «напечатай», который сразу зовёт ОС? Потому что у каждого уровня <b>своя работа</b>, и каждый класс делает только её. Это главный принцип хорошего кода: <b>одна ответственность на класс</b>.</p>
+    <p>Твой код при этом знает только про <code>println</code>: как буквы превращаются в байты, где они копятся и как попадают в операционную систему, от него скрыто.</p>
+    <p>Это устройство даёт свободу: поменяй нижний уровень — и тот же <code>println</code> будет писать не в консоль, а в файл. В модуле 15 ты так и сделаешь.</p>
+    <div class="say" data-mood="cool"><p>Запоминать уровни наизусть не нужно. Главное: <code>System.out.println</code> — это обычный вызов метода у объекта, а за ним стоит цепочка других объектов. Если интересно, как именно буквы «Hi» превращаются в байты и доходят до ОС, — загляни в блок «для любопытных».</p></div>
     <details class="curious">
-      <summary>🔎 Для любопытных: весь путь строки «Hi» по этажам JDK</summary>
-      <p>Ниже — упрощённый код нескольких классов JDK, собранный в одну ленту. Мы выбросили всё лишнее (проверки, блокировки, обработку ошибок), но <b>имена классов, методов и порядок вызовов — настоящие, из JDK 21</b>. Жми «Шаг ▶» и следи за стеком: он растёт этаж за этажом. Справа в «куче» — объекты, из которых собран <code>System.out</code>.</p>
+      <summary>🔎 Для любопытных: весь путь строки «Hi» по уровням JDK</summary>
+      <p>Ниже — упрощённый код нескольких классов JDK, собранный в одну ленту. Мы выбросили всё лишнее (проверки, блокировки, обработку ошибок), но <b>имена классов, методов и порядок вызовов — настоящие, из JDK 21</b>. Жми «Шаг ▶» и следи за стеком: он растёт уровень за уровнем. Справа в «куче» — объекты, из которых собран <code>System.out</code>.</p>
       <div data-widget="trace" id="trace-m09-06-println">
         <script type="application/json">
         { "title": "Путь строки «Hi» от println до операционной системы",
@@ -364,10 +358,10 @@ public final class System {
               "note": "Сначала Java вычисляет <code>System.out</code>: берёт из static-поля класса System ссылку на объект #1. Потом вызывает у #1 метод <code>println(\"Hi\")</code>. Посмотри на кучу: #1 держит ссылки на #2, #3, #4, а #4 — на #5. Это и есть «начинка» System.out." },
             { "line": 5, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Этаж 2: фрейм <code>println</code>. this → #1, то есть System.out. Параметр x = \"Hi\". Твой main ждёт внизу." },
+              "note": "Уровень 2: фрейм <code>println</code>. this → #1, то есть System.out. Параметр x = \"Hi\". Твой main ждёт внизу." },
             { "line": 9, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"Hi\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Этаж 3: <code>writeln</code>. Первым делом буквы H и i копируются в буфер объекта #2 (BufferedWriter). На экране ещё <b>ничего нет</b> — буквы пока просто лежат в памяти." },
+              "note": "Уровень 3: <code>writeln</code>. Первым делом буквы H и i копируются в буфер объекта #2 (BufferedWriter). На экране ещё <b>ничего нет</b> — буквы пока просто лежат в памяти." },
             { "line": 10, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"Hi\\n\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
               "note": "Вот он, «ln» из println: в буфер дописан символ перевода строки <code>\\n</code>. Теперь там три символа." },
@@ -376,11 +370,11 @@ public final class System {
               "note": "Буфер #2 сброшен: символы переехали в #3 (OutputStreamWriter). Его работа — перевести символы в байты." },
             { "line": 22, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Этаж 4: <code>charOut.flushBuffer()</code>. Компьютер хранит и передаёт не буквы, а <b>байты</b> — числа от 0 до 255. По таблице UTF-8: H = 72, i = 105, перевод строки = 10. Этим занимается объект StreamEncoder внутри #3." },
+              "note": "Уровень 4: <code>charOut.flushBuffer()</code>. Компьютер хранит и передаёт не буквы, а <b>байты</b> — числа от 0 до 255. По таблице UTF-8: H = 72, i = 105, перевод строки = 10. Этим занимается объект StreamEncoder внутри #3." },
             { "line": 15, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } } ],
               "vars": { "len": "3" }, "ask": ["len"],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Сюрприз, этаж 5: байты отдаются <b>обратно в PrintStream</b>, в его метод <code>write(byte[], …)</code> — this снова #1! Сколько байтов? H, i и перевод строки: len = 3." },
+              "note": "Сюрприз, уровень 5: байты отдаются <b>обратно в PrintStream</b>, в его метод <code>write(byte[], …)</code> — this снова #1! Сколько байтов? H, i и перевод строки: len = 3." },
             { "line": 16, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[72, 105, 10]", "count": "3" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
               "note": "Байты легли в буфер объекта #4 (BufferedOutputStream). И снова на экране пусто: буфер копит байты, чтобы реже беспокоить операционную систему." },
@@ -389,17 +383,17 @@ public final class System {
               "note": "Но у System.out включён <code>autoFlush</code> — «сбрасывай сразу». Поэтому PrintStream велит буферу: <code>out.flush()</code> — отправляй немедленно." },
             { "line": 28, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } }, { "frame": "BufferedOutputStream.flush", "vars": { "this": "→#4" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[72, 105, 10]", "count": "3" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Этаж 6: <code>BufferedOutputStream.flush</code>, this → #4." },
+              "note": "Уровень 6: <code>BufferedOutputStream.flush</code>, this → #4." },
             { "line": 31, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } }, { "frame": "BufferedOutputStream.flush", "vars": { "this": "→#4" } }, { "frame": "BufferedOutputStream.flushBuffer", "vars": { "this": "→#4" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[72, 105, 10]", "count": "3" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Этаж 7: <code>flushBuffer</code> отдаёт все накопленные байты своему <code>out</code> — объекту #5, FileOutputStream." },
+              "note": "Уровень 7: <code>flushBuffer</code> отдаёт все накопленные байты своему <code>out</code> — объекту #5, FileOutputStream." },
             { "line": 37, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } }, { "frame": "BufferedOutputStream.flush", "vars": { "this": "→#4" } }, { "frame": "BufferedOutputStream.flushBuffer", "vars": { "this": "→#4" } }, { "frame": "FileOutputStream.write", "vars": { "this": "→#5", "len": "3" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[72, 105, 10]", "count": "3" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "Этаж 8: <code>FileOutputStream.write</code>. Этот класс умеет одно: отдавать байты в «файл» по номеру. Номер 1 — это стандартный вывод программы (stdout)." },
+              "note": "Уровень 8: <code>FileOutputStream.write</code>. Этот класс умеет одно: отдавать байты в «файл» по номеру. Номер 1 — это стандартный вывод программы (stdout)." },
             { "line": 39, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } }, { "frame": "BufferedOutputStream.flush", "vars": { "this": "→#4" } }, { "frame": "BufferedOutputStream.flushBuffer", "vars": { "this": "→#4" } }, { "frame": "FileOutputStream.write", "vars": { "this": "→#5", "len": "3" } }, { "frame": "FileOutputStream.writeBytes", "vars": { "this": "→#5", "len": "3" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[72, 105, 10]", "count": "3" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
               "out": "Hi\n",
-              "note": "Дно, этаж 9: <code>writeBytes</code> помечен словом <b>native</b> — у него нет тела на Java. Он написан на языке C внутри самой JVM и просит <b>операционную систему</b> записать 3 байта в вывод номер 1 (системный вызов <code>WriteFile</code> в Windows, <code>write</code> в Linux и macOS). ОС передаёт байты IDEA, а IDEA рисует буквы «Hi» в панели Run. Только сейчас текст появился!" },
+              "note": "Дно, уровень 9: <code>writeBytes</code> помечен словом <b>native</b> — у него нет тела на Java. Он написан на языке C внутри самой JVM и просит <b>операционную систему</b> записать 3 байта в вывод номер 1 (системный вызов <code>WriteFile</code> в Windows, <code>write</code> в Linux и macOS). ОС передаёт байты IDEA, а IDEA рисует буквы «Hi» в панели Run. Только сейчас текст появился!" },
             { "line": 32, "stack": [ { "frame": "main", "vars": {} }, { "frame": "PrintStream.println", "vars": { "this": "→#1", "x": "\"Hi\"" } }, { "frame": "PrintStream.writeln", "vars": { "this": "→#1", "s": "\"Hi\"" } }, { "frame": "OutputStreamWriter.flushBuffer", "vars": { "this": "→#3", "bytes": "[72, 105, 10]" } }, { "frame": "PrintStream.write", "vars": { "this": "→#1", "buf": "[72, 105, 10]", "off": "0", "len": "3" } }, { "frame": "BufferedOutputStream.flush", "vars": { "this": "→#4" } }, { "frame": "BufferedOutputStream.flushBuffer", "vars": { "this": "→#4" } } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
               "note": "Обратный путь. Два верхних фрейма сняты, и в <code>flushBuffer</code> выполняется следующая строка: <code>count = 0</code> — буфер пуст, можно копить заново." },
@@ -408,11 +402,11 @@ public final class System {
               "note": "Фреймы снимаются по одному (LIFO!), и мы снова в <code>writeln</code>, на строке 13. Ещё один <code>out.flush()</code> «на всякий случай» — буфер уже пуст, работы нет." },
             { "line": 2, "stack": [ { "frame": "main", "vars": {} } ],
               "heap": [ { "id": "System", "label": "класс, static-поля", "fields": { "out": "→ #1", "err": "→ другой PrintStream", "in": "→ InputStream" } }, { "id": "#1", "label": "PrintStream (System.out)", "fields": { "textOut": "→ #2", "charOut": "→ #3", "out": "→ #4", "autoFlush": "true" } }, { "id": "#2", "label": "BufferedWriter", "fields": { "буфер": "\"\"" } }, { "id": "#3", "label": "OutputStreamWriter", "fields": { "кодировка": "UTF-8", "символы": "\"\"" } }, { "id": "#4", "label": "BufferedOutputStream", "fields": { "buf": "[ ]", "count": "0" } }, { "id": "#5", "label": "FileOutputStream", "fields": { "fd": "1 (stdout)" } } ],
-              "note": "println вернулся в твой main. Итог: одна строка твоего кода — 9 этажей стека, 5 объектов, перевод символов в байты, два буфера и вызов операционной системы. И всё это за миллионные доли секунды." }
+              "note": "println вернулся в твой main. Итог: одна строка твоего кода — 9 уровней стека, 5 объектов, перевод символов в байты, два буфера и вызов операционной системы. И всё это за миллионные доли секунды." }
           ] }
         </script>
       </div>
-      <p><b>Честно про упрощение.</b> В настоящем JDK 21 этажей ещё больше — шестнадцать. Между нашими добавятся служебные методы вроде <code>implWriteln</code>, <code>implWrite</code>, <code>StreamEncoder.implFlushBuffer</code>. Вот настоящий стек в момент, когда байты уходят в операционную систему (снят на Temurin 21.0.13; сверху — вершина, снизу — твой main; жирным — этажи из тренажёра):</p>
+      <p><b>Честно про упрощение.</b> В настоящем JDK 21 уровней ещё больше — шестнадцать. Между нашими добавятся служебные методы вроде <code>implWriteln</code>, <code>implWrite</code>, <code>StreamEncoder.implFlushBuffer</code>. Вот настоящий стек в момент, когда байты уходят в операционную систему (снят на Temurin 21.0.13; сверху — вершина, снизу — твой main; жирным — уровни из тренажёра):</p>
 <pre class="terminal"><span class="out"><b>FileOutputStream.writeBytes</b>        ← native, дальше ОС
 <b>FileOutputStream.write</b>
 <b>BufferedOutputStream.flushBuffer</b>
@@ -430,9 +424,9 @@ PrintStream.implWriteln
 <b>PrintStream.println</b>
 <b>Hello.main</b></span></pre>
       <p>Классов здесь всего пять (PrintStream, OutputStreamWriter, StreamEncoder, BufferedOutputStream, FileOutputStream), а методов — пятнадцать. Метод на самом дне, <code>writeBytes</code>, помечен словом <code>native</code>: у него нет тела на Java, он написан на языке C внутри JVM и обращается к операционной системе.</p>
-      <p>Вот за что отвечает каждый этаж:</p>
+      <p>Вот за что отвечает каждый уровень:</p>
       <figure class="fig">
-        <svg class="wide" viewBox="0 0 760 470" role="img" aria-label="Этажи вывода: твой код, PrintStream, BufferedWriter, OutputStreamWriter, BufferedOutputStream, FileOutputStream, native-код JVM, операционная система, консоль IDEA">
+        <svg class="wide" viewBox="0 0 760 470" role="img" aria-label="Уровни вывода: твой код, PrintStream, BufferedWriter, OutputStreamWriter, BufferedOutputStream, FileOutputStream, native-код JVM, операционная система, консоль IDEA">
           <rect x="20" y="10" width="260" height="42" rx="10" class="d-accent"/>
           <text x="34" y="37" class="d-mono-ink">Hello.main</text>
           <text x="300" y="30" class="d-text">Твой код: «напечатай Hi»</text>
@@ -478,9 +472,9 @@ PrintStream.implWriteln
           <text x="300" y="430" class="d-text">Читает байты и рисует буквы</text>
           <text x="300" y="446" class="d-small">снова UTF-8 → символы → пиксели шрифта на экране</text>
         </svg>
-        <figcaption>Сверху вниз — от «что сделать» к «как именно сделать». Каждый этаж знает только про соседа снизу.</figcaption>
+        <figcaption>Сверху вниз — от «что сделать» к «как именно сделать». Каждый уровень знает только про соседа снизу.</figcaption>
       </figure>
-      <p><b>Кракозябры.</b> Если программа закодировала текст в UTF-8, а консоль читает байты как другую кодировку (например, старую Windows-1251), «Привет» превращается в «РџСЂРёРІРµС‚». Ломается этаж «символы → байты» или обратный ему в консоли. Поэтому сервер курса запускает твою программу с параметром <code>-Dstdout.encoding=UTF-8</code> — он настраивает именно этот этаж.</p>
+      <p><b>Кракозябры.</b> Если программа закодировала текст в UTF-8, а консоль читает байты как другую кодировку (например, старую Windows-1251), «Привет» превращается в «РџСЂРёРІРµС‚». Ломается уровень «символы → байты» или обратный ему в консоли. Поэтому сервер курса запускает твою программу с параметром <code>-Dstdout.encoding=UTF-8</code> — он настраивает именно этот уровень.</p>
       <p><b>Миллион println.</b> У System.out включён autoFlush («отправлять сразу»), поэтому <b>каждый</b> println доходит до операционной системы. Если печатать миллион строк в цикле, программа будет заметно тормозить именно на вызовах ОС. Профессиональный приём — собрать текст в <code>StringBuilder</code> (модуль 8) и напечатать одним println.</p>
     </details>
   </section>
@@ -550,13 +544,13 @@ PrintStream.implWriteln
         <tr><td><kbd>F7</kbd> Step Into</td><td>зайти внутрь метода на этой строке (кроме отфильтрованных классов JDK)</td></tr>
         <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F7</kbd> Force Step Into</td><td>зайти внутрь в любом случае, даже в JDK</td></tr>
         <tr><td><kbd>Shift</kbd>+<kbd>F7</kbd> Smart Step Into</td><td>если в строке несколько вызовов, например <code>println(cat.getName())</code>, — выбрать, в какой заходить</td></tr>
-        <tr><td><kbd>Shift</kbd>+<kbd>F8</kbd> Step Out</td><td>доработать текущий метод и выйти на этаж выше</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>F8</kbd> Step Out</td><td>доработать текущий метод и выйти на уровень выше</td></tr>
         <tr><td><kbd>F9</kbd> Resume</td><td>продолжить до следующей точки останова или до конца</td></tr>
       </table>
     </div>
     <details class="curious">
       <summary>🔎 Для любопытных: спуститься отладчиком до самого дна</summary>
-      <p>Чтобы спускаться дальше обычной <kbd>F7</kbd>, временно отключи фильтр: <b>File → Settings → Build, Execution, Deployment → Debugger → Stepping</b> → сними галочку <b>Do not step into the classes</b>. Теперь <kbd>F7</kbd> ведёт по каждой ступеньке: writeln, implWriteln, write, … Через десяток нажатий ты окажешься в <code>FileOutputStream.write</code>. <b>После эксперимента верни галочку на место.</b></p>
+      <p>Чтобы спускаться дальше обычной <kbd>F7</kbd>, временно отключи фильтр: <b>File → Settings → Build, Execution, Deployment → Debugger → Stepping</b> → сними галочку <b>Do not step into the classes</b>. Теперь <kbd>F7</kbd> заходит в каждый метод цепочки: writeln, implWriteln, write, … Через десяток нажатий ты окажешься в <code>FileOutputStream.write</code>. <b>После эксперимента верни галочку на место.</b></p>
       <figure class="fig">
         <svg class="wide" viewBox="0 0 760 360" role="img" aria-label="Схема панели Debug в IDEA: кнопки шагов, список фреймов стека слева, переменные справа">
           <rect x="10" y="10" width="740" height="340" rx="14" class="d-box"/>
@@ -633,7 +627,7 @@ class Bomb {
                    { "n": 2, "target": "link-1", "text": "Вершина стека — твой код: <b>Boom.java:10</b>, строка с <code>throw</code>" },
                    { "n": 3, "target": "link-3", "text": "Середина — код JDK: строки начинаются с <code>java.base/</code>. Ссылки тоже кликабельны — откроют исходник JDK" },
                    { "n": 4, "target": "link-4", "text": "Дно стека — твой <code>main</code>, строка 4: отсюда всё началось" } ],
-        "caption": "Stack trace «бутербродом»: твой код — JDK — твой код" }
+        "caption": "Stack trace: твой код — JDK — твой код" }
       </script>
     </div>
     <p>Читаем снизу вверх — в порядке вызовов:</p>
@@ -643,7 +637,7 @@ class Bomb {
       <li><b>at java.base/java.lang.String.valueOf(…)</b> — println(Object) первым делом вызывает <code>String.valueOf(x)</code>, чтобы получить текст.</li>
       <li><b>at Bomb.toString(Boom.java:10)</b> — а valueOf вызвал метод <code>toString</code> у нашего объекта. Тут исключение и выбросилось. Вершина стека.</li>
     </ol>
-    <p>Твой код в этом следе — <b>сверху и снизу</b>, а JDK — <b>в середине</b>, как начинка в бутерброде. Номера строк JDK (4454, 1187) у тебя могут быть другими: они зависят от точной версии JDK.</p>
+    <p>Твой код в этом следе — <b>сверху и снизу</b>, а JDK — <b>в середине</b>. Номера строк JDK (4454, 1187) у тебя могут быть другими: они зависят от точной версии JDK.</p>
     <div class="callout fact">
       <span class="callout-title">Главное правило чтения stack trace</span>
       <p>Ищи первые сверху строки <b>без</b> <code>java.base/</code> и других чужих пакетов — это твой код, ошибка почти наверняка там. Код JDK и библиотек проверен миллионами людей. В большом проекте след выглядит так же, только длиннее: сверху — твой класс, в середине — десятки строк библиотек, внизу — твой main.</p>

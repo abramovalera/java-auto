@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 8 · Урок 5</div>
     <h1>StringBuilder: изменяемая строка</h1>
-    <p class="lead">Строки неизменяемы, и склейка в цикле каждый раз создаёт новую. Для сборки текста по кусочкам в Java есть специальный «черновик» — <code>StringBuilder</code>. Узнаем, зачем он, как им пользоваться и во сколько раз он быстрее.</p>
+    <p class="lead">Строки неизменяемы, и склейка в цикле каждый раз создаёт новую. Для сборки текста по кусочкам в Java есть изменяемая строка — <code>StringBuilder</code>. Узнаем, зачем он, как им пользоваться и во сколько раз он быстрее.</p>
     <div class="meta"><span>⏱ 20 минут</span><span>🧠 память по шагам</span><span>⚡ скорость</span></div>
   </header>
 
@@ -54,17 +54,14 @@
         ] }
       </script>
     </div>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: переписывать письмо начисто</span>
-      <p>Представь, что после каждого нового слова ты берёшь чистый лист и <b>переписываешь всё письмо заново</b> плюс одно слово. Первые строчки — быстро. На сотой странице ты уже переписываешь роман ради одной запятой. Так работает <code>result = result + c</code> в цикле.</p>
-    </div>
+    <p>Каждая склейка <code>result = result + c</code> копирует <b>весь уже собранный текст</b> в новый объект и добавляет один символ. Чем длиннее строка, тем дольше каждое копирование.</p>
   </section>
 
   <!-- ШАГ 3 -->
   <section class="step">
-    <h2>StringBuilder — черновик, который можно дописывать</h2>
+    <h2>StringBuilder — изменяемая строка</h2>
     <p><code>StringBuilder</code> («строитель строк») — это <b>изменяемая</b> строка. Внутри у него массив символов с запасом места. Вызов метода <code>append</code> дописывает аргумент в конец <b>того же</b> объекта — без копирования всего текста.</p>
-<pre data-file="BuilderDemo.java"><code class="java">StringBuilder sb = new StringBuilder();   // пустой черновик
+<pre data-file="BuilderDemo.java"><code class="java">StringBuilder sb = new StringBuilder();   // пустой StringBuilder
 sb.append("Привет");                      // дописали строку
 sb.append(", ");
 sb.append("мир").append('!');             // можно цепочкой — и char тоже
@@ -178,7 +175,7 @@ System.out.println(sb.indexOf("Java")); // 5</code></pre>
       <p>У String «изменяющие» методы возвращают новую строку — <b>возвращаемое значение надо присвоить</b>. У StringBuilder методы меняют сам объект — <b>присваивать не нужно</b>. Если перепутать в одну сторону, изменения потеряются; в другую — ничего страшного, просто лишний код.</p>
     </div>
     <details class="curious">
-      <summary>🔎 Для любопытных: StringBuffer — старший брат</summary>
+      <summary>🔎 Для любопытных: StringBuffer</summary>
       <p>Есть ещё класс <code>StringBuffer</code> с теми же методами. Он старше (Java 1.0) и безопасен при работе из нескольких потоков одновременно, но из-за этого медленнее. В обычном коде берут <code>StringBuilder</code>. На собеседовании иногда спрашивают «String vs StringBuilder vs StringBuffer» — ответ: неизменяемая / изменяемая быстрая / изменяемая потокобезопасная. Про потоки — модуль 16.</p>
     </details>
   </section>
@@ -188,7 +185,7 @@ System.out.println(sb.indexOf("Java")); // 5</code></pre>
     <h2>Собери сам</h2>
     <p>Программа печатает числа от 1 до n через запятую: <code>1, 2, 3, 4, 5</code> — без запятой в конце. Собери её.</p>
     <div data-widget="parsons" id="parsons-m08-05-list" data-code data-title="Числа через запятую" data-icon="🧱"
-         data-hint="Объявление черновика — до цикла. Запятую ставим перед каждым числом, кроме первого. Печатаем после цикла."
+         data-hint="Объявление StringBuilder — до цикла. Запятую ставим перед каждым числом, кроме первого. Печатаем после цикла."
          data-success="🎉 Верно! «Запятая перед каждым, кроме первого» — классический приём против лишней запятой в конце.">
       <script type="text/plain">
 int n = 5;
@@ -221,7 +218,7 @@ System.out.println(sb.toString());
         },
         {
          "type": "predict",
-         "q": "Строка vs черновик: что выведет?",
+         "q": "String и StringBuilder: что выведет?",
          "code": "String s = \"ab\";\ns.concat(\"c\");\nStringBuilder sb = new StringBuilder(\"ab\");\nsb.append(\"c\");\nSystem.out.println(s + \" \" + sb);",
          "answer": "ab abc",
          "why": "Вызов <code>concat</code> (склейка, как <code>+</code>, урок 8.3) у String вернул новую строку «abc», а возвращаемое значение потеряли. Вызов <code>append</code> у StringBuilder изменил сам объект."
@@ -268,7 +265,7 @@ System.out.println(sb.toString());
           "sb.append(\"c\");",
           "System.out.println(sb);"
          ],
-         "why": "Объявить переменную и создать черновик → вызывать append по порядку → передать sb в println."
+         "why": "Объявить переменную и создать StringBuilder → вызывать append по порядку → передать sb в println."
         }
        ]
       }

@@ -139,11 +139,8 @@ System.out.println(a.equals(b));</code></pre>
       <summary>Предскажи вывод, если в Point нет своего equals</summary>
       <p><b>false и false.</b> <code>==</code> сравнивает ссылки — объектов два. А <code>equals</code> из Object устроен так же, как <code>==</code>. Чтобы точки с одинаковыми координатами считались равными, equals надо <b>переопределить</b>.</p>
     </details>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: две одинаковые книги</span>
-      <p>У тебя и у друга по экземпляру «Гарри Поттера» одного издания. «Это одна и та же книга?» — нет, два физических экземпляра (<code>==</code> → false). «Это одинаковые книги?» — да, текст тот же (<code>equals</code> → true). Что считать «одинаковым», решаешь ты, когда пишешь equals: для книги — название и издание, а не цвет закладки.</p>
-    </div>
-    <p>Рецепт equals, который пишут почти все (и генерирует IDEA):</p>
+    <p>Что считать «одинаковым», решаешь ты, когда пишешь <code>equals</code>: выбираешь, какие поля сравнивать. Для точки — <code>x</code> и <code>y</code>.</p>
+    <p>Шаблон equals, который пишут почти все (и генерирует IDEA):</p>
 <pre data-file="Point.java"><code class="java">class Point {
     private final int x;
     private final int y;
@@ -190,61 +187,57 @@ System.out.println(a.equals(b));</code></pre>
       <tr><td><code>StringBuilder</code></td><td><b>ссылки</b> — не переопределён!</td><td><code>sb1.toString().equals(sb2.toString())</code></td></tr>
     </table></div>
       <p><code>new StringBuilder("ок").equals(new StringBuilder("ок"))</code> — <b>false</b>, а <code>Arrays.equals(new int[]{1}, new int[]{1})</code> — <b>true</b>. Обе ловушки любят на собеседованиях.</p>
-      <p><b>Где equals вызывают за тебя.</b> Списки (модуль 13) внутри вызывают <code>equals</code>: <code>list.contains(x)</code>, <code>list.indexOf(x)</code>, <code>list.remove(x)</code>. Ищешь в корзине свой объект <code>new Product("Хлеб", 50)</code>, а у <code>Product</code> нет переопределённого <code>equals</code> — <code>contains</code> вернёт <code>false</code>, даже если такой товар в корзине лежит. Решения: переопределить <code>equals</code> или сделать класс <code>record</code>.</p>
+      <p><b>Где equals вызывают за тебя.</b> Списки (модуль 13) внутри вызывают <code>equals</code>: <code>list.contains(x)</code>, <code>list.indexOf(x)</code>, <code>list.remove(x)</code>. Ищешь в корзине покупок свой объект <code>new Product("Хлеб", 50)</code>, а у <code>Product</code> нет переопределённого <code>equals</code> — <code>contains</code> вернёт <code>false</code>, даже если такой товар в корзине лежит. Решения: переопределить <code>equals</code> или сделать класс <code>record</code>.</p>
     </details>
   </section>
 
   <!-- ШАГ 5 -->
   <section class="step">
-    <h2>hashCode: номер полки</h2>
+    <h2>hashCode: номер корзины</h2>
     <p>Самая важная и самая непонятная часть. Разберём медленно.</p>
     <p><b>hashCode</b> — это целое число, которое метод <code>hashCode()</code> вычисляет из полей объекта («считает про себя»). Зачем? Ради скорости поиска. В модуле 13 будут <code>HashMap</code> и <code>HashSet</code> — коллекции, которые находят элемент среди миллиона почти мгновенно. Они делают это в два шага:</p>
     <ol class="steps">
-      <li>Вызывают у объекта метод <code>hashCode()</code> и по возвращённому числу выбирают <b>полку</b> (по-научному — «корзину», bucket).</li>
-      <li>На этой полке перебирают немногих соседей и сравнивают их через <code>equals</code>.</li>
+      <li>Вызывают у объекта метод <code>hashCode()</code> и по возвращённому числу выбирают <b>корзину</b> (bucket) — группу элементов с подходящим числом.</li>
+      <li>В этой корзине перебирают немногих соседей и сравнивают их через <code>equals</code>.</li>
     </ol>
-    <div class="callout analogy">
-      <span class="callout-title">Аналогия: гардероб в театре</span>
-      <p>Ты сдаёшь куртку, тебе дают номерок 42. После спектакля гардеробщик не перебирает все 500 курток — он идёт сразу к крючку 42 и смотрит там. <b>Номерок — это hashCode</b>, а «да, это моя куртка» — это equals.</p>
-      <p>Теперь представь: ты приходишь с <b>правильной курткой в руках</b> (equals скажет «та же»), но номерок тебе выдали случайный — 17. Гардеробщик идёт к крючку 17, там пусто: «Нет вашей куртки». Хотя она висит на 42. Вот что бывает, когда равные объекты дают разный hashCode.</p>
-    </div>
+    <p>Так коллекции не нужно перебирать все элементы: hashCode сразу указывает корзину, и <code>equals</code> вызывается только для немногих объектов в ней. Но если у двух <b>равных</b> объектов hashCode разный, коллекция пойдёт искать не в ту корзину и ответит «не найдено», хотя такой объект в ней есть.</p>
     <figure class="fig">
-      <svg class="wide" viewBox="0 0 720 300" role="img" aria-label="Коллекция из полок 0, 1, 2, 3. Точка (1,2) лежит на полке 2. Ищем равную точку: с правильным hashCode попадаем на полку 2 и находим, с hashCode от Object попадаем на полку 0 и не находим">
+      <svg class="wide" viewBox="0 0 720 300" role="img" aria-label="Коллекция из корзин 0, 1, 2, 3. Точка (1,2) лежит в корзине 2. Ищем равную точку: с правильным hashCode попадаем в корзину 2 и находим, с hashCode от Object попадаем в корзину 0 и не находим">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
-        <text x="360" y="24" text-anchor="middle" class="d-title">Коллекция «по номерам полок»</text>
+        <text x="360" y="24" text-anchor="middle" class="d-title">Коллекция «по номерам корзин»</text>
         <rect x="200" y="40" width="320" height="44" rx="8" class="d-soft"/>
-        <text x="216" y="67" class="d-small">полка 0</text>
+        <text x="216" y="67" class="d-small">корзина 0</text>
         <text x="300" y="67" class="d-small">пусто</text>
         <rect x="200" y="90" width="320" height="44" rx="8" class="d-soft"/>
-        <text x="216" y="117" class="d-small">полка 1</text>
+        <text x="216" y="117" class="d-small">корзина 1</text>
         <text x="300" y="117" class="d-small">(5, 0)</text>
         <rect x="200" y="140" width="320" height="44" rx="8" class="d-yellow"/>
-        <text x="216" y="167" class="d-small">полка 2</text>
+        <text x="216" y="167" class="d-small">корзина 2</text>
         <text x="300" y="167" class="d-mono-ink">(1, 2)</text>
         <text x="380" y="167" class="d-mono-ink">(7, 7)</text>
         <rect x="200" y="190" width="320" height="44" rx="8" class="d-soft"/>
-        <text x="216" y="217" class="d-small">полка 3</text>
+        <text x="216" y="217" class="d-small">корзина 3</text>
         <text x="300" y="217" class="d-small">(0, 4)</text>
         <rect x="10" y="130" width="160" height="64" rx="12" class="d-green"/>
         <text x="90" y="156" text-anchor="middle" class="d-text">ищем (1, 2)</text>
-        <text x="90" y="180" text-anchor="middle" class="d-small">hashCode → полка 2</text>
+        <text x="90" y="180" text-anchor="middle" class="d-small">hashCode → корзина 2</text>
         <path d="M172 162 H196" class="d-arrow"/>
         <text x="90" y="216" text-anchor="middle" class="d-c-green d-small">✔ нашли через equals</text>
         <rect x="550" y="36" width="160" height="64" rx="12" class="d-red"/>
         <text x="630" y="62" text-anchor="middle" class="d-text">ищем (1, 2)</text>
         <text x="630" y="86" text-anchor="middle" class="d-small">без своего hashCode</text>
         <path d="M548 62 H524" class="d-arrow"/>
-        <text x="630" y="122" text-anchor="middle" class="d-c-red d-small">→ полка 0, пусто</text>
+        <text x="630" y="122" text-anchor="middle" class="d-c-red d-small">→ корзина 0, пусто</text>
         <text x="630" y="142" text-anchor="middle" class="d-c-red d-small">✘ «не найдено»</text>
-        <text x="360" y="268" text-anchor="middle" class="d-small">equals переопределён, а hashCode — нет: равные точки получают случайные номера полок</text>
+        <text x="360" y="268" text-anchor="middle" class="d-small">equals переопределён, а hashCode — нет: равные точки получают случайные номера корзин</text>
         <text x="360" y="288" text-anchor="middle" class="d-small">и коллекция ищет не там. Поэтому их переопределяют только вместе.</text>
       </svg>
-      <figcaption>hashCode выбирает полку, equals сравнивает на полке. Ошибётся первый — до второго дело не дойдёт.</figcaption>
+      <figcaption>hashCode выбирает корзину, equals сравнивает внутри корзины. Ошибётся первый — до второго дело не дойдёт.</figcaption>
     </figure>
     <h3>Контракт hashCode</h3>
     <ol class="steps">
       <li><b>Равные объекты → равные hashCode.</b> Если <code>a.equals(b)</code>, то <code>a.hashCode() == b.hashCode()</code>. Это главное правило, его нарушение и ломает поиск.</li>
-      <li><b>Обратное не обязано.</b> Разные объекты могут случайно получить одинаковый hashCode — это называется <b>коллизия</b>. Ничего страшного: просто на одной полке окажутся двое, и equals их различит. Плохо только, если коллизий очень много — поиск станет медленным.</li>
+      <li><b>Обратное не обязано.</b> Разные объекты могут случайно получить одинаковый hashCode — это называется <b>коллизия</b>. Ничего страшного: просто в одной корзине окажутся двое, и equals их различит. Плохо только, если коллизий очень много — поиск станет медленным.</li>
       <li><b>Постоянство.</b> Пока объект не менялся, hashCode у него один и тот же.</li>
     </ol>
     <p>Отсюда железное правило: <b>переопределил equals — переопредели hashCode</b>, по тем же полям. Самый простой способ:</p>
@@ -260,7 +253,7 @@ class Point {
 }</code></pre>
     <details class="predict">
       <summary>Предскажи: <code>return 42;</code> в hashCode — это нарушение контракта?</summary>
-      <p><b>Нет, контракт соблюдён</b>: у равных объектов hashCode равны (у всех 42). Но все объекты лягут на одну полку, и быстрый поиск превратится в перебор всего подряд. Корректно, но медленно. А вот <code>return (int) (Math.random() * 100);</code> — нарушение: у одного и того же объекта число меняется.</p>
+      <p><b>Нет, контракт соблюдён</b>: у равных объектов hashCode равны (у всех 42). Но все объекты попадут в одну корзину, и быстрый поиск превратится в перебор всего подряд. Корректно, но медленно. А вот <code>return (int) (Math.random() * 100);</code> — нарушение: у одного и того же объекта число меняется.</p>
     </details>
     <div class="callout tip">
       <span class="callout-title">IDEA напишет за тебя</span>
@@ -287,9 +280,9 @@ class Point {
               { "s": "Можно переопределить только equals, а hashCode оставить от Object", "a": false, "why": "тогда равные объекты получат разные hashCode и потеряются в HashMap/HashSet." },
               { "s": "x.equals(null) должен вернуть false, а не бросить исключение", "a": true }
             ] },
-          { "type": "single", "q": "Гардероб: равные объекты получили разные номерки. Что случится при поиске?",
-            "options": ["Найдётся, только медленнее", "Не найдётся: поиск пойдёт не на ту полку", "Программа не скомпилируется"], "answer": 1,
-            "why": "Коллекция сначала выбирает полку по hashCode. Не та полка — до equals дело не дойдёт." }
+          { "type": "single", "q": "Равные объекты получили разные hashCode. Что случится при поиске?",
+            "options": ["Найдётся, только медленнее", "Не найдётся: поиск пойдёт не в ту корзину", "Программа не скомпилируется"], "answer": 1,
+            "why": "Коллекция сначала выбирает корзину по hashCode. Не та корзина — до equals дело не дойдёт." }
         ] }
       </script>
     </div>
@@ -299,9 +292,9 @@ class Point {
   <section class="step">
     <h2>Коротко: getClass и record</h2>
     <p><code>getClass()</code> возвращает сведения о <b>реальном</b> классе объекта — не о типе переменной. Имя класса без пакета даёт <code>getClass().getSimpleName()</code>. Проверим на нашем <code>Cat</code>: он без <code>extends</code>, а значит, наследует <code>Object</code> — и ссылку на кота можно положить в переменную типа <code>Object</code>:</p>
-<pre data-file="WhoAmI.java"><code class="java">Object o = new Cat("Мурка", 3);   // ярлык Object, объект — кот
+<pre data-file="WhoAmI.java"><code class="java">Object o = new Cat("Мурка", 3);   // переменная типа Object, объект — кот
 System.out.println(o.getClass().getSimpleName());   // Cat, а не Object</code></pre>
-    <p>Мы уже встречали <code>getClass()</code> в рецепте <code>equals</code>: <code>getClass() != o.getClass()</code> — «объекты одного и того же класса?».</p>
+    <p>Мы уже встречали <code>getClass()</code> в шаблоне <code>equals</code>: <code>getClass() != o.getClass()</code> — «объекты одного и того же класса?».</p>
     <details class="curious">
       <summary>🔎 Для любопытных: getClass в toString родителя и getClass против instanceof в equals</summary>
       <p><b>Один toString на всю иерархию.</b> Если дописать в <code>Shop</code> из урока 3 такой метод, он напечатает правильное имя каждого наследника:</p>
@@ -345,7 +338,7 @@ System.out.println(a.hashCode() == b.hashCode());   // true</code></pre>
             "answer": [4], "why": "Параметр Money вместо Object — это перегрузка. Коллекции и библиотеки вызывают equals(Object) и получат версию из Object, сравнивающую ссылки." },
           { "type": "match", "q": "Соедини метод и что он делает",
             "left": ["toString()", "equals(Object o)", "hashCode()", "getClass()"],
-            "right": ["текстовое представление объекта", "равны ли объекты по смыслу", "число для выбора «полки» в коллекции", "реальный класс объекта"],
+            "right": ["текстовое представление объекта", "равны ли объекты по смыслу", "число для выбора «корзины» в коллекции", "реальный класс объекта"],
             "why": "Четыре метода Object, которые нужно знать наизусть." },
           { "type": "single", "q": "Что напечатает <code>System.out.println(new Cat(\"Мурка\", 3));</code>, если в Cat нет toString?",
             "options": ["Мурка 3", "Cat@ и шестнадцатеричное число", "Ошибка компиляции: нет toString"], "answer": 1,
@@ -367,7 +360,7 @@ System.out.println(a.hashCode() == b.hashCode());   // true</code></pre>
         <li><code>toString</code> — для печати; переопределяй, это сильно помогает в отладке и в сообщениях об ошибках.</li>
         <li><code>==</code> — тот же объект; <code>equals</code> — равен по смыслу. По умолчанию equals = <code>==</code>.</li>
         <li>equals: параметр <code>Object</code>, проверка this, null и класса, приведение, сравнение полей.</li>
-        <li>hashCode выбирает полку, equals сравнивает на полке. Равные объекты → равные hashCode. Переопределяй их <b>только вместе</b>.</li>
+        <li>hashCode выбирает корзину, equals сравнивает внутри корзины. Равные объекты → равные hashCode. Переопределяй их <b>только вместе</b>.</li>
         <li><code>record</code> генерирует всё сам. Присваивание копирует ссылку, а не объект.</li>
       </ul>
     </div>

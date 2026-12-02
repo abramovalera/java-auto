@@ -14,7 +14,7 @@
   <header class="lesson-head" data-mood="cool">
     <div class="kicker">Модуль 14 · Урок 5</div>
     <h1>Терминальные операции: чем закончить конвейер</h1>
-    <p class="lead">Конвейер запускается только тогда, когда в конце стоит «упаковщик». Упаковщики бывают разные: один собирает список, другой считает, третий отвечает «да/нет», четвёртый сворачивает всё в одно число.</p>
+    <p class="lead">Конвейер запускается только тогда, когда в конце стоит терминальная операция. Они бывают разные: одна собирает список, другая считает, третья отвечает «да/нет», четвёртая сворачивает всё в одно число.</p>
     <div class="meta"><span>⏱ 30 минут</span><span>📦 12 операций</span><span>🔍 трассировка reduce</span></div>
   </header>
 
@@ -97,12 +97,12 @@ titles.stream()
         .forEach(System.out::println);  // ЧАЙ, КОФЕ, ТОРТ, СОК — по строке</code></pre>
     <div class="annot">
       <div class="annot-row"><code>toList()</code><div><p>Терминальная операция: собирает элементы в список и возвращает его. Появилась в Java 16. Возвращает <b>неизменяемый</b> список — добавить в него ничего нельзя.</p></div></div>
-      <div class="annot-row"><code>count()</code><div><p>Сколько элементов доехало до конца. Тип возвращаемого значения — <code>long</code>, а не <code>int</code>.</p></div></div>
+      <div class="annot-row"><code>count()</code><div><p>Сколько элементов дошло до конца конвейера. Тип возвращаемого значения — <code>long</code>, а не <code>int</code>.</p></div></div>
       <div class="annot-row"><code>forEach(…)</code><div><p>Принимает аргументом <code>Consumer</code> (обычно лямбда-выражение) и делает что-то с каждым элементом. Ничего не возвращает (<code>void</code>).</p></div></div>
     </div>
     <div class="callout warn">
       <span class="callout-title">toList() или collect(Collectors.toList())?</span>
-      <p>В старом коде (до Java 16) встретишь <code>.collect(Collectors.toList())</code>. Это тоже терминальная операция: <code>collect</code> значит «собери всё, что доехало», а <b>как</b> собрать — подсказывает аргумент. Готовые способы сборки возвращают статические методы класса <code>Collectors</code> (<code>import java.util.stream.Collectors;</code>); им целиком посвящён урок 14.7, а сейчас хватит одного — <code>Collectors.toList()</code>, «собери в список». Разница с <code>toList()</code>: он возвращает обычный изменяемый список (на практике <code>ArrayList</code>), а <code>toList()</code> — неизменяемый. Попробуешь вызвать <code>add</code> у списка, который вернул <code>toList()</code>, — метод выбросит <code>UnsupportedOperationException</code>. Если список нужно менять дальше — бери <code>collect(Collectors.toList())</code> или <code>new ArrayList&lt;&gt;(…)</code>.</p>
+      <p>В старом коде (до Java 16) встретишь <code>.collect(Collectors.toList())</code>. Это тоже терминальная операция: <code>collect</code> значит «собери все элементы, дошедшие до конца», а <b>как</b> собрать — подсказывает аргумент. Готовые способы сборки возвращают статические методы класса <code>Collectors</code> (<code>import java.util.stream.Collectors;</code>); им целиком посвящён урок 14.7, а сейчас хватит одного — <code>Collectors.toList()</code>, «собери в список». Разница с <code>toList()</code>: он возвращает обычный изменяемый список (на практике <code>ArrayList</code>), а <code>toList()</code> — неизменяемый. Попробуешь вызвать <code>add</code> у списка, который вернул <code>toList()</code>, — метод выбросит <code>UnsupportedOperationException</code>. Если список нужно менять дальше — бери <code>collect(Collectors.toList())</code> или <code>new ArrayList&lt;&gt;(…)</code>.</p>
     </div>
     <details class="predict">
       <summary>Можно ли написать <code>int n = list.stream().count();</code>?</summary>
@@ -156,16 +156,16 @@ if (messages.stream().anyMatch(m -&gt; m.startsWith("ERROR"))) {
 }</code></pre>
     <div class="table-wrap">
       <table>
-        <tr><th>Операция</th><th>Вопрос</th><th>Как в жизни</th><th>Останавливается, когда…</th></tr>
-        <tr><td><code>anyMatch</code></td><td>есть ли <b>хоть один</b> подходящий?</td><td>«есть кто-нибудь старше 18?»</td><td>нашёл первый подходящий → <code>true</code></td></tr>
-        <tr><td><code>allMatch</code></td><td><b>все</b> подходят?</td><td>«все пристегнулись?»</td><td>нашёл первый неподходящий → <code>false</code></td></tr>
-        <tr><td><code>noneMatch</code></td><td><b>ни один</b> не подходит?</td><td>«никто не опоздал?»</td><td>нашёл первый подходящий → <code>false</code></td></tr>
+        <tr><th>Операция</th><th>Вопрос</th><th>Пример из кода выше</th><th>Останавливается, когда…</th></tr>
+        <tr><td><code>anyMatch</code></td><td>есть ли <b>хоть один</b> подходящий?</td><td>«есть ли цена больше 1000?»</td><td>нашёл первый подходящий → <code>true</code></td></tr>
+        <tr><td><code>allMatch</code></td><td><b>все</b> подходят?</td><td>«все цены больше 0?»</td><td>нашёл первый неподходящий → <code>false</code></td></tr>
+        <tr><td><code>noneMatch</code></td><td><b>ни один</b> не подходит?</td><td>«нет ни одной нулевой цены?»</td><td>нашёл первый подходящий → <code>false</code></td></tr>
       </table>
     </div>
     <p>Все три — «короткого замыкания»: как <code>&amp;&amp;</code> и <code>||</code> из модуля 3, они не смотрят дальше, если ответ уже ясен.</p>
     <div class="callout fact">
       <span class="callout-title">Пустой стрим: allMatch → true</span>
-      <p>Для <b>пустого</b> стрима <code>anyMatch</code> вернёт <code>false</code> (подходящих нет), а <code>allMatch</code> и <code>noneMatch</code> — <code>true</code>. Логика: «все драконы в этой комнате зелёные» — правда, потому что нет ни одного незелёного дракона. Это ловушка: проверка «все цены &gt; 0» <b>пройдёт</b>, даже если список товаров вообще не загрузился и цен ноль. Поэтому хорошая проверка сначала убеждается, что список не пустой.</p>
+      <p>Для <b>пустого</b> стрима <code>anyMatch</code> вернёт <code>false</code> (подходящих нет), а <code>allMatch</code> и <code>noneMatch</code> — <code>true</code>. Логика: в пустом стриме нет ни одного элемента, который нарушил бы условие, — значит, условие «все подходят» выполнено. Это ловушка: проверка «все цены &gt; 0» <b>пройдёт</b>, даже если список товаров вообще не загрузился и цен ноль. Поэтому хорошая проверка сначала убеждается, что список не пустой.</p>
     </div>
     <details class="predict">
       <summary>Что вернёт <code>List.of().stream().allMatch(x -&gt; false)</code>?</summary>
@@ -176,7 +176,7 @@ if (messages.stream().anyMatch(m -&gt; m.startsWith("ERROR"))) {
   <!-- ШАГ 5 -->
   <section class="step">
     <h2>Найти один: findFirst, min, max</h2>
-    <p>Иногда нужен не список, а <b>один</b> элемент: первый подходящий, самый дешёвый, самый длинный. Но что вернуть, если элементов нет? <code>null</code> — источник <code>NullPointerException</code>. Поэтому эти операции возвращают <b>Optional</b> — объект-обёртку («коробку»), в которой элемент может быть, а может и не быть.</p>
+    <p>Иногда нужен не список, а <b>один</b> элемент: первый подходящий, самый дешёвый, самый длинный. Но что вернуть, если элементов нет? <code>null</code> — источник <code>NullPointerException</code>. Поэтому эти операции возвращают <b>Optional</b> — объект-обёртку, в котором элемент может быть, а может и не быть.</p>
 <pre data-file="FindOne.java"><code class="java">List&lt;Integer&gt; prices = List.of(500, 1200, 90);
 
 // Optional[1200]
@@ -189,7 +189,7 @@ System.out.println(prices.stream().min(Comparator.naturalOrder()));
 System.out.println(prices.stream().max(Integer::compare));</code></pre>
     <p><code>min</code> и <code>max</code> принимают аргументом <code>Comparator</code> — тот же, что и <code>sort</code>. Например, самый дорогой товар: <code>products.stream().max(Comparator.comparing(Product::price))</code>.</p>
     <p>В чужом коде встретишь ещё <code>findAny()</code>. Разница одной строкой: <code>findFirst</code> обещает вернуть <b>первый</b> по порядку элемент, а <code>findAny</code> — <b>любой</b> подходящий; в обычном стриме это обычно тоже первый, но в параллельном — какой найдётся быстрее. Нужен именно первый — пиши <code>findFirst</code>.</p>
-    <p>Как достать значение из коробки правильно — тема следующего урока. Пока запомни: <b>Optional печатается как <code>Optional[…]</code> или <code>Optional.empty</code></b>.</p>
+    <p>Как правильно достать значение из Optional — тема следующего урока. Пока запомни: <b>Optional печатается как <code>Optional[…]</code> или <code>Optional.empty</code></b>.</p>
   </section>
 
   <!-- ШАГ 6 -->
@@ -235,7 +235,7 @@ System.out.println(IntStream.rangeClosed(1, 100).sum());  // 5050</code></pre>
     <div data-widget="trace" id="trace-m14-05-reduce">
       <script type="application/json">
       { "title": "reduce: накопитель внутри стрима", "icon": "🧮", "kind": "Трассировка reduce",
-        "intro": "reduce берёт начальное значение и по очереди «доливает» в него каждый элемент: лямбда-выражение с параметрами acc и p возвращает новое значение накопителя. Впиши, каким станет накопитель acc.",
+        "intro": "reduce берёт начальное значение и по очереди объединяет с ним каждый элемент: лямбда-выражение с параметрами acc и p возвращает новое значение накопителя. Впиши, каким станет накопитель acc.",
         "code": "List<Integer> prices = List.of(300, 150, 50);\nint total = prices.stream()\n        .reduce(0, (acc, p) -> acc + p);\nSystem.out.println(total);",
         "steps": [
           { "line": 1, "vars": { "prices": "[300, 150, 50]" }, "note": "Три цены в корзине." },
@@ -345,7 +345,7 @@ System.out.println(IntStream.rangeClosed(1, 100).sum());  // 5050</code></pre>
          "q": "Что выведет?",
          "code": "System.out.println(Stream.of(4, 9, 2).max(Integer::compare));\nSystem.out.println(Stream.of(4, 9, 2).filter(x -> x > 10).findFirst());",
          "answer": "Optional[9]\nOptional.empty",
-         "why": "min/max/findFirst возвращают Optional. Нет подходящих — пустая коробка."
+         "why": "min/max/findFirst возвращают Optional. Нет подходящих — пустой Optional."
         }
        ]
       }
