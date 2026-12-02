@@ -75,6 +75,7 @@ public class CourseServer {
         server.createContext("/api/courier/preview/", ex -> safe(ex, CourseServer::handleCourierPreview));
         server.createContext("/api/source/", ex -> safe(ex, CourseServer::handleSource));
         server.createContext("/api/starter/", ex -> safe(ex, CourseServer::handleStarter));
+        server.createContext("/api/update/apply", ex -> safe(ex, CourseServer::handleUpdateApply));
         server.createContext("/api/update", ex -> safe(ex, e -> sendJson(e, 200, UpdateCheck.status(
                 Path.of(env("COURSE_DIR", "/app/course")), env("COURSE_REPO", "abramovalera/java-auto")))));
         server.createContext("/", ex -> safe(ex, CourseServer::handleStatic));
@@ -687,6 +688,66 @@ public class CourseServer {
             }
         } catch (IOException e) {
             System.err.println("hideUntouchedDeferred: " + e);
+        }
+    }
+
+    // ---------------- кнопка «Обновить»: скачать обновление курса и перезапуститься ----------------
+    private static final java.util.concurrent.atomic.AtomicBoolean UPDATING = new java.util.concurrent.atomic.AtomicBoolean();
+
+    /**
+     * POST /api/update/apply — кнопка «🔄 Обновить сейчас» в окне обновления.
+     * В папке курса (COURSE_DIR, в Docker подключена на запись): git fetch с GitHub и перемотка ветки вперёд (только fast-forward —
+     * чужие правки не сливаем). Потом сервер выходит, Docker (restart: unless-stopped) запускает его заново, и при старте
+     * сервер собирается из свежего server/*.java. Если в обновлении поменялся сам образ (Dockerfile / docker-compose.yml) —
+     * просим один раз выполнить docker compose up -d --build. Настройки git — как у Git для Windows (autocrlf), иначе
+     * файлы с CRLF в папке курса выглядят изменёнными.
+     */
+    private static void handleUpdateApply(HttpExchange ex) throws Exception {
+        if (!"POST".equals(ex.getRequestMethod())) { sendJson(ex, 405, Map.of("status", "method_not_allowed")); return; }
+        Path course = Path.of(env("COURSE_DIR", "/app/course")).toAbsolutePath().normalize();
+        String repo = env("COURSE_REPO", "abramovalera/java-auto");
+        if (!Files.isDirectory(course.resolve(".git")) || !Files.isWritable(course.resolve(".git"))) {
+            sendJson(ex, 200, Map.of("status", "manual", "message", "Сайт не может обновить себя сам: папка курса подключена только для чтения. Обнови командой ниже — после этого кнопка заработает."));
+            return;
+        }
+        if (!UPDATING.compareAndSet(false, true)) { sendJson(ex, 200, Map.of("status", "busy", "message", "Обновление уже идёт.")); return; }
+        try {
+            List<String> git = List.of("git", "-c", "core.autocrlf=true", "-c", "core.filemode=false", "-c", "safe.directory=*", "-C", course.toString());
+            java.util.function.Function<List<String>, ProcessResult> g = (args) -> {
+                List<String> c = new ArrayList<>(git); c.addAll(args);
+                try { return run(c, "", 150); } catch (Exception e) { return new ProcessResult(-1, "", String.valueOf(e), false); }
+            };
+            String branch = g.apply(List.of("rev-parse", "--abbrev-ref", "HEAD")).stdout().strip();
+            if (branch.isEmpty() || branch.equals("HEAD")) {
+                sendJson(ex, 200, Map.of("status", "manual", "message", "Папка курса не на ветке (detached HEAD) — обнови командой ниже."));
+                return;
+            }
+            String before = g.apply(List.of("rev-parse", "HEAD")).stdout().strip();
+            ProcessResult fetch = g.apply(List.of("fetch", "--quiet", "https://github.com/" + repo + ".git", "+" + branch + ":refs/remotes/origin/" + branch));
+            if (fetch.exitCode() != 0) {
+                sendJson(ex, 200, Map.of("status", "error", "message", "Не получилось скачать обновление с GitHub (нет интернета?).", "details", (fetch.stderr() + fetch.stdout()).strip()));
+                return;
+            }
+            ProcessResult merge = g.apply(List.of("merge", "--ff-only", "--quiet", "refs/remotes/origin/" + branch));
+            if (merge.exitCode() != 0) {
+                sendJson(ex, 200, Map.of("status", "error", "message", "Обновление скачалось, но не применилось: похоже, файлы курса (не workspace) кто-то менял вручную.", "details", (merge.stderr() + merge.stdout()).strip()));
+                return;
+            }
+            String after = g.apply(List.of("rev-parse", "HEAD")).stdout().strip();
+            if (after.equals(before)) { sendJson(ex, 200, Map.of("status", "uptodate", "message", "У тебя уже последняя версия.")); return; }
+            String changed = g.apply(List.of("diff", "--name-only", before, after)).stdout();
+            boolean image = changed.lines().anyMatch((l) -> l.equals("Dockerfile") || l.equals("docker-compose.yml"));
+            System.out.println("Обновление курса: " + before.substring(0, 7) + " → " + after.substring(0, 7) + (image ? " (нужна пересборка образа)" : ", перезапуск"));
+            if (image) {
+                sendJson(ex, 200, Map.of("status", "rebuild", "message", "Обновление скачано. В этой версии поменялась сборка сайта — один раз выполни команду ниже, дальше снова хватит кнопки."));
+                return;
+            }
+            sendJson(ex, 200, Map.of("status", "restarting", "message", "Обновление скачано, сайт перезапускается."));
+            Thread t = new Thread(() -> { try { Thread.sleep(800); } catch (InterruptedException ignored) { } System.exit(0); });
+            t.setDaemon(false);
+            t.start();
+        } finally {
+            UPDATING.set(false);
         }
     }
 

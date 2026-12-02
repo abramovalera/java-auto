@@ -1085,14 +1085,48 @@
           <h2>Вышло обновление курса</h2>
           <p>На GitHub появилось новых изменений: <b>${info.newCommits}</b>. Что нового:</p>
           <ul class="upd-list">${list}</ul>
-          <p><b>Как обновить:</b> открой PowerShell (Пуск → набери <code>PowerShell</code> → Enter), вставь эту команду и нажми Enter. Она сама перейдёт в папку курса, скачает обновление и перезапустит сайт.</p>
-          ${cmd(oneLine)}
-          <p class="meta">Займёт 1–3 минуты. Когда в конце появится строчка со словом «Started», обнови эту страницу (F5). Если вместо этого появится красная ошибка — сайт не трогаем, просто покажи её наставнику или ИИ-помощнику. Твой код, прогресс и история проверок лежат в папке <code>workspace</code> — обновление их не трогает.</p>
-          <div class="w-row"><button class="btn green upd-close">Понятно</button></div>
+          <p>Нажми <b>«Обновить сейчас»</b>: сайт сам скачает обновление и перезапустится — это займёт около минуты. Твой код, прогресс и история проверок лежат в папке <code>workspace</code> — обновление их не трогает.</p>
+          <div class="upd-status" hidden></div>
+          <div class="w-row"><button class="btn green upd-apply">🔄 Обновить сейчас</button><button class="btn ghost upd-close">Потом</button></div>
+          <details class="upd-manual"><summary>Обновить вручную (если кнопка не сработала)</summary>
+            <p>Открой PowerShell (Пуск → набери <code>PowerShell</code> → Enter), вставь команду и нажми Enter. Она перейдёт в папку курса, скачает обновление и пересоберёт сайт.</p>
+            ${cmd(oneLine)}
+            <p class="meta">Займёт 1–3 минуты. Когда в конце появится строчка со словом «Started», обнови эту страницу (F5). Если вместо этого появится красная ошибка — покажи её наставнику или ИИ-помощнику.</p>
+          </details>
         </div></div>`;
       document.body.appendChild(ov);
       const close = () => ov.remove();
       ov.querySelector(".upd-close").addEventListener("click", close);
+      // «Обновить сейчас»: сервер скачивает обновление (git) и перезапускается — Docker поднимает его уже на новом коде.
+      const status = ov.querySelector(".upd-status"), apply = ov.querySelector(".upd-apply"), manual = ov.querySelector(".upd-manual");
+      const say = (cls, html) => { status.hidden = false; status.className = "upd-status " + cls; status.innerHTML = html; };
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      apply.addEventListener("click", async () => {
+        apply.disabled = true; ov.querySelector(".upd-close").disabled = true;
+        say("info", "⏳ Скачиваю обновление…");
+        let r;
+        try { r = await (await fetch("/api/update/apply", { method: "POST" })).json(); }
+        catch (e) { r = { status: "manual", message: "Этот сайт ещё не умеет обновлять себя сам — обнови вручную, после этого кнопка заработает." }; }
+        if (r.status === "restarting") {
+          say("info", "⏳ Обновление скачано. Перезапускаю сайт на новой версии — страница обновится сама…");
+          await sleep(3000);
+          for (let i = 0; i < 120; i++) { // ждём, пока сервер соберётся и поднимется (обычно 10–30 секунд)
+            try { const x = await fetch("/api/status", { cache: "no-store" }); if (x.ok) { say("ok", "✅ Готово! Открываю новую версию…"); await sleep(600); location.reload(); return; } } catch (e) { /* ещё перезапускается */ }
+            await sleep(1500);
+          }
+          say("bad", "Сайт долго не поднимается. Подожди минуту и обнови страницу (F5). Не поможет — обнови вручную, команда ниже.");
+          manual.open = true;
+        } else if (r.status === "uptodate") {
+          say("ok", "✅ У тебя уже последняя версия."); await sleep(800); location.reload();
+        } else if (r.status === "rebuild") {
+          say("info", "Обновление скачано. В этой версии поменялась сборка сайта — один раз выполни команду ниже, дальше снова хватит кнопки.");
+          manual.open = true;
+        } else {
+          say("bad", esc(r.message || "Не получилось обновить.") + (r.details ? `<pre>${esc(r.details)}</pre>` : "") + " Обнови вручную — команда ниже.");
+          manual.open = true;
+        }
+        apply.disabled = false; ov.querySelector(".upd-close").disabled = false;
+      });
       ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
       document.addEventListener("keydown", function esc1(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc1); } });
       ov.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
